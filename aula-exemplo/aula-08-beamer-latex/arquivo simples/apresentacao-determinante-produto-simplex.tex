@@ -1,0 +1,127 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazilian.ldf}{\usepackage[brazilian]{babel}}{\usepackage[english]{babel}}
+\usepackage{amsmath,amssymb}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title[Matrizes e Observação]{Matrizes, Determinantes e Observação}
+\subtitle{Transformações de coordenadas e planejamento de observação}
+\author{Aula Exemplo}
+\institute{Nuwell}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Determinante}
+  \small
+
+  \textbf{Matriz explícita em \textbackslash det:}
+  \[
+  \det\left(
+  \begin{bmatrix}
+  1 & 2 \\
+  3 & 4
+  \end{bmatrix}
+  \right)
+  \]
+
+  \textbf{O mesmo cálculo com vmatrix:}
+  \[
+  \begin{vmatrix}
+  2 & 1 \\
+  5 & 3
+  \end{vmatrix}
+  \]
+
+  \textbf{Formas que não fecham o determinante:}
+  \[
+  \det(A)
+  \qquad
+  \begin{Vmatrix}
+  x \\
+  y
+  \end{Vmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Produto Matricial}
+  \small
+
+  \textbf{Composição de duas rotações com matrizes numéricas e \textbackslash times:}
+  \[
+  \begin{bmatrix}
+  1 & 2 \\
+  3 & 4
+  \end{bmatrix}
+  \times
+  \begin{bmatrix}
+  5 & 6 \\
+  7 & 8
+  \end{bmatrix}
+  \]
+
+  \textbf{Formas que não ativam o produto reconhecido:}
+  \[
+  A \times B
+  \qquad
+  \begin{bmatrix}
+  1 & 2 \\
+  3 & 4
+  \end{bmatrix}
+  \begin{bmatrix}
+  5 & 6 \\
+  7 & 8
+  \end{bmatrix}
+  \]
+\end{frame}
+
+\begin{frame}{Planejamento de Observação}
+  \small
+
+  \textbf{O problema inteiro em um único bloco:}
+  \[
+  \begin{aligned}
+  \max Z &= 3x_1 + 5x_2 \\
+  x_1 &\le 4 \\
+  2x_2 &\le 12 \\
+  3x_1 + 2x_2 &\le 18 \\
+  x_1, x_2 &\ge 0
+  \end{aligned}
+  \]
+
+  \textbf{Leitura:} $x_1$ e $x_2$ são horas dedicadas a dois alvos; as restrições limitam tempo de telescópio e disponibilidade da equipe.
+\end{frame}
+
+\begin{frame}{Planejamento Fora do Escopo}
+  \small
+
+  \textbf{Minimização não entra no caso reconhecido:}
+  \[
+  \begin{aligned}
+  \min Z &= 3x_1 + 5x_2 \\
+  x_1 &\le 4 \\
+  x_1, x_2 &\ge 0
+  \end{aligned}
+  \]
+
+  \textbf{Restrição com \(\ge\) também fica fora:}
+  \[
+  \begin{aligned}
+  \max Z &= 3x_1 + 5x_2 \\
+  x_1 + x_2 &\ge 6 \\
+  x_1, x_2 &\ge 0
+  \end{aligned}
+  \]
+
+  \textbf{Leitura:} o modelo de observação precisa indicar maximização e restrições de limite superior para ser tratado como o caso principal.
+\end{frame}
+
+\end{document}

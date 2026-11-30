@@ -1,0 +1,48 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplo-eliminacao-gaussiana.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Eliminação Gaussiana em Dados Orbitais",
+      "content": "# Eliminação Gaussiana em Dados Orbitais\n\nClique com o botão direito em cada expressão matemática destacada abaixo para abrir o overlay unificado de eliminação gaussiana.",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Sistema Linear 2x2",
+      "content": "## Sistema Linear 2x2\n\nO sistema abaixo deve abrir a opção de eliminação gaussiana por estar bem delimitado como sistema linear. Ele pode representar duas correções de uma órbita:\n\n$$\n\\begin{aligned}\n2x + y &= 5 \\\\\nx - y &= 1\n\\end{aligned}\n$$",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Matriz Aumentada 3x3",
+      "content": "## Matriz Aumentada 3x3\n\nTambém funciona com matriz aumentada em `array` com barra separando a coluna do termo independente:\n\n$$\n\\left[\n\\begin{array}{ccc|c}\n1 & 1 & 1 & 6 \\\\\n2 & -1 & 1 & 3 \\\\\n1 & 2 & -1 & 3\n\\end{array}\n\\right]\n$$",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Sistema com Frações",
+      "content": "## Sistema com Frações\n\nCoeficientes fracionários em LaTeX também entram no mesmo fluxo:\n\n$$\n\\begin{aligned}\n\\frac{1}{2}x + y &= 3 \\\\\nx - y &= 1\n\\end{aligned}\n$$",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Outra Matriz Aumentada",
+      "content": "## Outra Matriz Aumentada\n\nMais um exemplo numérico maior para navegar pelos passos do pivoteamento parcial e da substituição regressiva:\n\n$$\n\\left[\n\\begin{array}{ccc|c}\n2 & 1 & -1 & 8 \\\\\n-3 & -1 & 2 & -11 \\\\\n-2 & 1 & 2 & -3\n\\end{array}\n\\right]\n$$",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

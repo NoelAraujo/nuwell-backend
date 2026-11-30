@@ -1,0 +1,32 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "campo-vetorial-teste.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Campo gravitacional 2D — verificação",
+      "content": "# Campo gravitacional 2D — verificação\n\n$$\\mathbf{F}(x, y) = \\left( -\\frac{x-1}{((x-1)^2+y^2)^{3/2}} - \\frac{x+1}{((x+1)^2+y^2)^{3/2}},\\; -\\frac{y}{((x-1)^2+y^2)^{3/2}} - \\frac{y}{((x+1)^2+y^2)^{3/2}} \\right)$$",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Duas massas desiguais",
+      "content": "## Duas massas desiguais\n\n$$\\mathbf{F}(x, y) = \\left( -\\frac{2(x-1)}{((x-1)^2+y^2)^{3/2}} - \\frac{x+1}{((x+1)^2+y^2)^{3/2}},\\; -\\frac{2y}{((x-1)^2+y^2)^{3/2}} - \\frac{y}{((x+1)^2+y^2)^{3/2}} \\right)$$",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Órbita de teste (campo com atrator)",
+      "content": "## Órbita de teste (campo com atrator)\n\n$$\\mathbf{F}(x, y) = \\left( -\\frac{x}{(x^2+y^2)^{3/2}} - 0.2y,\\; -\\frac{y}{(x^2+y^2)^{3/2}} + 0.2x \\right)$$",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "type": "markdown",
+    "title": "main-composto",
+    "filename": "Do-Sistema-Solar-s-Leis-de-Kepler.md",
+    "displayName": "Do Sistema Solar às Leis de Kepler",
+    "beamerMeta": {
+      "title": "Do Sistema Solar às Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "content": "# main-composto\n\nchapters/01-capa.tex\nchapters/02-visao-geral.tex\nchapters/03-imagens-colunas.tex\nchapters/04-tabela-timeline.tex\nchapters/05-equacoes-e-tikz.tex\nchapters/06-codigo.tex\nchapters/07-referencias.tex"
+  }
+]

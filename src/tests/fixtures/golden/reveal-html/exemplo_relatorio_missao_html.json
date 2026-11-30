@@ -1,0 +1,80 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplo-relatorio-missao.html",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Relatório da Missão Cometa Boreal",
+      "content": "# Relatório da Missão Cometa Boreal\n\n        Visão geral dos indicadores de uma missão de longa duração.",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Distância percorrida (tempo vs percurso)",
+      "content": "## Distância percorrida (tempo vs percurso)\n\n<svg viewBox=\"0 0 960 500\" width=\"100%\" role=\"img\" aria-label=\"Gráfico de linha com distância acumulada da sonda\">\n              <rect x=\"0\" y=\"0\" width=\"960\" height=\"500\" fill=\"#ffffff\" />\n\n              <line x1=\"90\" y1=\"420\" x2=\"900\" y2=\"420\" stroke=\"#334155\" stroke-width=\"2\" />\n              <line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"420\" stroke=\"#334155\" stroke-width=\"2\" />\n\n              <line x1=\"90\" y1=\"350\" x2=\"900\" y2=\"350\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"280\" x2=\"900\" y2=\"280\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"210\" x2=\"900\" y2=\"210\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"140\" x2=\"900\" y2=\"140\" stroke=\"#e2e8f0\" />\n\n              <text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#334155\">0</text>\n              <text x=\"28\" y=\"355\" font-size=\"18\" fill=\"#334155\">250</text>\n              <text x=\"28\" y=\"285\" font-size=\"18\" fill=\"#334155\">500</text>\n              <text x=\"28\" y=\"215\" font-size=\"18\" fill=\"#334155\">750</text>\n              <text x=\"16\" y=\"145\" font-size=\"18\" fill=\"#334155\">1000</text>\n\n              <polyline\n                fill=\"none\"\n                stroke=\"#0ea5e9\"\n                stroke-width=\"4\"\n                points=\"150,200 300,194 450,198 600,191 750,195\"\n              />\n\n              <circle cx=\"150\" cy=\"200\" r=\"5\" fill=\"#0ea5e9\" />\n              <circle cx=\"300\" cy=\"194\" r=\"5\" fill=\"#0ea5e9\" />\n              <circle cx=\"450\" cy=\"198\" r=\"5\" fill=\"#0ea5e9\" />\n              <circle cx=\"600\" cy=\"191\" r=\"5\" fill=\"#0ea5e9\" />\n              <circle cx=\"750\" cy=\"195\" r=\"5\" fill=\"#0ea5e9\" />\n\n              <text x=\"130\" y=\"450\" font-size=\"18\" fill=\"#334155\">2028</text>\n              <text x=\"280\" y=\"450\" font-size=\"18\" fill=\"#334155\">2029</text>\n              <text x=\"430\" y=\"450\" font-size=\"18\" fill=\"#334155\">2030</text>\n              <text x=\"580\" y=\"450\" font-size=\"18\" fill=\"#334155\">2031</text>\n              <text x=\"730\" y=\"450\" font-size=\"18\" fill=\"#334155\">2032</text>\n\n              <text x=\"370\" y=\"485\" font-size=\"20\" fill=\"#334155\">Tempo (anos de missão)</text>\n              <text x=\"18\" y=\"60\" font-size=\"20\" fill=\"#334155\">Distância (milhões de km)</text>\n            </svg>\n\n            Figura 1 — distância acumulada pela sonda (2028–2032).",
+      "isSubtopic": false,
+      "order": 1,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Discussão — Figura 1",
+      "content": "### Discussão — Figura 1\n\n            **Discussão dos dados:** a distância acumulada cresce de forma quase linear,\n            com pequenas oscilações entre os anos. O comportamento indica uma trajetória de cruzeiro\n            estável, sem manobras de grande variação de velocidade.",
+      "isSubtopic": true,
+      "order": 2,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Massa por módulo da missão",
+      "content": "## Massa por módulo da missão\n\n<svg viewBox=\"0 0 960 500\" width=\"100%\" role=\"img\" aria-label=\"Gráfico de barras com a massa de cada módulo\">\n              <rect x=\"0\" y=\"0\" width=\"960\" height=\"500\" fill=\"#ffffff\" />\n\n              <line x1=\"90\" y1=\"420\" x2=\"900\" y2=\"420\" stroke=\"#334155\" stroke-width=\"2\" />\n              <line x1=\"90\" y1=\"80\" x2=\"90\" y2=\"420\" stroke=\"#334155\" stroke-width=\"2\" />\n\n              <line x1=\"90\" y1=\"350\" x2=\"900\" y2=\"350\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"280\" x2=\"900\" y2=\"280\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"210\" x2=\"900\" y2=\"210\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"140\" x2=\"900\" y2=\"140\" stroke=\"#e2e8f0\" />\n\n              <rect x=\"170\" y=\"160\" width=\"110\" height=\"260\" fill=\"#0ea5e9\" />\n              <rect x=\"360\" y=\"190\" width=\"110\" height=\"230\" fill=\"#22c55e\" />\n              <rect x=\"550\" y=\"245\" width=\"110\" height=\"175\" fill=\"#f59e0b\" />\n              <rect x=\"740\" y=\"300\" width=\"110\" height=\"120\" fill=\"#a855f7\" />\n\n              <text x=\"205\" y=\"445\" font-size=\"18\" fill=\"#334155\">Módulo A</text>\n              <text x=\"395\" y=\"445\" font-size=\"18\" fill=\"#334155\">Módulo B</text>\n              <text x=\"585\" y=\"445\" font-size=\"18\" fill=\"#334155\">Instrumentos</text>\n              <text x=\"775\" y=\"445\" font-size=\"18\" fill=\"#334155\">Cápsula</text>\n\n              <text x=\"200\" y=\"150\" font-size=\"16\" fill=\"#0f172a\">780</text>\n              <text x=\"390\" y=\"180\" font-size=\"16\" fill=\"#0f172a\">690</text>\n              <text x=\"580\" y=\"235\" font-size=\"16\" fill=\"#0f172a\">525</text>\n              <text x=\"770\" y=\"290\" font-size=\"16\" fill=\"#0f172a\">360</text>\n\n              <text x=\"312\" y=\"485\" font-size=\"20\" fill=\"#334155\">Módulos</text>\n              <text x=\"18\" y=\"60\" font-size=\"20\" fill=\"#334155\">Massa (kg)</text>\n            </svg>\n\n            Figura 2 — massa seca de cada módulo da missão.",
+      "isSubtopic": false,
+      "order": 3,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Discussão — Figura 2",
+      "content": "### Discussão — Figura 2\n\n            **Discussão dos dados:** a massa está concentrada nos módulos principais\n            (Módulo A e Módulo B), enquanto a cápsula e os instrumentos têm participação menor.\n            Isso mostra que a estrutura da missão depende sobretudo dos módulos de serviço.",
+      "isSubtopic": true,
+      "order": 4,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Reserva de energia por ano",
+      "content": "## Reserva de energia por ano\n\n<svg viewBox=\"0 0 960 500\" width=\"100%\" role=\"img\" aria-label=\"Gráfico de linha da reserva de energia\">\n              <rect x=\"0\" y=\"0\" width=\"960\" height=\"500\" fill=\"#ffffff\" />\n\n              <line x1=\"90\" y1=\"420\" x2=\"900\" y2=\"420\" stroke=\"#334155\" stroke-width=\"2\" />\n              <line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"420\" stroke=\"#334155\" stroke-width=\"2\" />\n\n              <line x1=\"90\" y1=\"332\" x2=\"900\" y2=\"332\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"244\" x2=\"900\" y2=\"244\" stroke=\"#e2e8f0\" />\n              <line x1=\"90\" y1=\"156\" x2=\"900\" y2=\"156\" stroke=\"#e2e8f0\" />\n\n              <polyline\n                fill=\"none\"\n                stroke=\"#ef4444\"\n                stroke-width=\"4\"\n                points=\"150,188 300,194 450,183 600,199 750,191\"\n              />\n\n              <circle cx=\"150\" cy=\"188\" r=\"5\" fill=\"#ef4444\" />\n              <circle cx=\"300\" cy=\"194\" r=\"5\" fill=\"#ef4444\" />\n              <circle cx=\"450\" cy=\"183\" r=\"5\" fill=\"#ef4444\" />\n              <circle cx=\"600\" cy=\"199\" r=\"5\" fill=\"#ef4444\" />\n              <circle cx=\"750\" cy=\"191\" r=\"5\" fill=\"#ef4444\" />\n\n              <text x=\"132\" y=\"450\" font-size=\"18\" fill=\"#334155\">2028</text>\n              <text x=\"282\" y=\"450\" font-size=\"18\" fill=\"#334155\">2029</text>\n              <text x=\"432\" y=\"450\" font-size=\"18\" fill=\"#334155\">2030</text>\n              <text x=\"582\" y=\"450\" font-size=\"18\" fill=\"#334155\">2031</text>\n              <text x=\"732\" y=\"450\" font-size=\"18\" fill=\"#334155\">2032</text>\n\n              <text x=\"28\" y=\"425\" font-size=\"18\" fill=\"#334155\">0%</text>\n              <text x=\"22\" y=\"337\" font-size=\"18\" fill=\"#334155\">10%</text>\n              <text x=\"22\" y=\"249\" font-size=\"18\" fill=\"#334155\">20%</text>\n              <text x=\"22\" y=\"161\" font-size=\"18\" fill=\"#334155\">30%</text>\n\n              <text x=\"350\" y=\"485\" font-size=\"20\" fill=\"#334155\">Tempo (anos de missão)</text>\n              <text x=\"14\" y=\"60\" font-size=\"20\" fill=\"#334155\">Reserva (%)</text>\n            </svg>\n\n            Figura 3 — reserva de energia anual, com pequena oscilação.",
+      "isSubtopic": false,
+      "order": 5,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Discussão — Figura 3",
+      "content": "### Discussão — Figura 3\n\n            **Discussão dos dados:** a reserva de energia também permanece estável, sem tendência\n            consistente de alta. Com distância e reserva “de lado”, o cenário indica necessidade de novos\n            painéis ou de uma revisão do consumo dos instrumentos.",
+      "isSubtopic": true,
+      "order": 6,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Conclusões consolidadas",
+      "content": "## Conclusões consolidadas\n\n          - A distância percorrida se mantém em crescimento estável ao longo dos anos.\n\n          - A missão depende principalmente dos módulos de serviço para manter a operação.\n\n          - Não há sinal de ganho expressivo de reserva de energia com a configuração atual.\n\n          - Precisamos de instrumentos mais eficientes para ampliar a autonomia da missão.",
+      "isSubtopic": false,
+      "order": 7,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

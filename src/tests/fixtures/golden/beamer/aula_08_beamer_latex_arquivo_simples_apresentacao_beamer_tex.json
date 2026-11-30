@@ -1,0 +1,122 @@
+[
+  {
+    "type": "markdown",
+    "title": "Objetivos da aula",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Objetivos da aula\n\n- Relacionar o período orbital $T$ com a distância média $a$.\n- Aplicar $T^2=a^3$ com $T$ em anos e $a$ em unidades astronômicas.\n- Comparar planetas internos e externos a partir dos mesmos dados.\n- Interpretar o resultado no modelo heliocêntrico dados-orbitais,leis-kepler."
+  },
+  {
+    "type": "markdown",
+    "title": "Duas imagens para análise",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Duas imagens para análise\n\n\n<div class=\"md-columns\" style=\"display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.75rem; align-items:start;\"><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Terra (terra.jpg)</strong></div><img src=\"terra.jpg\" alt=\"\" style=\"display:block; max-width:100%; width:100%; height:57.99999999999999%\"></div><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Marte (marte.jpg)</strong></div><img src=\"marte.jpg\" alt=\"\" style=\"display:block; max-width:100%; width:100%; height:57.99999999999999%\"></div></div>\n"
+  },
+  {
+    "type": "markdown",
+    "title": "Enunciado da terceira lei",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Enunciado da terceira lei\n\nPara um planeta com período orbital $T$ e distância média $a$:\n\n$$\nT^2=a^3\n$$\n\n- $T$ é medido em anos terrestres.\n- $a$ é medido em unidades astronômicas.\n- A relação vale para os planetas do Sistema Solar com boa aproximação.\n\n Referências: leis-kepler,gravitacao."
+  },
+  {
+    "type": "markdown",
+    "title": "Três formas de olhar a órbita",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Três formas de olhar a órbita\n\n\n<div class=\"md-columns\" style=\"display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; align-items:start;\"><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Elipse</strong></div><div class=\"md-math-display\">$$ r=\\frac{a(1-e^2)}{1+e\\cos\\theta} $$</div></div><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Vis-viva</strong></div><div class=\"md-math-display\">$$ v^2=GM\\left(\\frac{2}{r}-\\frac{1}{a}\\right) $$</div></div><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Período</strong></div><div class=\"md-math-display\">$$ T^2=a^3 $$</div></div></div>\n\n\n Cada expressão descreve uma face diferente do mesmo movimento gravitacao."
+  },
+  {
+    "type": "markdown",
+    "title": "Código: período de Marte",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Código: período de Marte\n\n\n```python\nimport math\n\n# Distancia media de Marte em unidades astronomicas\na = 1.524\n\n# Terceira lei de Kepler: T^2 = a^3\nT = a ** 1.5\n\nprint(f\"Periodo de Marte: {T:.3f} anos\")\n```\n\n\n O expoente $3/2$ vem de $T=a^{3/2}$."
+  },
+  {
+    "type": "markdown",
+    "title": "Do período à distância",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Do período à distância\n\nInvertendo a terceira lei:\n$$\na=T^{2/3}\n$$\n\n- Se o período é conhecido, a distância média fica determinada.\n- Um período quatro vezes maior corresponde a uma distância cerca de $2{,}52$ vezes maior.\n- A relação é uma ferramenta de escala para o Sistema Solar.\n Referências: dados-orbitais,observacao."
+  },
+  {
+    "type": "markdown",
+    "title": "Interpretação dos resultados esperados",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Interpretação dos resultados esperados\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Terra (terra.jpg)</div>\n<div class=\"beamer-block__body\">\n\nCom $a=1{,}000$ UA, a terceira lei devolve $T=1{,}000$ ano.\n\n</div>\n</div>\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Marte (marte.jpg)</div>\n<div class=\"beamer-block__body\">\n\nCom $a=1{,}524$ UA, a terceira lei devolve $T\\approx 1{,}881$ anos.\n\n</div>\n</div>\n\n<div class=\"beamer-block\" data-block-type=\"alertblock\">\n<div class=\"beamer-block__title\">Boa prática</div>\n<div class=\"beamer-block__body\">\n\nComparar o valor calculado com o período observado ajuda a perceber o alcance e os limites da aproximação.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Resumo",
+    "filename": "Leis-de-Kepler.md",
+    "displayName": "Leis de Kepler",
+    "beamerMeta": {
+      "title": "Leis de Kepler",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Resumo\n\n- A terceira lei relaciona período e distância média.\n- O expoente $3/2$ converte distância em período.\n- Os dados dos planetas permitem testar a relação em uma tabela simples.\n- Em aplicações reais, vale comparar o modelo com observações."
+  }
+]

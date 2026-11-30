@@ -1,0 +1,12 @@
+{
+  "title": "slide-4-sql.sql",
+  "slides": [
+    {
+      "type": "code",
+      "title": "slide-4-sql.sql",
+      "content": "<section class=\"source-code-slide\"><h2>slide-4-sql.sql</h2><pre><code class=\"language-cpp\">-- Comentário de linha simples em SQL\nSELECT &#39;Olá, Universo&#39;;\n\n/*\n  Comentário multilinha em SQL\n  Listando os seis planetas do recorte da aula\n*/\nSELECT nome, a_ua, periodo_anos FROM planetas ORDER BY a_ua;</code></pre></section>",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

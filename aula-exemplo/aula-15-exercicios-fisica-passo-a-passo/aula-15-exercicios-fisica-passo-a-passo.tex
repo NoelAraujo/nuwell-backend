@@ -1,0 +1,232 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazilian.ldf}{\usepackage[brazilian]{babel}}{\usepackage[english]{babel}}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xcolor}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{aulaBlue}{RGB}{20,58,112}
+\definecolor{aulaTeal}{RGB}{17,122,122}
+\definecolor{aulaOrange}{RGB}{191,94,28}
+\definecolor{aulaGray}{RGB}{92,99,112}
+
+\setbeamercolor{structure}{fg=aulaBlue}
+\setbeamercolor{frametitle}{fg=white,bg=aulaBlue}
+\setbeamercolor{title}{fg=white,bg=aulaBlue}
+\setbeamercolor{block title}{fg=white,bg=aulaBlue}
+\setbeamercolor{block body}{bg=black!3,fg=black}
+\setbeamercolor{alertblock title}{fg=white,bg=aulaOrange}
+\setbeamercolor{alertblock body}{bg=aulaOrange!8,fg=black}
+
+\title[Exercícios de Gravitação]{Exercícios de Gravitação Resolvidos Passo a Passo}
+\subtitle{Leis de Kepler, força gravitacional e velocidade orbital}
+\author{Aula Exemplo}
+\institute{Nuwell}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Objetivo da aula}
+  \begin{itemize}
+    \item Resolver três exercícios de gravitação com derivação detalhada.
+    \item Mostrar a passagem de uma expressão principal para as etapas intermediárias.
+    \item Usar blocos de \texttt{align} para tornar cada transformação explícita.
+    \item Fechar cada problema com o resultado e uma leitura física curta.
+  \end{itemize}
+
+  \vspace{4pt}
+  \begin{block}{Estrutura}
+    Cada exercício aparece em dois ou três slides: enunciado, desenvolvimento e resposta final.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Roteiro}
+  \begin{enumerate}
+    \item Leis de Kepler: período orbital de Marte a partir da distância média.
+    \item Gravitação: força entre a Terra e a Lua.
+    \item Velocidade orbital: velocidade da Terra em torno do Sol.
+  \end{enumerate}
+
+  \vspace{4pt}
+  \begin{alertblock}{Ideia central}
+    Em todos os casos, a solução começa com a expressão física principal e vai sendo aberta em etapas curtas.
+  \end{alertblock}
+\end{frame}
+
+\section{Leis de Kepler}
+
+\begin{frame}{Exercício 1: período orbital de Marte}
+  \begin{block}{Enunciado}
+    Marte orbita o Sol a uma distância média de $1{,}524$ UA.
+    Use a terceira lei de Kepler para estimar o período orbital em anos.
+  \end{block}
+
+  \begin{itemize}
+    \item Dado principal: $a = 1{,}524$ UA.
+    \item A terceira lei na forma $T^2 = a^3$ vale com $T$ em anos e $a$ em UA.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Leis de Kepler: abertura da derivação}
+  Partindo da relação principal:
+  \begin{align*}
+    T^2 &= a^3 \\
+    T &= a^{3/2} \\
+      &= (1{,}524)^{3/2}.
+  \end{align*}
+
+  \begin{block}{Leitura física}
+    O período cresce mais rápido que a distância: dobrar a distância aumenta o período por um fator próximo de $2{,}83$.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Leis de Kepler: fechamento}
+  Calculando o fator numérico:
+  \begin{align*}
+    T &= 1{,}524 \cdot \sqrt{1{,}524} \\
+      &\approx 1{,}524 \cdot 1{,}234 \\
+      &\approx 1{,}881.
+  \end{align*}
+
+  \[
+    T \approx 1{,}881\ \text{anos}
+  \]
+
+  O valor é o período orbital de Marte em anos terrestres.
+\end{frame}
+
+\begin{frame}{Leis de Kepler: comparação}
+  A mesma regra organiza os planetas:
+  \begin{align*}
+    T_{\text{Terra}} &= (1{,}000)^{3/2} = 1{,}000 \\
+    T_{\text{Júpiter}} &= (5{,}203)^{3/2} \approx 11{,}86.
+  \end{align*}
+
+  \begin{block}{Interpretação}
+    Planetas mais distantes têm períodos maiores, e a terceira lei permite comparar os valores sem medir cada órbita separadamente.
+  \end{block}
+\end{frame}
+
+\section{Gravitação}
+
+\begin{frame}{Exercício 2: força entre a Terra e a Lua}
+  \begin{block}{Enunciado}
+    Calcule a intensidade da força gravitacional entre a Terra e a Lua quando a distância entre os centros é $3{,}84\cdot10^{8}$ m.
+  \end{block}
+
+  \begin{itemize}
+    \item Massa da Terra: $m_1 = 5{,}97\cdot10^{24}$ kg.
+    \item Massa da Lua: $m_2 = 7{,}35\cdot10^{22}$ kg.
+    \item Constante: $G = 6{,}674\cdot10^{-11}$ N\,m$^2$/kg$^2$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gravitação: abertura da derivação}
+  A lei da gravitação universal fornece a força:
+  \begin{align*}
+    F &= G\,\frac{m_1 m_2}{r^2} \\
+    F &= 6{,}674\cdot10^{-11}\,
+         \frac{5{,}97\cdot10^{24}\cdot 7{,}35\cdot10^{22}}
+              {(3{,}84\cdot10^{8})^2}.
+  \end{align*}
+
+  O numerador reúne as duas massas e o denominador mede o afastamento ao quadrado.
+\end{frame}
+
+\begin{frame}{Gravitação: resultado final}
+  Juntando os fatores:
+  \begin{align*}
+    F &= 6{,}674\cdot10^{-11}\,
+         \frac{4{,}39\cdot10^{47}}{1{,}475\cdot10^{17}} \\
+      &\approx 1{,}99\cdot10^{20}\ \text{N}.
+  \end{align*}
+
+  \begin{block}{Cheque rápido}
+    A força é atrativa e age nos dois corpos, com o mesmo módulo e sentidos opostos. O valor elevado reflete as massas planetárias envolvidas.
+  \end{block}
+\end{frame}
+
+\section{Velocidade orbital}
+
+\begin{frame}{Exercício 3: velocidade orbital da Terra}
+  \begin{block}{Enunciado}
+    Estime a velocidade orbital da Terra em torno do Sol, supondo uma órbita circular de raio $1$ UA.
+  \end{block}
+
+  \begin{itemize}
+    \item Massa do Sol: $M = 1{,}989\cdot10^{30}$ kg.
+    \item Distância: $r = 1{,}496\cdot10^{11}$ m.
+    \item Constante: $G = 6{,}674\cdot10^{-11}$ N\,m$^2$/kg$^2$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Velocidade orbital: abertura da derivação}
+  Para uma órbita circular, a força gravitacional faz o papel de força centrípeta:
+  \begin{align*}
+    \frac{GM}{r^2} &= \frac{v^2}{r} \\
+    v^2 &= \frac{GM}{r} \\
+    v &= \sqrt{\frac{GM}{r}}.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{Velocidade orbital: valores}
+  Substituindo os dados:
+  \begin{align*}
+    v &= \sqrt{\frac{6{,}674\cdot10^{-11}\cdot 1{,}989\cdot10^{30}}
+                        {1{,}496\cdot10^{11}}} \\
+      &\approx 2{,}98\cdot10^{4}\ \text{m/s}.
+  \end{align*}
+
+  \[
+    v \approx 29{,}8\ \text{km/s}
+  \]
+
+  O resultado é a velocidade média de uma órbita circular com o raio da órbita terrestre.
+\end{frame}
+
+\begin{frame}{Velocidade orbital: leitura física}
+  \[
+    v=\sqrt{\frac{GM}{r}}
+  \]
+
+  \begin{block}{Interpretação}
+    A velocidade diminui com a raiz da distância. Um satélite mais distante precisa de menos velocidade para se manter em órbita circular, mas leva mais tempo para completar uma volta.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Resposta final}
+  \begin{block}{Resultado consolidado}
+    As três relações resumem os exercícios: período pela terceira lei, força pela gravitação universal e velocidade pela órbita circular.
+  \end{block}
+
+  \[
+    T=a^{3/2}, \qquad
+    F=G\,\frac{m_1 m_2}{r^2}, \qquad
+    v=\sqrt{\frac{GM}{r}}
+  \]
+
+  A estratégia foi sempre a mesma: escrever a equação principal, separar a parte geométrica ou dinâmica, aplicar os dados e só então fechar o resultado.
+\end{frame}
+
+\begin{frame}{Resumo final}
+  \small
+  \begin{itemize}
+    \item Leis de Kepler: $T = a^{3/2}$ para $a$ em UA e $T$ em anos.
+    \item Gravitação: $F = G\,m_1 m_2/r^2$.
+    \item Velocidade orbital: $v = \sqrt{GM/r}$ para órbita circular.
+  \end{itemize}
+
+  \vspace{2pt}
+  Quando a derivação é longa, vale a pena abrir a expressão principal em várias linhas curtas e manter cada transformação justificável.
+\end{frame}
+
+\end{document}

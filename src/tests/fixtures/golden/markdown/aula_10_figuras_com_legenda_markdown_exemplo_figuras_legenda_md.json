@@ -1,0 +1,40 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplo-figuras-legenda.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Figuras com legenda",
+      "content": "# Figuras com legenda\n\nEste exemplo mostra figuras com legenda e fonte usando o bloco `:::figure`.\n\nExemplo de citação no meio do texto:\nComo mostrado na <a class=\"md-figure-ref\" href=\"#fig:terra\" data-figure-number=\"1\">Figura 1</a>, a imagem local permite observar continentes, oceanos e nuvens sem depender de um link externo.\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\" id=\"fig:terra\">\n![Terra vista do espaço](terra.webp)\n<div class=\"md-figure-label\" data-figure-number=\"1\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 1</div>\n<hr class=\"md-figure-divider\" style=\"width:100%; height:1px; margin:6px 0 8px; border:none; background:var(--color-text);\" />\n<p class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">A Terra aparece iluminada de forma quase completa, com continentes e oceanos em contraste.</p>\n<p class=\"md-figure-source\" style=\"margin:0; padding:0; border:0; color:var(--color-text-muted); font-size:0.76em; font-style:italic; line-height:1.5;\"><strong style=\"font-style:normal; font-weight:600;\">Fonte:</strong> <a href=\"https://images.nasa.gov/details/PIA18033\" target=\"_blank\" rel=\"noopener noreferrer\">NASA</a></p>\n</div>",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Outra citação no meio do texto: na @fig:lua, usamos o asset loca",
+      "content": "Outra citação no meio do texto: na <a class=\"md-figure-ref\" href=\"#fig:lua\" data-figure-number=\"2\">Figura 2</a>, usamos o asset local `lua.jpg` para validar o fluxo de imagens da pasta da aula.\nPara manter consistência em material escrito, você pode citar o identificador da figura como `fig:lua`.",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "![Lua em fase cheia](lua.jpg)",
+      "content": "<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\" id=\"fig:lua\">\n![Lua em fase cheia](lua.jpg)\n<div class=\"md-figure-label\" data-figure-number=\"2\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 2</div>\n<hr class=\"md-figure-divider\" style=\"width:100%; height:1px; margin:6px 0 8px; border:none; background:var(--color-text);\" />\n<p class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">A Lua em fase cheia mostra crateras e regiões escuras com boa definição.</p>\n<p class=\"md-figure-source\" style=\"margin:0; padding:0; border:0; color:var(--color-text-muted); font-size:0.76em; font-style:italic; line-height:1.5;\"><strong style=\"font-style:normal; font-weight:600;\">Fonte:</strong> <a href=\"https://images.nasa.gov/details/KSC-20240819-PH-JBS01_0022\" target=\"_blank\" rel=\"noopener noreferrer\">NASA</a></p>\n</div>",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Como comparação, imagens markdown sem  continuam funcionando e n",
+      "content": "Como comparação, imagens markdown sem `:::figure` continuam funcionando e não entram na numeração:\n\n![Terra sem bloco figure](terra.webp)",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

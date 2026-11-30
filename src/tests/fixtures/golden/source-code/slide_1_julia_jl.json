@@ -1,0 +1,12 @@
+{
+  "title": "slide-1-julia.jl",
+  "slides": [
+    {
+      "type": "code",
+      "title": "slide-1-julia.jl",
+      "content": "<section class=\"source-code-slide\"><h2>slide-1-julia.jl</h2><pre><code class=\"language-cpp\"># Comentário de linha simples: Exemplo em Julia\nprintln(&quot;Olá, Universo&quot;)\n\n#=\nComentário multilinha em Julia\nTerceira lei de Kepler: T = a^1.5\n=#\na_ua = 5.203\nprintln(&quot;Júpiter: período de &quot;, a_ua^1.5, &quot; anos&quot;)</code></pre></section>",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

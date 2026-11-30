@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório da Missão Cometa Boreal</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" id="theme" />
+
+  <style>
+    .chart-wrap {
+      width: 900px;
+      max-width: 95vw;
+      margin: 0 auto;
+    }
+    .caption {
+      font-size: 0.6em;
+      color: #475569;
+      margin-top: 8px;
+    }
+    .discussion {
+      margin-top: 12px;
+      font-size: 0.58em;
+      text-align: left;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .discussion strong {
+      color: #1e293b;
+    }
+    .summary {
+      text-align: left;
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section>
+        <h1>Relatório da Missão Cometa Boreal</h1>
+        <p>Visão geral dos indicadores de uma missão de longa duração.</p>
+      </section>
+
+      <section>
+        <section>
+          <h2>Distância percorrida (tempo vs percurso)</h2>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 960 500" width="100%" role="img" aria-label="Gráfico de linha com distância acumulada da sonda">
+              <rect x="0" y="0" width="960" height="500" fill="#ffffff" />
+
+              <line x1="90" y1="420" x2="900" y2="420" stroke="#334155" stroke-width="2" />
+              <line x1="90" y1="70" x2="90" y2="420" stroke="#334155" stroke-width="2" />
+
+              <line x1="90" y1="350" x2="900" y2="350" stroke="#e2e8f0" />
+              <line x1="90" y1="280" x2="900" y2="280" stroke="#e2e8f0" />
+              <line x1="90" y1="210" x2="900" y2="210" stroke="#e2e8f0" />
+              <line x1="90" y1="140" x2="900" y2="140" stroke="#e2e8f0" />
+
+              <text x="40" y="425" font-size="18" fill="#334155">0</text>
+              <text x="28" y="355" font-size="18" fill="#334155">250</text>
+              <text x="28" y="285" font-size="18" fill="#334155">500</text>
+              <text x="28" y="215" font-size="18" fill="#334155">750</text>
+              <text x="16" y="145" font-size="18" fill="#334155">1000</text>
+
+              <polyline
+                fill="none"
+                stroke="#0ea5e9"
+                stroke-width="4"
+                points="150,200 300,194 450,198 600,191 750,195"
+              />
+
+              <circle cx="150" cy="200" r="5" fill="#0ea5e9" />
+              <circle cx="300" cy="194" r="5" fill="#0ea5e9" />
+              <circle cx="450" cy="198" r="5" fill="#0ea5e9" />
+              <circle cx="600" cy="191" r="5" fill="#0ea5e9" />
+              <circle cx="750" cy="195" r="5" fill="#0ea5e9" />
+
+              <text x="130" y="450" font-size="18" fill="#334155">2028</text>
+              <text x="280" y="450" font-size="18" fill="#334155">2029</text>
+              <text x="430" y="450" font-size="18" fill="#334155">2030</text>
+              <text x="580" y="450" font-size="18" fill="#334155">2031</text>
+              <text x="730" y="450" font-size="18" fill="#334155">2032</text>
+
+              <text x="370" y="485" font-size="20" fill="#334155">Tempo (anos de missão)</text>
+              <text x="18" y="60" font-size="20" fill="#334155">Distância (milhões de km)</text>
+            </svg>
+            <p class="caption">Figura 1 — distância acumulada pela sonda (2028–2032).</p>
+          </div>
+        </section>
+        <section>
+          <h3>Discussão — Figura 1</h3>
+          <div class="discussion">
+            <strong>Discussão dos dados:</strong> a distância acumulada cresce de forma quase linear,
+            com pequenas oscilações entre os anos. O comportamento indica uma trajetória de cruzeiro
+            estável, sem manobras de grande variação de velocidade.
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h2>Massa por módulo da missão</h2>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 960 500" width="100%" role="img" aria-label="Gráfico de barras com a massa de cada módulo">
+              <rect x="0" y="0" width="960" height="500" fill="#ffffff" />
+
+              <line x1="90" y1="420" x2="900" y2="420" stroke="#334155" stroke-width="2" />
+              <line x1="90" y1="80" x2="90" y2="420" stroke="#334155" stroke-width="2" />
+
+              <line x1="90" y1="350" x2="900" y2="350" stroke="#e2e8f0" />
+              <line x1="90" y1="280" x2="900" y2="280" stroke="#e2e8f0" />
+              <line x1="90" y1="210" x2="900" y2="210" stroke="#e2e8f0" />
+              <line x1="90" y1="140" x2="900" y2="140" stroke="#e2e8f0" />
+
+              <rect x="170" y="160" width="110" height="260" fill="#0ea5e9" />
+              <rect x="360" y="190" width="110" height="230" fill="#22c55e" />
+              <rect x="550" y="245" width="110" height="175" fill="#f59e0b" />
+              <rect x="740" y="300" width="110" height="120" fill="#a855f7" />
+
+              <text x="205" y="445" font-size="18" fill="#334155">Módulo A</text>
+              <text x="395" y="445" font-size="18" fill="#334155">Módulo B</text>
+              <text x="585" y="445" font-size="18" fill="#334155">Instrumentos</text>
+              <text x="775" y="445" font-size="18" fill="#334155">Cápsula</text>
+
+              <text x="200" y="150" font-size="16" fill="#0f172a">780</text>
+              <text x="390" y="180" font-size="16" fill="#0f172a">690</text>
+              <text x="580" y="235" font-size="16" fill="#0f172a">525</text>
+              <text x="770" y="290" font-size="16" fill="#0f172a">360</text>
+
+              <text x="312" y="485" font-size="20" fill="#334155">Módulos</text>
+              <text x="18" y="60" font-size="20" fill="#334155">Massa (kg)</text>
+            </svg>
+            <p class="caption">Figura 2 — massa seca de cada módulo da missão.</p>
+          </div>
+        </section>
+        <section>
+          <h3>Discussão — Figura 2</h3>
+          <div class="discussion">
+            <strong>Discussão dos dados:</strong> a massa está concentrada nos módulos principais
+            (Módulo A e Módulo B), enquanto a cápsula e os instrumentos têm participação menor.
+            Isso mostra que a estrutura da missão depende sobretudo dos módulos de serviço.
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <section>
+          <h2>Reserva de energia por ano</h2>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 960 500" width="100%" role="img" aria-label="Gráfico de linha da reserva de energia">
+              <rect x="0" y="0" width="960" height="500" fill="#ffffff" />
+
+              <line x1="90" y1="420" x2="900" y2="420" stroke="#334155" stroke-width="2" />
+              <line x1="90" y1="70" x2="90" y2="420" stroke="#334155" stroke-width="2" />
+
+              <line x1="90" y1="332" x2="900" y2="332" stroke="#e2e8f0" />
+              <line x1="90" y1="244" x2="900" y2="244" stroke="#e2e8f0" />
+              <line x1="90" y1="156" x2="900" y2="156" stroke="#e2e8f0" />
+
+              <polyline
+                fill="none"
+                stroke="#ef4444"
+                stroke-width="4"
+                points="150,188 300,194 450,183 600,199 750,191"
+              />
+
+              <circle cx="150" cy="188" r="5" fill="#ef4444" />
+              <circle cx="300" cy="194" r="5" fill="#ef4444" />
+              <circle cx="450" cy="183" r="5" fill="#ef4444" />
+              <circle cx="600" cy="199" r="5" fill="#ef4444" />
+              <circle cx="750" cy="191" r="5" fill="#ef4444" />
+
+              <text x="132" y="450" font-size="18" fill="#334155">2028</text>
+              <text x="282" y="450" font-size="18" fill="#334155">2029</text>
+              <text x="432" y="450" font-size="18" fill="#334155">2030</text>
+              <text x="582" y="450" font-size="18" fill="#334155">2031</text>
+              <text x="732" y="450" font-size="18" fill="#334155">2032</text>
+
+              <text x="28" y="425" font-size="18" fill="#334155">0%</text>
+              <text x="22" y="337" font-size="18" fill="#334155">10%</text>
+              <text x="22" y="249" font-size="18" fill="#334155">20%</text>
+              <text x="22" y="161" font-size="18" fill="#334155">30%</text>
+
+              <text x="350" y="485" font-size="20" fill="#334155">Tempo (anos de missão)</text>
+              <text x="14" y="60" font-size="20" fill="#334155">Reserva (%)</text>
+            </svg>
+            <p class="caption">Figura 3 — reserva de energia anual, com pequena oscilação.</p>
+          </div>
+        </section>
+        <section>
+          <h3>Discussão — Figura 3</h3>
+          <div class="discussion">
+            <strong>Discussão dos dados:</strong> a reserva de energia também permanece estável, sem tendência
+            consistente de alta. Com distância e reserva “de lado”, o cenário indica necessidade de novos
+            painéis ou de uma revisão do consumo dos instrumentos.
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <h2>Conclusões consolidadas</h2>
+        <ul class="summary">
+          <li>A distância percorrida se mantém em crescimento estável ao longo dos anos.</li>
+          <li>A missão depende principalmente dos módulos de serviço para manter a operação.</li>
+          <li>Não há sinal de ganho expressivo de reserva de energia com a configuração atual.</li>
+          <li>Precisamos de instrumentos mais eficientes para ampliar a autonomia da missão.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      controls: true,
+      progress: true,
+      center: true,
+      transition: 'slide'
+    });
+  </script>
+</body>
+</html>

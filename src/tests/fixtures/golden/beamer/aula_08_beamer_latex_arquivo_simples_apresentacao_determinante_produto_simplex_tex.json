@@ -1,0 +1,62 @@
+[
+  {
+    "type": "markdown",
+    "title": "Determinante",
+    "filename": "Matrizes-Determinantes-e-Observa-o.md",
+    "displayName": "Matrizes, Determinantes e Observação",
+    "beamerMeta": {
+      "title": "Matrizes, Determinantes e Observação",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Determinante\n\n**Matriz explícita em \\det:**\n  $$\n\\det\\left(\n  \\begin{bmatrix}\n  1 & 2 \\\\\n  3 & 4\n  \\end{bmatrix}\n  \\right)\n$$\n\n  **O mesmo cálculo com vmatrix:**\n  $$\n\\begin{vmatrix}\n  2 & 1 \\\\\n  5 & 3\n  \\end{vmatrix}\n$$\n\n  **Formas que não fecham o determinante:**\n  $$\n\\det(A)\n  \\qquad\n  \\begin{Vmatrix}\n  x \\\\\n  y\n  \\end{Vmatrix}\n$$"
+  },
+  {
+    "type": "markdown",
+    "title": "Produto Matricial",
+    "filename": "Matrizes-Determinantes-e-Observa-o.md",
+    "displayName": "Matrizes, Determinantes e Observação",
+    "beamerMeta": {
+      "title": "Matrizes, Determinantes e Observação",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Produto Matricial\n\n**Composição de duas rotações com matrizes numéricas e \\times:**\n  $$\n\\begin{bmatrix}\n  1 & 2 \\\\\n  3 & 4\n  \\end{bmatrix}\n  \\times\n  \\begin{bmatrix}\n  5 & 6 \\\\\n  7 & 8\n  \\end{bmatrix}\n$$\n\n  **Formas que não ativam o produto reconhecido:**\n  $$\nA \\times B\n  \\qquad\n  \\begin{bmatrix}\n  1 & 2 \\\\\n  3 & 4\n  \\end{bmatrix}\n  \\begin{bmatrix}\n  5 & 6 \\\\\n  7 & 8\n  \\end{bmatrix}\n$$"
+  },
+  {
+    "type": "markdown",
+    "title": "Planejamento de Observação",
+    "filename": "Matrizes-Determinantes-e-Observa-o.md",
+    "displayName": "Matrizes, Determinantes e Observação",
+    "beamerMeta": {
+      "title": "Matrizes, Determinantes e Observação",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Planejamento de Observação\n\n**O problema inteiro em um único bloco:**\n  $$\n\\begin{aligned}\n\\max Z &= 3x_1 + 5x_2 \\\\\n  x_1 &\\le 4 \\\\\n  2x_2 &\\le 12 \\\\\n  3x_1 + 2x_2 &\\le 18 \\\\\n  x_1, x_2 &\\ge 0\n\\end{aligned}\n$$\n\n  **Leitura:** $x_1$ e $x_2$ são horas dedicadas a dois alvos; as restrições limitam tempo de telescópio e disponibilidade da equipe."
+  },
+  {
+    "type": "markdown",
+    "title": "Planejamento Fora do Escopo",
+    "filename": "Matrizes-Determinantes-e-Observa-o.md",
+    "displayName": "Matrizes, Determinantes e Observação",
+    "beamerMeta": {
+      "title": "Matrizes, Determinantes e Observação",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Planejamento Fora do Escopo\n\n**Minimização não entra no caso reconhecido:**\n  $$\n\\begin{aligned}\n\\min Z &= 3x_1 + 5x_2 \\\\\n  x_1 &\\le 4 \\\\\n  x_1, x_2 &\\ge 0\n\\end{aligned}\n$$\n\n  **Restrição com $\\ge$ também fica fora:**\n  $$\n\\begin{aligned}\n\\max Z &= 3x_1 + 5x_2 \\\\\n  x_1 + x_2 &\\ge 6 \\\\\n  x_1, x_2 &\\ge 0\n\\end{aligned}\n$$\n\n  **Leitura:** o modelo de observação precisa indicar maximização e restrições de limite superior para ser tratado como o caso principal."
+  }
+]

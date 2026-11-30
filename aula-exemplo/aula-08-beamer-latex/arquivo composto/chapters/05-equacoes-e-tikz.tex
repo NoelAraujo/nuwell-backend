@@ -1,0 +1,35 @@
+\section{Equações e TikZ}
+
+\begin{frame}{Exemplo matemático (estilo aula técnica)}
+  \begin{block}{Terceira lei de Kepler}
+    $$
+      T^2 = a^3
+    $$
+  \end{block}
+
+  \begin{exampleblock}{Matriz de rotação 2D}
+    $$
+      R =
+      \begin{bmatrix}
+        \cos\theta & -\sin\theta \\
+        \sin\theta & \cos\theta
+      \end{bmatrix}
+    $$
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Diagrama TikZ}
+\centering
+\begin{tikzpicture}[>=stealth, thick]
+  \draw[gray] (0,0) ellipse (4 and 2.2);
+  \node[circle, fill=orange, inner sep=3pt] (sol) at (-1.8,0) {};
+  \node[circle, fill=blue, inner sep=2pt] (planeta) at (3.2,1.4) {};
+  \draw[dashed] (sol) -- (planeta) node[midway, above] {$r$};
+  \draw[->, line width=1pt] (planeta) -- ++(-0.9,-0.4) node[below] {$\vec{v}$};
+  \node[below] at (sol) {Sol};
+  \node[above] at (planeta) {Planeta};
+\end{tikzpicture}
+
+\vspace{10pt}
+Órbita elíptica com o Sol em um dos focos; o raio $r$ e a velocidade $\vec{v}$ variam ao longo da volta.
+\end{frame}

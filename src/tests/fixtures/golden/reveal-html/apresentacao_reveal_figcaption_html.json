@@ -1,0 +1,35 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "apresentacao-reveal-figcaption.html",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Figuras com legenda no reveal",
+      "content": "## Figuras com legenda no reveal\n\n        Teste de figuras numeradas com **figure** e **figcaption**.",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Terra",
+      "content": "### Terra\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\">\n![Terra vista do espaço](terra.webp)\n<div class=\"md-figure-label\" data-figure-number=\"1\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 1</div>\n<hr class=\"md-figure-divider\" style=\"width:100%; height:1px; margin:6px 0 8px; border:none; background:var(--color-text);\" />\n<p class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">Terra vista do espaço, com continentes, oceanos e nuvens em contraste.</p>\n</div>",
+      "isSubtopic": false,
+      "order": 1,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    },
+    {
+      "type": "markdown",
+      "title": "Lua",
+      "content": "### Lua\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\">\n![Lua em fase cheia](lua.jpg)\n<div class=\"md-figure-label\" data-figure-number=\"1\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 1</div>\n<hr class=\"md-figure-divider\" style=\"width:100%; height:1px; margin:6px 0 8px; border:none; background:var(--color-text);\" />\n<p class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">Lua em fase cheia, com numeração contínua entre os slides.</p>\n</div>",
+      "isSubtopic": false,
+      "order": 2,
+      "linkedAssetIds": [],
+      "revealMeta": {}
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

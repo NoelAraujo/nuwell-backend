@@ -1,0 +1,69 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\setbeamertemplate{caption}[numbered]
+
+\title{Aula 10 - Figuras, Refer\^encias e Cita\c{c}\~oes}
+\author{Aula Exemplo}
+\date{\today}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Terra com cita\c{c}\~ao no texto}
+A figura 1 usada neste slide mostra a Terra vista do espa\c{c}o.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.62\textwidth]{terra.jpg}
+\caption{Terra vista do espa\c{c}o, com continentes e oceanos em contraste (\cite{terra}).}
+\label{fig:terra}
+{\footnotesize Fonte: \cite{terra}}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Lua com cita\c{c}\~ao no texto}
+A figura 2 usada neste slide mostra a Lua em fase cheia.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.34\textwidth]{lua.jpg}
+\caption{Lua em fase cheia, com crateras e regi\~oes escuras vis\'iveis (\cite{lua}).}
+\label{fig:lua}
+{\footnotesize source: \cite{lua}}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Fonte via linha Source}
+Exemplo com fonte definida em uma linha \texttt{Source:} dentro do ambiente figure; veja a figura 3.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.30\textwidth]{lua.jpg}
+\caption{Outro enquadramento da Lua, com a fonte indicada na linha seguinte (\cite{lua}).}
+\label{fig:source-line}
+{\footnotesize Source: \cite{terra,lua}}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Palavra fonte dentro da legenda}
+Neste caso, ``fonte'' aparece no \texttt{caption}, mas n\~ao deve virar bloco de fonte.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.48\textwidth]{terra.jpg}
+\caption{A palavra fonte aparece no meio da frase e n\~ao indica uma linha de origem.}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Compara\c{c}\~ao com duas refer\^encias}
+Neste slide citamos as duas fontes no texto: \cite{terra,lua}.
+\end{frame}
+
+\begin{frame}{Refer\^encias}
+\footnotesize
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+\end{frame}
+
+\end{document}

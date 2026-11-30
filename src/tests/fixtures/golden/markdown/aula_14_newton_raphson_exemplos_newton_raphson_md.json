@@ -1,0 +1,48 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplos-newton-raphson.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Newton-Raphson — Solução da Equação de Kepler",
+      "content": "# Newton-Raphson — Solução da Equação de Kepler\n\nO método de Newton-Raphson encontra raízes de funções da forma **f(x) = 0**.\nEm astronomia, ele é muito usado para resolver a equação de Kepler $M = E - e\\sin E$,\nque relaciona a anomalia média $M$ com a anomalia excêntrica $E$.\nAo clicar com o botão direito sobre uma equação desse tipo, o site oferece\no botão **🔍 Newton-Raphson**, abrindo um overlay interativo que mostra as iterações.",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Equações detectadas (clique com botão direito → 🔍 Newton-Raphson)",
+      "content": "## Equações detectadas (clique com botão direito → 🔍 Newton-Raphson)\n\n### Funções polinomiais\n\nAjustes polinomiais de curvas de luz e de calibração:\n\n$$x^2 - 4 = 0$$\n\n$$x^3 - 2x + 1 = 0$$\n\n$$x^4 - 10x^2 + 9 = 0$$\n\n$$2x^2 - 3x - 2 = 0$$\n\n### Funções irracionais\n\nRelações de escala entre raios e distâncias:\n\n$$\\sqrt{x} - 2 = 0$$\n\n$$\\sqrt{x + 3} - x = 0$$\n\n$$x - \\sqrt{x + 6} = 0$$\n\n### Funções transcendentes\n\nEquação de Kepler para diferentes excentricidades. Aqui $x$ representa a anomalia excêntrica $E$:\n\n$$x - 0.206\\sin(x) - 0.5 = 0$$\n\n$$x - 0.093\\sin(x) - 1.2 = 0$$\n\n$$x - 0.049\\sin(x) - 0.8 = 0$$\n\n$$x - 0.017\\sin(x) - 2.0 = 0$$\n\n$$x - 0.007\\sin(x) - 4.0 = 0$$\n\n### Funções mistas\n\nCorreções que combinam termos exponenciais e trigonométricos:\n\n$$x \\cdot e^{-x} - 0.5 = 0$$\n\n$$x^2 - \\cos(x) = 0$$\n\n$$\\sin(x) - x^2 + 1 = 0$$\n\n### Forma alternativa: f(x) = constante (rearranjo automático)\n\nFases e distâncias que aparecem como constantes no lado direito:\n\n$$\\sin(x) = 1$$\n\n$$e^x = 5$$\n\n$$\\cos(x) = 0.5$$\n\n$$x^2 = 3$$",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Casos especiais: o método informa o problema",
+      "content": "## Casos especiais: o método informa o problema\n\n### Sem raiz real\n\nUm modelo de energia que não admite solução real:\n\n$$x^2 + 1 = 0$$\n\n### Raiz muito distante (divergência possível dependendo do x₀)\n\nUm apontamento extremo, fora da faixa usual de observação:\n\n$$\\tan(x) - 100 = 0$$",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Equações que NÃO abrem Newton-Raphson",
+      "content": "## Equações que NÃO abrem Newton-Raphson\n\nAs equações abaixo não são da forma f(x) = 0 pura, e por isso usam\noutros recursos do site (limite, gráfico, eliminação gaussiana, etc.):\n\n### Limite\n\n$$\\lim_{x \\to 0} \\frac{\\sin(x)}{x}$$\n\n### Integral definida\n\n$$\\int_0^{\\pi} \\sin(x)\\, dx$$\n\n### Somatório\n\n$$\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$$\n\n### EDO (Equação Diferencial Ordinária)\n\n$$\\frac{dy}{dx} = x^2 - y$$\n\n### Sistema linear (Eliminação Gaussiana)\n\n$$\\begin{cases} 2x + y = 5 \\\\ x - y = 1 \\end{cases}$$\n\n### Gráfico 2D (curva sem = 0)\n\n$$y = x^2 - 4$$",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Como funciona o overlay",
+      "content": "## Como funciona o overlay\n\nAo abrir o overlay Newton-Raphson:\n\n1. O campo **f(x)** mostra a expressão detectada (editável).\n2. O campo **x₀** mostra um ponto inicial automático (ajustável).\n3. Clique **Aplicar** para recalcular com uma expressão diferente.\n4. Use **◀ Anterior** / **Próximo ▶** para navegar pelas iterações.\n5. Use **▶ Play** para ver as iterações em sequência animada.\n\nA fórmula mostrada em cada passo:\n\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$\n\n### Status de cada iteração\n\n| Status | Significado |\n|--------|-------------|\n| ✓ Raiz encontrada | `\\|f(x)\\| < 10⁻⁸` — convergiu |\n| ✖ Derivada zero | `f'(x) = 0` — método falha |\n| ✖ Fora do domínio | `f(x)` indefinido (ex: `log(-1)`) |\n| ⚠ Divergiu | `\\|x_{n+1} - xₙ\\| > 50` — raiz inexistente ou muito distante |",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

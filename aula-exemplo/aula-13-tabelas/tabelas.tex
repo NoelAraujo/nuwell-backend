@@ -1,0 +1,258 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazilian.ldf}{\usepackage[brazilian]{babel}}{\usepackage[english]{babel}}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{makecell}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{header}{RGB}{30,64,175}
+\definecolor{rowodd}{RGB}{239,246,255}
+\definecolor{roweven}{RGB}{255,255,255}
+\definecolor{highlight}{RGB}{254,243,199}
+\definecolor{danger}{RGB}{254,226,226}
+\definecolor{success}{RGB}{220,252,231}
+\definecolor{teal}{RGB}{20,184,166}
+
+\title[Tabelas de Planetas]{Tabelas de Planetas}
+\subtitle{Dados orbitais e comparações}
+\author{Aula Exemplo}
+\institute{Nuwell}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%% ─── 1. Tabela básica ─────────────────────────────────────────────
+\begin{frame}{Tabela Básica}
+  \begin{center}
+    \begin{tabular}{|c|c|c|}
+      \hline
+      \textbf{Planeta} & \textbf{Distância (UA)} & \textbf{Período (anos)} \\
+      \hline
+      Mercúrio & 0,387 & 0,241 \\
+      Vênus    & 0,723 & 0,615 \\
+      Terra    & 1,000 & 1,000 \\
+      Marte    & 1,524 & 1,881 \\
+      \hline
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+%% ─── 2. Tabela com booktabs (estilo publicação) ───────────────────
+\begin{frame}{Tabela Estilo Publicação (booktabs)}
+  \begin{center}
+    \begin{tabular}{lrr}
+      \toprule
+      \textbf{Planeta} & \textbf{Raio (km)} & \textbf{Massa ($10^{24}$ kg)} \\
+      \midrule
+      Mercúrio &  2440 &    0,330 \\
+      Vênus    &  6052 &    4,87  \\
+      Terra    &  6371 &    5,97  \\
+      Marte    &  3390 &    0,642 \\
+      Júpiter  & 69911 & 1898     \\
+      Saturno  & 58232 &  568     \\
+      \midrule
+      \textbf{Total} & -- & \textbf{2478,8} \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+%% ─── 3. Tabela com cores alternadas ──────────────────────────────
+\begin{frame}{Tabela com Linhas Coloridas}
+  \begin{center}
+    \small
+    \begin{tabular}{>{\bfseries}l r r r}
+      \rowcolor{header}\color{white}\textbf{Planeta} &
+        \color{white}\textbf{$a$ (UA)} &
+        \color{white}\textbf{$T$ (anos)} &
+        \color{white}\textbf{$T^2/a^3$} \\
+      \rowcolor{rowodd}  Mercúrio & 0,387 &  0,241 & 1,00 \\
+      \rowcolor{roweven} Vênus    & 0,723 &  0,615 & 1,00 \\
+      \rowcolor{rowodd}  Terra    & 1,000 &  1,000 & 1,00 \\
+      \rowcolor{roweven} Marte    & 1,524 &  1,881 & 1,00 \\
+      \rowcolor{rowodd}  Júpiter  & 5,203 & 11,86  & 1,00 \\
+      \rowcolor{roweven} Saturno  & 9,537 & 29,45  & 1,00 \\
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+%% ─── 4. Tabela com multirow e multicol ───────────────────────────
+\begin{frame}{Tabela com Mesclagem de Células}
+  \begin{center}
+    \begin{tabular}{|l|l|c|c|}
+      \hline
+      \multirow{2}{*}{\textbf{Tipo}} &
+      \multirow{2}{*}{\textbf{Planeta}} &
+      \multicolumn{2}{c|}{\textbf{Órbita}} \\
+      \cline{3-4}
+       & & $a$ (UA) & $T$ (anos) \\
+      \hline
+      \multirow{4}{*}{Rochoso} & Mercúrio & 0,387 & 0,241 \\
+                               & Vênus    & 0,723 & 0,615 \\
+                               & Terra    & 1,000 & 1,000 \\
+                               & Marte    & 1,524 & 1,881 \\
+      \hline
+      \multirow{2}{*}{Gigante} & Júpiter  & 5,203 & 11,86 \\
+                               & Saturno  & 9,537 & 29,45 \\
+      \hline
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+%% ─── 5. Tabela com células destacadas ────────────────────────────
+\begin{frame}{Tabela com Células Destacadas}
+  \begin{center}
+    \begin{tabular}{l c c c}
+      \toprule
+      \textbf{Métrica} & \textbf{Mercúrio} & \textbf{Terra} & \textbf{Júpiter} \\
+      \midrule
+      $a$ (UA)          & \cellcolor{highlight}0,387 & 1,000 & 5,203 \\
+      $T$ (anos)        & 0,241                      & 1,000 & \cellcolor{highlight}11,86 \\
+      Excentricidade    & \cellcolor{danger}0,206    & 0,017 & 0,049 \\
+      Raio (km)         & 2440                       & 6371  & \cellcolor{success}69911 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+%% ─── 6. Tabela tabularx (largura automática) ─────────────────────
+\begin{frame}{Tabela com Largura Automática (tabularx)}
+  \begin{center}
+    \begin{tabularx}{\textwidth}{l X r}
+      \toprule
+      \textbf{Código} & \textbf{Descrição do Planeta} & \textbf{Massa ($10^{24}$ kg)} \\
+      \midrule
+      ORB-01 & Planeta rochoso mais próximo do Sol, com órbita curta e superfície marcada por crateras & 0,330 \\
+      ORB-02 & Planeta com atmosfera densa e temperatura superficial elevada & 4,87 \\
+      ORB-03 & Planeta com água líquida e atmosfera rica em nitrogênio e oxigênio & 5,97 \\
+      ORB-04 & Planeta frio e seco, com calotas polares e tempestades de poeira & 0,642 \\
+      \midrule
+      \multicolumn{2}{l}{\textbf{Total dos internos}} & \textbf{11,8} \\
+      \bottomrule
+    \end{tabularx}
+  \end{center}
+\end{frame}
+
+%% ─── 7. Tabela numérica / dados científicos ──────────────────────
+\begin{frame}{Dados Experimentais}
+  \begin{center}
+    \begin{tabular}{r r r l}
+      \toprule
+      \textbf{$t$ (s)} & \textbf{$v$ (m/s)} & \textbf{$y$ (m)} & \textbf{Fase} \\
+      \midrule
+      0{,}00 & 0{,}000 & 0{,}000 & repouso \\
+      0{,}50 & 1{,}855 & 0{,}464 & queda   \\
+      1{,}00 & 3{,}710 & 1{,}855 & queda   \\
+      1{,}50 & 5{,}565 & 4{,}174 & queda   \\
+      2{,}00 & 7{,}420 & 7{,}420 & impacto \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{4pt}
+  {\small Queda livre em Marte --- resistência do ar desprezada ($g = 3{,}71\,\text{m/s}^2$)}
+\end{frame}
+
+%% ─── 8. Tabela comparativa lado a lado ───────────────────────────
+\begin{frame}{Comparação de Planetas}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{center}
+      \textbf{Terra}\\[4pt]
+      \begin{tabular}{l c}
+        \toprule
+        Característica & \\
+        \midrule
+        Tipo          & Rochoso \\
+        $a$ (UA)      & 1,000   \\
+        $T$ (anos)    & 1,000   \\
+        Raio (km)     & 6371    \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+
+    \column{0.48\textwidth}
+    \begin{center}
+      \textbf{Júpiter}\\[4pt]
+      \begin{tabular}{l c}
+        \toprule
+        Característica & \\
+        \midrule
+        Tipo          & Gigante \\
+        $a$ (UA)      & 5,203   \\
+        $T$ (anos)    & 11,86   \\
+        Raio (km)     & 69911   \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+%% ─── 9. Tabela de cronograma ──────────────────────────────────────
+\begin{frame}{Calendário de Observação}
+  \begin{center}
+    \small
+    \begin{tabular}{l >{\centering\arraybackslash\columncolor{success}}p{0.9cm}
+                       >{\centering\arraybackslash\columncolor{success}}p{0.9cm}
+                       >{\centering\arraybackslash\columncolor{success}}p{0.9cm}
+                       >{\centering\arraybackslash\columncolor{success}}p{0.9cm}
+                       >{\centering\arraybackslash\columncolor{highlight}}p{0.9cm}
+                       >{\centering\arraybackslash\columncolor{highlight}}p{0.9cm}
+                       >{\centering\arraybackslash}p{0.9cm}
+                       >{\centering\arraybackslash}p{0.9cm}}
+      \toprule
+      \textbf{Fase} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{S4} &
+        \textbf{S5} & \textbf{S6} & \textbf{S7} & \textbf{S8} \\
+      \midrule
+      Mapeamento & \checkmark & \checkmark &  &  &  &  &  & \\
+      Calibração &  & \checkmark & \checkmark &  &  &  &  & \\
+      Coleta     &  &  & \checkmark & \checkmark & \checkmark &  &  & \\
+      Análise    &  &  &  & \checkmark & \checkmark & \checkmark &  & \\
+      Publicação &  &  &  &  &  & \checkmark & \checkmark & \\
+      \bottomrule
+    \end{tabular}
+    \vspace{4pt}\\
+    {\tiny \colorbox{success}{~} Concluído \quad \colorbox{highlight}{~} Em andamento}
+  \end{center}
+\end{frame}
+
+%% ─── 10. Tabela com bordas personalizadas ────────────────────────
+\begin{frame}{Tabela com Bordas Personalizadas}
+  \begin{center}
+    \begin{tabular}{!{\color{teal}\vrule width 2pt} l
+                    !{\color{teal}\vrule} c c c
+                    !{\color{teal}\vrule width 2pt}}
+      \noalign{\hrule height 2pt}
+      \rowcolor{teal}
+      \color{white}\textbf{Planeta} &
+      \color{white}\textbf{$a$ (UA)} &
+      \color{white}\textbf{$T$ (anos)} &
+      \color{white}\textbf{Excentricidade} \\
+      \noalign{\hrule}
+      Mercúrio & 0{,}387 & 0{,}241 & 0{,}206 \\
+      \noalign{\hrule}
+      Vênus    & 0{,}723 & 0{,}615 & 0{,}007 \\
+      \noalign{\hrule}
+      Terra    & 1{,}000 & 1{,}000 & 0{,}017 \\
+      \noalign{\hrule}
+      Marte    & 1{,}524 & 1{,}881 & 0{,}093 \\
+      \noalign{\hrule height 2pt}
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\end{document}

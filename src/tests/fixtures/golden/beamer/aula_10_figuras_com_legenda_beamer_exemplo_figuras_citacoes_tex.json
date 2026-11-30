@@ -1,0 +1,77 @@
+[
+  {
+    "type": "markdown",
+    "title": "Terra com citac\\~ao no texto",
+    "filename": "Aula-10---Figuras-Refer-encias-e-Citac-oes.md",
+    "displayName": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+    "beamerMeta": {
+      "title": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+      "author": "Aula Exemplo",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Terra com citac\\~ao no texto\n\nA figura 1 usada neste slide mostra a Terra vista do espaco.\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\" id=\"fig:terra\">\n<img src=\"terra.jpg\" alt=\"\" style=\"display:block; max-width:100%; width:62%\">\n<div class=\"md-figure-label\" data-figure-number=\"1\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 1</div>\n\n<div class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">Terra vista do espaco, com continentes e oceanos em contraste (terra).</div>\n<div class=\"md-figure-source\" style=\"margin:0; padding:0; border:0; color:var(--color-text-muted); font-size:0.76em; font-style:italic; line-height:1.5;\"><strong style=\"font-style:normal; font-weight:600;\">Fonte:</strong> terra</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Lua com citac\\~ao no texto",
+    "filename": "Aula-10---Figuras-Refer-encias-e-Citac-oes.md",
+    "displayName": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+    "beamerMeta": {
+      "title": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+      "author": "Aula Exemplo",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Lua com citac\\~ao no texto\n\nA figura 2 usada neste slide mostra a Lua em fase cheia.\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\" id=\"fig:lua\">\n<img src=\"lua.jpg\" alt=\"\" style=\"display:block; max-width:100%; width:34%\">\n<div class=\"md-figure-label\" data-figure-number=\"2\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 2</div>\n\n<div class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">Lua em fase cheia, com crateras e regi\\~oes escuras vis\\'iveis (lua).</div>\n<div class=\"md-figure-source\" style=\"margin:0; padding:0; border:0; color:var(--color-text-muted); font-size:0.76em; font-style:italic; line-height:1.5;\"><strong style=\"font-style:normal; font-weight:600;\">Fonte:</strong> lua</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Fonte via linha Source",
+    "filename": "Aula-10---Figuras-Refer-encias-e-Citac-oes.md",
+    "displayName": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+    "beamerMeta": {
+      "title": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+      "author": "Aula Exemplo",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Fonte via linha Source\n\nExemplo com fonte definida em uma linha `Source:` dentro do ambiente figure; veja a figura 3.\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\" id=\"fig:source-line\">\n<img src=\"lua.jpg\" alt=\"\" style=\"display:block; max-width:100%; width:30%\">\n<div class=\"md-figure-label\" data-figure-number=\"3\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 3</div>\n\n<div class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">Outro enquadramento da Lua, com a fonte indicada na linha seguinte (lua).</div>\n<div class=\"md-figure-source\" style=\"margin:0; padding:0; border:0; color:var(--color-text-muted); font-size:0.76em; font-style:italic; line-height:1.5;\"><strong style=\"font-style:normal; font-weight:600;\">Fonte:</strong> terra,lua</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Palavra fonte dentro da legenda",
+    "filename": "Aula-10---Figuras-Refer-encias-e-Citac-oes.md",
+    "displayName": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+    "beamerMeta": {
+      "title": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+      "author": "Aula Exemplo",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Palavra fonte dentro da legenda\n\nNeste caso, \"fonte\" aparece no `caption`, mas n\\~ao deve virar bloco de fonte.\n\n<div class=\"md-figure\" style=\"width:min(100%, 56rem); max-width:100%; box-sizing:border-box; margin:0 auto; text-align:left;\">\n<img src=\"terra.jpg\" alt=\"\" style=\"display:block; max-width:100%; width:48%\">\n<div class=\"md-figure-label\" data-figure-number=\"4\" style=\"margin:0; font-family:var(--font-display); font-size:0.85em; font-weight:800; color:var(--color-text); letter-spacing:0.04em; text-transform:uppercase;\">Figura 4</div>\n\n<div class=\"md-figure-caption\" style=\"margin:0 0 4px; padding:0; border:0; color:var(--color-text-secondary); font-size:0.88em; line-height:1.5;\">A palavra fonte aparece no meio da frase e n\\~ao indica uma linha de origem.</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Comparac\\~ao com duas refer\\^encias",
+    "filename": "Aula-10---Figuras-Refer-encias-e-Citac-oes.md",
+    "displayName": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+    "beamerMeta": {
+      "title": "Aula 10 - Figuras, Refer\\^encias e Citac\\~oes",
+      "author": "Aula Exemplo",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Comparac\\~ao com duas refer\\^encias\n\nNeste slide citamos as duas fontes no texto: terra,lua."
+  }
+]

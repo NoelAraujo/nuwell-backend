@@ -1,0 +1,12 @@
+{
+  "title": "slide-5-go.go",
+  "slides": [
+    {
+      "type": "code",
+      "title": "slide-5-go.go",
+      "content": "<section class=\"source-code-slide\"><h2>slide-5-go.go</h2><pre><code class=\"language-cpp\">package main\n\nimport (\n    &quot;fmt&quot;\n    &quot;math&quot;\n)\n\nfunc main() {\n    // Comentário de linha simples em Go\n    fmt.Println(&quot;Olá, Universo&quot;)\n\n    /*\n      Comentário multilinha em Go\n      Terceira lei de Kepler: T = a^1.5\n    */\n    aUa := 9.537\n    fmt.Println(&quot;Saturno: período de&quot;, math.Pow(aUa, 1.5), &quot;anos&quot;)\n}</code></pre></section>",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "type": "markdown",
+    "title": "Exemplo matemático (estilo aula técnica)",
+    "filename": "05-equacoes-e-tikz.md",
+    "displayName": "05-equacoes-e-tikz",
+    "beamerMeta": {
+      "title": "",
+      "author": "",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "equacoes-e-tikz",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Exemplo matemático (estilo aula técnica)\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Terceira lei de Kepler</div>\n<div class=\"beamer-block__body\">\n\n$$\nT^2 = a^3\n$$\n\n</div>\n</div>\n\n<div class=\"beamer-block\" data-block-type=\"exampleblock\">\n<div class=\"beamer-block__title\">Matriz de rotação 2D</div>\n<div class=\"beamer-block__body\">\n\n$$\nR =\n      \\begin{bmatrix}\n        \\cos\\theta & -\\sin\\theta \\\\\n        \\sin\\theta & \\cos\\theta\n      \\end{bmatrix}\n$$\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Diagrama TikZ",
+    "filename": "05-equacoes-e-tikz.md",
+    "displayName": "05-equacoes-e-tikz",
+    "beamerMeta": {
+      "title": "",
+      "author": "",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "equacoes-e-tikz",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Diagrama TikZ\n\n\n```tikz\n\\begin{tikzpicture}[>=stealth, thick]\n  \\draw[gray] (0,0) ellipse (4 and 2.2);\n  \\node[circle, fill=orange, inner sep=3pt] (sol) at (-1.8,0) {};\n  \\node[circle, fill=blue, inner sep=2pt] (planeta) at (3.2,1.4) {};\n  \\draw[dashed] (sol) -- (planeta) node[midway, above] {$r$};\n  \\draw[->, line width=1pt] (planeta) -- ++(-0.9,-0.4) node[below] {$\\vec{v}$};\n  \\node[below] at (sol) {Sol};\n  \\node[above] at (planeta) {Planeta};\n\\end{tikzpicture}\n```\n\n\nÓrbita elíptica com o Sol em um dos focos; o raio $r$ e a velocidade $\\vec{v}$ variam ao longo da volta."
+  }
+]

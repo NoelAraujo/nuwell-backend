@@ -1,0 +1,75 @@
+{
+  "_readme": "Fixture canônica de proporções de recorte. O backend (src/utils/image-crop.js -> computeCropGeometry) e o frontend (src/lib/professor-builder/localMediaCrop.ts -> computeCropGeometry) são os dois lados do mesmo algoritmo e DEVEM produzir a mesma `expect` para cada caso. Mudar um caso aqui quebra os dois lados — este arquivo é o contrato compartilhado entre os repositórios nuwell-backend (cartão W4B2a) e nuwell-frontend (cartão W4B2b).",
+  "cases": [
+    {
+      "name": "10% so a esquerda em 800x600",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": 0.1, "topRatio": 0, "rightRatio": 0, "bottomRatio": 0 },
+      "expect": { "originX": 80, "originY": 0, "targetW": 720, "targetH": 600, "needsPadding": false }
+    },
+    {
+      "name": "10% so a direita em 800x600",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": 0, "topRatio": 0, "rightRatio": 0.1, "bottomRatio": 0 },
+      "expect": { "originX": 0, "originY": 0, "targetW": 720, "targetH": 600, "needsPadding": false }
+    },
+    {
+      "name": "5% topo + 5% base em 800x600",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": 0, "topRatio": 0.05, "rightRatio": 0, "bottomRatio": 0.05 },
+      "expect": { "originX": 0, "originY": 30, "targetW": 800, "targetH": 540, "needsPadding": false }
+    },
+    {
+      "name": "preenchimento -10% a esquerda em 800x600",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": -0.1, "topRatio": 0, "rightRatio": 0, "bottomRatio": 0 },
+      "expect": { "originX": -80, "originY": 0, "targetW": 880, "targetH": 600, "needsPadding": true }
+    },
+    {
+      "name": "assimetrico nos 4 lados em 800x600",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": 0.1, "topRatio": 0.05, "rightRatio": 0.2, "bottomRatio": 0.15 },
+      "expect": { "originX": 80, "originY": 30, "targetW": 560, "targetH": 480, "needsPadding": false }
+    },
+    {
+      "name": "dimensoes impares 801x601 com crop simetrico",
+      "width": 801,
+      "height": 601,
+      "ratios": { "leftRatio": 0.1, "topRatio": 0.05, "rightRatio": 0.1, "bottomRatio": 0.05 },
+      "expect": { "originX": 80, "originY": 30, "targetW": 641, "targetH": 541, "needsPadding": false }
+    },
+    {
+      "name": "recorte zero descartado por normalizeCropRatios",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": 0, "topRatio": 0, "rightRatio": 0, "bottomRatio": 0 },
+      "expect": null
+    },
+    {
+      "name": "recorte que come a imagem (60%+60%) descartado por MIN_REMAINING_RATIO",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": 0.6, "topRatio": 0, "rightRatio": 0.6, "bottomRatio": 0 },
+      "expect": null
+    },
+    {
+      "name": "expansao absurda (-5) descartada por MAX_EXPANSION_RATIO",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": -5, "topRatio": 0, "rightRatio": 0, "bottomRatio": 0 },
+      "expect": null
+    },
+    {
+      "name": "expansao residual (-0.002) zerada por NEGLIGIBLE_RATIO e descartada",
+      "width": 800,
+      "height": 600,
+      "ratios": { "leftRatio": -0.002, "topRatio": 0, "rightRatio": 0, "bottomRatio": 0 },
+      "expect": null
+    }
+  ]
+}

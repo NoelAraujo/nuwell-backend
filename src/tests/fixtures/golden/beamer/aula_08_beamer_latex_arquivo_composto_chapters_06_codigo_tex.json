@@ -1,0 +1,17 @@
+[
+  {
+    "type": "markdown",
+    "title": "Snippet de código (listings)",
+    "filename": "06-codigo.md",
+    "displayName": "06-codigo",
+    "beamerMeta": {
+      "title": "",
+      "author": "",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "codigo",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Snippet de código (listings)\n\n\n```python\nplanetas = [\n    {\"nome\": \"Terra\", \"a\": 1.000},\n    {\"nome\": \"Marte\", \"a\": 1.524},\n    {\"nome\": \"Jupiter\", \"a\": 5.203}\n]\n\n# Terceira lei de Kepler: T = a ** 1.5\nfor planeta in planetas:\n    periodo = planeta[\"a\"] ** 1.5\n    print(f\"{planeta['nome']}: {periodo:.3f} anos\")\n```\n"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "type": "markdown",
+    "title": "Contexto",
+    "filename": "02-visao-geral.md",
+    "displayName": "02-visao-geral",
+    "beamerMeta": {
+      "title": "",
+      "author": "",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "visao-geral",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Contexto\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Resumo</div>\n<div class=\"beamer-block__body\">\n\nEsta apresentação descreve o Sistema Solar e as leis de Kepler com conteúdo\n    didático autoral, sem reprodução de textos de terceiros.\n\n</div>\n</div>\n\n<div class=\"beamer-block\" data-block-type=\"alertblock\">\n<div class=\"beamer-block__title\">Compatibilidade testada</div>\n<div class=\"beamer-block__body\">\n\nLayout customizado, blocos Beamer, overlays, citações e bibliografia modular.\n\n</div>\n</div>"
+  }
+]

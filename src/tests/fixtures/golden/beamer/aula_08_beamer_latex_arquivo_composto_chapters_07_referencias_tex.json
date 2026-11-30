@@ -1,0 +1,17 @@
+[
+  {
+    "type": "markdown",
+    "title": "Conclusão",
+    "filename": "07-referencias.md",
+    "displayName": "07-referencias",
+    "beamerMeta": {
+      "title": "",
+      "author": "",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "referencias",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Conclusão\n\n- Arquivo principal modular com múltiplos `\\input`.\n- Diferentes recursos Beamer no mesmo projeto.\n- Citações no corpo para validação bibliográfica: dados-orbitais,leis-kepler,gravitacao."
+  }
+]

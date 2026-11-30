@@ -1,0 +1,17 @@
+[
+  {
+    "type": "markdown",
+    "title": "Objetivo do arquivo modular",
+    "filename": "01-capa.md",
+    "displayName": "01-capa",
+    "beamerMeta": {
+      "title": "",
+      "author": "",
+      "institute": "",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Objetivo do arquivo modular\n\n- Apresentar o Sistema Solar e as leis que descrevem suas órbitas.\n- Validar o parsing de um Beamer modular com arquivo principal.\n- Validar `\\input` em sete arquivos menores.\n- Validar imagens, colunas, tabela, equações, TikZ e código.\n- Validar citações com `\\citep` e referências."
+  }
+]

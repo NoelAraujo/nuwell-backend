@@ -1,0 +1,108 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplo-open-response.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Tamanho aparente da Lua — a ilusão do horizonte.",
+      "content": "<div id=\"nuwell-inline-activity-open-response-e7a698908944\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"open-response-e7a698908944\" data-inline-activity-type=\"open-response\"></div>",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "open-response-e7a698908944",
+          "activityKey": "open-response-e7a698908944",
+          "type": "open-response",
+          "prompt": "Tamanho aparente da Lua — a ilusão do horizonte.\n\nObserve o esquema e, no papel, desenhe as linhas de visada para a Lua no horizonte e para a Lua alta no céu.\nDepois, envie **uma foto da sua resolução** com a comparação dos tamanhos angulares.\n\n```tikz\n\\begin{tikzpicture}[scale=1.0]\n  % Linha do horizonte\n  \\fill[gray!30] (-0.9,-0.25) rectangle (7.6,-0.05);\n  \\draw[thick] (-0.9,-0.05) -- (7.6,-0.05);\n\n  % Observador\n  \\draw[fill=gray!10, thick] (0.2,0.2) circle (0.22);\n  \\node at (0.2,0.65) {observador};\n\n  % Lua no horizonte\n  \\draw[fill=gray!25, thick] (5.8,0.55) circle (0.55);\n\n  % Lua alta no céu\n  \\draw[fill=gray!25, thick] (3.0,3.3) circle (0.55);\n\n  % Linhas de visada\n  \\draw[->, very thick] (0.45,0.2) -- (5.22,0.5);\n  \\draw[->, very thick] (0.45,0.2) -- (2.55,3.05);\n\n  % Rótulos\n  \\node[right] at (6.0,0.55) {Lua no horizonte};\n  \\node[right] at (3.2,3.3) {Lua alta};\n  \\node at (3.0,-0.5) {Mesma Lua, duas direções de visada};\n\\end{tikzpicture}\n```",
+          "promptHtml": "<p>Tamanho aparente da Lua — a ilusão do horizonte.</p>\n<p>Observe o esquema e, no papel, desenhe as linhas de visada para a Lua no horizonte e para a Lua alta no céu.<br />Depois, envie <strong>uma foto da sua resolução</strong> com a comparação dos tamanhos angulares.</p>\n<pre class=\"md-code-block\"><code class=\"language-tikz\">\\begin{tikzpicture}[scale=1.0]\n  % Linha do horizonte\n  \\fill[gray!30] (-0.9,-0.25) rectangle (7.6,-0.05);\n  \\draw[thick] (-0.9,-0.05) -- (7.6,-0.05);\n\n  % Observador\n  \\draw[fill=gray!10, thick] (0.2,0.2) circle (0.22);\n  \\node at (0.2,0.65) {observador};\n\n  % Lua no horizonte\n  \\draw[fill=gray!25, thick] (5.8,0.55) circle (0.55);\n\n  % Lua alta no céu\n  \\draw[fill=gray!25, thick] (3.0,3.3) circle (0.55);\n\n  % Linhas de visada\n  \\draw[-&gt;, very thick] (0.45,0.2) -- (5.22,0.5);\n  \\draw[-&gt;, very thick] (0.45,0.2) -- (2.55,3.05);\n\n  % Rótulos\n  \\node[right] at (6.0,0.55) {Lua no horizonte};\n  \\node[right] at (3.2,3.3) {Lua alta};\n  \\node at (3.0,-0.5) {Mesma Lua, duas direções de visada};\n\\end{tikzpicture}</code></pre>",
+          "inputType": "text",
+          "maxLength": 500,
+          "rawContent": ":::open-response\nTamanho aparente da Lua — a ilusão do horizonte.\n\nObserve o esquema e, no papel, desenhe as linhas de visada para a Lua no horizonte e para a Lua alta no céu.\nDepois, envie **uma foto da sua resolução** com a comparação dos tamanhos angulares.\n\n```tikz\n\\begin{tikzpicture}[scale=1.0]\n  % Linha do horizonte\n  \\fill[gray!30] (-0.9,-0.25) rectangle (7.6,-0.05);\n  \\draw[thick] (-0.9,-0.05) -- (7.6,-0.05);\n\n  % Observador\n  \\draw[fill=gray!10, thick] (0.2,0.2) circle (0.22);\n  \\node at (0.2,0.65) {observador};\n\n  % Lua no horizonte\n  \\draw[fill=gray!25, thick] (5.8,0.55) circle (0.55);\n\n  % Lua alta no céu\n  \\draw[fill=gray!25, thick] (3.0,3.3) circle (0.55);\n\n  % Linhas de visada\n  \\draw[->, very thick] (0.45,0.2) -- (5.22,0.5);\n  \\draw[->, very thick] (0.45,0.2) -- (2.55,3.05);\n\n  % Rótulos\n  \\node[right] at (6.0,0.55) {Lua no horizonte};\n  \\node[right] at (3.2,3.3) {Lua alta};\n  \\node at (3.0,-0.5) {Mesma Lua, duas direções de visada};\n\\end{tikzpicture}\n```\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Considere a tabela de tamanhos e distâncias de três astros visto",
+      "content": "<div id=\"nuwell-inline-activity-open-response-c8342829ff0a\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"open-response-c8342829ff0a\" data-inline-activity-type=\"open-response\"></div>",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "open-response-c8342829ff0a",
+          "activityKey": "open-response-c8342829ff0a",
+          "type": "open-response",
+          "prompt": "Considere a tabela de tamanhos e distâncias de três astros vistos da Terra.\n\n| Objeto | Distância média (km) | Diâmetro real (km) | Diâmetro angular aproximado |\n|---|---:|---:|---:|\n| Lua | 384 400 | 3 474 | 0,52° |\n| Sol | 149 600 000 | 1 392 000 | 0,53° |\n| Júpiter | 628 700 000 | 139 820 | 0,013° |\n\nExplique, em texto aberto, por que o Sol e a Lua parecem ter tamanhos semelhantes no céu, apesar da enorme diferença de diâmetro real.\nNa resposta, inclua o critério usado e, se fizer contas no papel, envie **foto da resolução**.",
+          "promptHtml": "<p>Considere a tabela de tamanhos e distâncias de três astros vistos da Terra.</p>\n<div class=\"md-table-wrap\"><table class=\"md-table md-table--interactive\"><thead><tr><th>Objeto</th><th>Distância média (km)</th><th>Diâmetro real (km)</th><th>Diâmetro angular aproximado</th></tr></thead><tbody><tr><td>Lua</td><td>384 400</td><td>3 474</td><td>0,52°</td></tr><tr><td>Sol</td><td>149 600 000</td><td>1 392 000</td><td>0,53°</td></tr><tr><td>Júpiter</td><td>628 700 000</td><td>139 820</td><td>0,013°</td></tr></tbody></table></div>\n<p>Explique, em texto aberto, por que o Sol e a Lua parecem ter tamanhos semelhantes no céu, apesar da enorme diferença de diâmetro real.<br />Na resposta, inclua o critério usado e, se fizer contas no papel, envie <strong>foto da resolução</strong>.</p>",
+          "inputType": "text",
+          "maxLength": 500,
+          "rawContent": ":::open-response\nConsidere a tabela de tamanhos e distâncias de três astros vistos da Terra.\n\n| Objeto | Distância média (km) | Diâmetro real (km) | Diâmetro angular aproximado |\n|---|---:|---:|---:|\n| Lua | 384 400 | 3 474 | 0,52° |\n| Sol | 149 600 000 | 1 392 000 | 0,53° |\n| Júpiter | 628 700 000 | 139 820 | 0,013° |\n\nExplique, em texto aberto, por que o Sol e a Lua parecem ter tamanhos semelhantes no céu, apesar da enorme diferença de diâmetro real.\nNa resposta, inclua o critério usado e, se fizer contas no papel, envie **foto da resolução**.\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Para estimar o tamanho angular de um astro, use as relações:",
+      "content": "<div id=\"nuwell-inline-activity-open-response-78862c13e1e3\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"open-response-78862c13e1e3\" data-inline-activity-type=\"open-response\"></div>",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "open-response-78862c13e1e3",
+          "activityKey": "open-response-78862c13e1e3",
+          "type": "open-response",
+          "prompt": "Para estimar o tamanho angular de um astro, use as relações:\n\n$$\n\\theta = \\frac{D}{d}\n$$\n\n$$\n\\theta_{\\text{rad}} \\approx \\frac{D}{d}\n$$\n\n$$\nd = \\frac{D}{\\theta}\n$$\n\nDerive a expressão final de $d$ em função de $D$ e $\\theta$, lembrando que $\\theta$ deve estar em radianos.\nVocê pode responder de duas formas:\n- enviar **a expressão final** no campo de texto; ou\n- enviar **foto da derivação no papel**.",
+          "promptHtml": "<p>Para estimar o tamanho angular de um astro, use as relações:</p>\n<div class=\"md-math-display\">$$\n\\theta = \\frac{D}{d}\n$$</div>\n<div class=\"md-math-display\">$$\n\\theta_{\\text{rad}} \\approx \\frac{D}{d}\n$$</div>\n<div class=\"md-math-display\">$$\nd = \\frac{D}{\\theta}\n$$</div>\n<p>Derive a expressão final de $d$ em função de $D$ e $\\theta$, lembrando que $\\theta$ deve estar em radianos.<br />Você pode responder de duas formas:</p>\n<ul>\n<li>enviar <strong>a expressão final</strong> no campo de texto; ou</li>\n<li>enviar <strong>foto da derivação no papel</strong>.</li>\n</ul>",
+          "inputType": "text",
+          "maxLength": 500,
+          "rawContent": ":::open-response\nPara estimar o tamanho angular de um astro, use as relações:\n\n$$\n\\theta = \\frac{D}{d}\n$$\n\n$$\n\\theta_{\\text{rad}} \\approx \\frac{D}{d}\n$$\n\n$$\nd = \\frac{D}{\\theta}\n$$\n\nDerive a expressão final de $d$ em função de $D$ e $\\theta$, lembrando que $\\theta$ deve estar em radianos.\nVocê pode responder de duas formas:\n- enviar **a expressão final** no campo de texto; ou\n- enviar **foto da derivação no papel**.\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Órbita elíptica: observe o esquema e escreva a expressão da velo",
+      "content": "<div id=\"nuwell-inline-activity-open-response-aaa4d16765d0\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"open-response-aaa4d16765d0\" data-inline-activity-type=\"open-response\"></div>",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "open-response-aaa4d16765d0",
+          "activityKey": "open-response-aaa4d16765d0",
+          "type": "open-response",
+          "prompt": "Órbita elíptica: observe o esquema e escreva a expressão da velocidade orbital em um ponto qualquer da trajetória.\n\n```tikz\n\\begin{tikzpicture}[scale=1.0]\n  % Elipse da órbita\n  \\draw[fill=gray!8, thick] (0,0) ellipse (4.8 and 1.5);\n\n  % Sol no foco\n  \\fill[gray!60] (1.9,0) circle (0.18);\n  \\node[below] at (1.9,-0.2) {Sol};\n\n  % Planeta em um ponto da órbita\n  \\fill (2.6,0.95) circle (0.09);\n  \\draw[->, thick] (1.9,0) -- (2.6,0.95);\n  \\node[right] at (2.65,1.0) {$r$};\n\n  % Semieixo maior\n  \\draw[<->] (-4.8,-2.0) -- (4.8,-2.0);\n  \\node at (0,-2.3) {$2a$};\n\n  \\node at (0,1.9) {Órbita elíptica com o Sol em um dos focos};\n\\end{tikzpicture}\n```\n\nUse a relação $v^2 = GM\\left(\\dfrac{2}{r} - \\dfrac{1}{a}\\right)$ e informe **em que ponto da órbita a velocidade é máxima**.\nSe preferir, envie foto da conta no caderno.",
+          "promptHtml": "<p>Órbita elíptica: observe o esquema e escreva a expressão da velocidade orbital em um ponto qualquer da trajetória.</p>\n<pre class=\"md-code-block\"><code class=\"language-tikz\">\\begin{tikzpicture}[scale=1.0]\n  % Elipse da órbita\n  \\draw[fill=gray!8, thick] (0,0) ellipse (4.8 and 1.5);\n\n  % Sol no foco\n  \\fill[gray!60] (1.9,0) circle (0.18);\n  \\node[below] at (1.9,-0.2) {Sol};\n\n  % Planeta em um ponto da órbita\n  \\fill (2.6,0.95) circle (0.09);\n  \\draw[-&gt;, thick] (1.9,0) -- (2.6,0.95);\n  \\node[right] at (2.65,1.0) {$r$};\n\n  % Semieixo maior\n  \\draw[&lt;-&gt;] (-4.8,-2.0) -- (4.8,-2.0);\n  \\node at (0,-2.3) {$2a$};\n\n  \\node at (0,1.9) {Órbita elíptica com o Sol em um dos focos};\n\\end{tikzpicture}</code></pre>\n<p>Use a relação $v^2 = GM\\left(\\dfrac{2}{r} - \\dfrac{1}{a}\\right)$ e informe <strong>em que ponto da órbita a velocidade é máxima</strong>.<br />Se preferir, envie foto da conta no caderno.</p>",
+          "inputType": "text",
+          "maxLength": 500,
+          "rawContent": ":::open-response\nÓrbita elíptica: observe o esquema e escreva a expressão da velocidade orbital em um ponto qualquer da trajetória.\n\n```tikz\n\\begin{tikzpicture}[scale=1.0]\n  % Elipse da órbita\n  \\draw[fill=gray!8, thick] (0,0) ellipse (4.8 and 1.5);\n\n  % Sol no foco\n  \\fill[gray!60] (1.9,0) circle (0.18);\n  \\node[below] at (1.9,-0.2) {Sol};\n\n  % Planeta em um ponto da órbita\n  \\fill (2.6,0.95) circle (0.09);\n  \\draw[->, thick] (1.9,0) -- (2.6,0.95);\n  \\node[right] at (2.65,1.0) {$r$};\n\n  % Semieixo maior\n  \\draw[<->] (-4.8,-2.0) -- (4.8,-2.0);\n  \\node at (0,-2.3) {$2a$};\n\n  \\node at (0,1.9) {Órbita elíptica com o Sol em um dos focos};\n\\end{tikzpicture}\n```\n\nUse a relação $v^2 = GM\\left(\\dfrac{2}{r} - \\dfrac{1}{a}\\right)$ e informe **em que ponto da órbita a velocidade é máxima**.\nSe preferir, envie foto da conta no caderno.\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Terceira lei de Kepler para os planetas do Sistema Solar.",
+      "content": "<div id=\"nuwell-inline-activity-open-response-9eac2ef08219\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"open-response-9eac2ef08219\" data-inline-activity-type=\"open-response\"></div>",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "open-response-9eac2ef08219",
+          "activityKey": "open-response-9eac2ef08219",
+          "type": "open-response",
+          "prompt": "Terceira lei de Kepler para os planetas do Sistema Solar.\n\n$$\nT^2 = a^3\n$$\n\nCom $T$ em anos e $a$ em unidades astronômicas, mostre no papel como o semieixo maior influencia o período.\nConclua: se $a$ dobra, $T$ aumenta, diminui ou permanece igual? Em qual fator?\n\nResponda com:\n- **foto da sua resolução**, ou\n- **frase curta com o resultado final** (incluindo o fator).",
+          "promptHtml": "<p>Terceira lei de Kepler para os planetas do Sistema Solar.</p>\n<div class=\"md-math-display\">$$\nT^2 = a^3\n$$</div>\n<p>Com $T$ em anos e $a$ em unidades astronômicas, mostre no papel como o semieixo maior influencia o período.<br />Conclua: se $a$ dobra, $T$ aumenta, diminui ou permanece igual? Em qual fator?</p>\n<p>Responda com:</p>\n<ul>\n<li><strong>foto da sua resolução</strong>, ou</li>\n<li><strong>frase curta com o resultado final</strong> (incluindo o fator).</li>\n</ul>",
+          "inputType": "text",
+          "maxLength": 500,
+          "rawContent": ":::open-response\nTerceira lei de Kepler para os planetas do Sistema Solar.\n\n$$\nT^2 = a^3\n$$\n\nCom $T$ em anos e $a$ em unidades astronômicas, mostre no papel como o semieixo maior influencia o período.\nConclua: se $a$ dobra, $T$ aumenta, diminui ou permanece igual? Em qual fator?\n\nResponda com:\n- **foto da sua resolução**, ou\n- **frase curta com o resultado final** (incluindo o fator).\n:::"
+        }
+      ]
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

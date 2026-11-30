@@ -1,0 +1,61 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "Estrutura do Sistema Solar",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Estrutura do Sistema Solar: um modelo em Python",
+      "content": "# Estrutura do Sistema Solar: um modelo em Python\n\nO Sistema Solar pode ser organizado em três faixas: o Sol, os planetas e os pequenos corpos (asteroides, cometas e satélites). A Programação Orientada a Objetos (POO) ajuda a modelar esses grupos com dados e regras. Aqui vamos usar **corpos celestes**, **órbitas** e **características** para ilustrar os conceitos.\n\n![Imagem do Sol obtida pelo observatório solar (NASA)](sol.jpg)\n\n*Figura de apoio: use esta imagem para introduzir o Sol como fonte dominante de massa e energia antes dos exemplos em Python.*",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "1. O que é uma Classe?",
+      "content": "## 1. O que é uma Classe?\n\nUma **classe** é um molde para representar um tipo de entidade, por exemplo um corpo celeste.\n\n```python\nclass CorpoCeleste:\n    pass\n\n# Instanciando um objeto\nsol = CorpoCeleste()\n```",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "2. Atributos (Características)",
+      "content": "## 2. Atributos (Características)\n\nEm astronomia, atributos podem ser nome, categoria e raio. A unidade de raio precisa ser registrada junto com o valor.\n\n```python\nclass CorpoCeleste:\n    def __init__(self, nome, categoria, raio_km):\n        self.nome = nome\n        self.categoria = categoria\n        self.raio_km = raio_km\n\nterra = CorpoCeleste(\n    \"Terra\",\n    \"planeta rochoso\",\n    6371\n)\n\nprint(f\"{terra.nome} ({terra.categoria}) — raio {terra.raio_km} km\")\n```",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "3. Métodos (Comportamentos)",
+      "content": "## 3. Métodos (Comportamentos)\n\nMétodos podem encapsular operações úteis para a análise, como estimar o período orbital pela terceira lei de Kepler.\n\n```python\nclass Planeta:\n    def __init__(self, nome, categoria, a_ua):\n        self.nome = nome\n        self.categoria = categoria\n        self.a_ua = a_ua\n\n    def periodo_kepler(self):\n        return self.a_ua ** 1.5\n\n    def resumo(self):\n        return f\"{self.nome}: {self.periodo_kepler():.2f} anos para uma volta completa\"\n\njupiter = Planeta(\"Júpiter\", \"gigante gasoso\", 5.203)\nprint(jupiter.resumo())\nprint(round(jupiter.periodo_kepler(), 2))\n```",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "4. Herança (Especialização de Corpos)",
+      "content": "## 4. Herança (Especialização de Corpos)\n\nPodemos derivar classes específicas para grupos com regras próprias, sem repetir os atributos básicos.\n\n```python\nclass CorpoCeleste:\n    def __init__(self, nome, categoria):\n        self.nome = nome\n        self.categoria = categoria\n\nclass Planeta(CorpoCeleste):\n    def __init__(self, nome, categoria, a_ua, excentricidade):\n        super().__init__(nome, categoria)\n        self.a_ua = a_ua\n        self.excentricidade = excentricidade\n\n    def descrever_orbita(self):\n        return f\"{self.nome}: a = {self.a_ua} UA, e = {self.excentricidade}.\"\n\nmarte = Planeta(\"Marte\", \"planeta rochoso\", 1.524, 0.093)\nprint(marte.descrever_orbita())\n```",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "5. Exemplo Final Completo",
+      "content": "## 5. Exemplo Final Completo\n\nConsolidando classes para comparar características entre corpos celestes:\n\n```python\nclass CorpoCeleste:\n    def __init__(self, nome, categoria, caracteristicas):\n        self.nome = nome\n        self.categoria = categoria\n        self.caracteristicas = set(caracteristicas)\n\n    def caracteristicas_comuns(self, outro_corpo):\n        return self.caracteristicas.intersection(outro_corpo.caracteristicas)\n\nclass Planeta(CorpoCeleste):\n    def __init__(self, nome, caracteristicas, a_ua):\n        super().__init__(nome, \"planeta\", caracteristicas)\n        self.a_ua = a_ua\n\nmarte = Planeta(\"Marte\", [\"superfície sólida\", \"atmosfera fina\", \"satélites\"], 1.524)\njupiter = Planeta(\"Júpiter\", [\"atmosfera espessa\", \"anéis\", \"satélites\"], 5.203)\nsaturno = Planeta(\"Saturno\", [\"atmosfera espessa\", \"anéis\", \"satélites\"], 9.537)\n\nfor corpo in [marte, jupiter, saturno]:\n    print(f\"{corpo.nome} ({corpo.categoria}) -> {len(corpo.caracteristicas)} características\")\n\nprint(\"\\nCaracterísticas compartilhadas entre Júpiter e Saturno:\")\nprint(jupiter.caracteristicas_comuns(saturno))\n```",
+      "isSubtopic": false,
+      "order": 5000,
+      "linkedAssetIds": []
+    }
+  ],
+  "coverMetadata": {
+    "title": "Estrutura do Sistema Solar",
+    "professorName": "Equipe de Astronomia",
+    "institutionName": "Nuwell University"
+  },
+  "linkedAssets": [],
+  "diagnostics": []
+}

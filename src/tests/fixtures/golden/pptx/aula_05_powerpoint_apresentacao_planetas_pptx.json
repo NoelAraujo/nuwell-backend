@@ -1,0 +1,289 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "apresentacao_planetas.pptx",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Do Sistema Solar às Leis de Kepler",
+      "content": "## Do Sistema Solar às Leis de Kepler\n### Uma introdução às órbitas planetárias\nAula Exemplo · Nuwell",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": [],
+      "pptxMeta": {
+        "layoutName": "Title Slide",
+        "backgroundColor": "#ffffff",
+        "layout": {
+          "slideSize": {
+            "cx": 9144000,
+            "cy": 6858000
+          },
+          "elements": [
+            {
+              "id": "t-1-1",
+              "type": "text",
+              "role": "title",
+              "text": "Do Sistema Solar às Leis de Kepler",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.17497812773403323,
+                "w": 0.9,
+                "h": 0.21872265966754156
+              },
+              "style": {
+                "fontSizePx": 53
+              }
+            },
+            {
+              "id": "t-1-2",
+              "type": "text",
+              "role": "body",
+              "text": "Uma introdução às órbitas planetárias",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.4228638086905803,
+                "w": 0.8,
+                "h": 0.17497812773403323
+              },
+              "style": {
+                "fontSizePx": 29
+              }
+            },
+            {
+              "id": "t-1-3",
+              "type": "text",
+              "role": "body",
+              "text": "Aula Exemplo · Nuwell",
+              "bounds": {
+                "x": 0.1,
+                "y": 0.8165645960921551,
+                "w": 0.8,
+                "h": 0.08748906386701662
+              },
+              "style": {
+                "fontSizePx": 19
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Distâncias e períodos",
+      "content": "## Distâncias e períodos\n| Planeta | a (UA) | Período (anos) |\n| --- | --- | --- |\n| Mercúrio | 0,387 | 0,241 |\n| Vênus | 0,723 | 0,615 |\n| Terra | 1,000 | 1,000 |\n| Marte | 1,524 | 1,881 |\n| Júpiter | 5,203 | 11,86 |\n| Saturno | 9,537 | 29,45 |\n\nDados orbitais dos seis planetas usados no curso.",
+      "isSubtopic": false,
+      "order": 1,
+      "linkedAssetIds": [],
+      "pptxMeta": {
+        "layoutName": "Title and Content",
+        "backgroundColor": "#ffffff",
+        "layout": {
+          "slideSize": {
+            "cx": 9144000,
+            "cy": 6858000
+          },
+          "elements": [
+            {
+              "id": "t-2-1",
+              "type": "text",
+              "role": "title",
+              "text": "Distâncias e períodos",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.04004636920384952,
+                "w": 0.9,
+                "h": 0.13123359580052493
+              },
+              "style": {
+                "fontSizePx": 43
+              }
+            },
+            {
+              "id": "t-2-2",
+              "type": "text",
+              "role": "body",
+              "text": "Dados orbitais dos seis planetas usados no curso.",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.7728200641586468,
+                "w": 0.9,
+                "h": 0.07290755322251385
+              },
+              "style": {
+                "fontSizePx": 19
+              }
+            },
+            {
+              "id": "tbl-2-1",
+              "type": "table",
+              "role": "table",
+              "rows": [
+                [
+                  "Planeta",
+                  "a (UA)",
+                  "Período (anos)"
+                ],
+                [
+                  "Mercúrio",
+                  "0,387",
+                  "0,241"
+                ],
+                [
+                  "Vênus",
+                  "0,723",
+                  "0,615"
+                ],
+                [
+                  "Terra",
+                  "1,000",
+                  "1,000"
+                ],
+                [
+                  "Marte",
+                  "1,524",
+                  "1,881"
+                ],
+                [
+                  "Júpiter",
+                  "5,203",
+                  "11,86"
+                ],
+                [
+                  "Saturno",
+                  "9,537",
+                  "29,45"
+                ]
+              ],
+              "columnAlignments": [
+                "left",
+                "center",
+                "center"
+              ],
+              "bounds": {
+                "x": 0.05,
+                "y": 0.2041411490230388,
+                "w": 0.9,
+                "h": 0.5249343832020997
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Leis de Kepler",
+      "content": "## Leis de Kepler\n- Primeira lei: a órbita é uma elipse com o Sol em um dos focos.\n- Segunda lei: o raio vetorial varre áreas iguais em tempos iguais.\n- Terceira lei: o quadrado do período é proporcional ao cubo da distância média.\nA relação T² = a³ vale com T em anos e a em unidades astronômicas.",
+      "isSubtopic": false,
+      "order": 2,
+      "linkedAssetIds": [],
+      "pptxMeta": {
+        "layoutName": "Title and Content",
+        "backgroundColor": "#ffffff",
+        "layout": {
+          "slideSize": {
+            "cx": 9144000,
+            "cy": 6858000
+          },
+          "elements": [
+            {
+              "id": "t-3-1",
+              "type": "text",
+              "role": "title",
+              "text": "Leis de Kepler",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.04004636920384952,
+                "w": 0.9,
+                "h": 0.13123359580052493
+              },
+              "style": {
+                "fontSizePx": 43
+              }
+            },
+            {
+              "id": "t-3-2",
+              "type": "text",
+              "role": "body",
+              "text": "- Primeira lei: a órbita é uma elipse com o Sol em um dos focos.\n- Segunda lei: o raio vetorial varre áreas iguais em tempos iguais.\n- Terceira lei: o quadrado do período é proporcional ao cubo da distância média.\nA relação T² = a³ vale com T em anos e a em unidades astronômicas.",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.2041411490230388,
+                "w": 0.9,
+                "h": 0.5540974044911052
+              },
+              "style": {
+                "fontSizePx": 29
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Marte em close",
+      "content": "## Marte em close\n| <span style=\"width:46%\"></span> | <span style=\"width:54%\"></span> |\n| --- | --- |\n| <ul><li>Marte é o quarto planeta a partir do Sol.</li><li>Sua distância média é de 1,524 UA.</li><li>O período orbital completo leva cerca de 1,881 ano terrestre.</li></ul> | <img src=\"ppt/media/marte.jpg\" alt=\"marte.jpg\" width=\"399\" height=\"441\" style=\"width:399px; width:calc(399px * var(--slides-zoom, 1)); max-width:100%; height:auto;\" data-slide-media-base-width=\"399\" data-slide-media-base-height=\"441\" /> |",
+      "isSubtopic": false,
+      "order": 3,
+      "linkedAssetIds": [],
+      "pptxMeta": {
+        "layoutName": "Title and Content",
+        "backgroundColor": "#ffffff",
+        "layout": {
+          "slideSize": {
+            "cx": 9144000,
+            "cy": 6858000
+          },
+          "elements": [
+            {
+              "id": "t-4-1",
+              "type": "text",
+              "role": "title",
+              "text": "Marte em close",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.04004636920384952,
+                "w": 0.9,
+                "h": 0.13123359580052493
+              },
+              "style": {
+                "fontSizePx": 43
+              }
+            },
+            {
+              "id": "t-4-2",
+              "type": "text",
+              "role": "body",
+              "text": "- Marte é o quarto planeta a partir do Sol.\n- Sua distância média é de 1,524 UA.\n- O período orbital completo leva cerca de 1,881 ano terrestre.",
+              "bounds": {
+                "x": 0.05,
+                "y": 0.189559638378536,
+                "w": 0.36089238845144356,
+                "h": 0.5540974044911052
+              },
+              "style": {
+                "fontSizePx": 27
+              }
+            },
+            {
+              "id": "i-4-1",
+              "type": "image",
+              "role": "picture",
+              "src": "ppt/media/marte.jpg",
+              "alt": "Imagem 1",
+              "bounds": {
+                "x": 0.4483814523184602,
+                "y": 0.189559638378536,
+                "w": 0.41557305336832895,
+                "h": 0.6124234470691163
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

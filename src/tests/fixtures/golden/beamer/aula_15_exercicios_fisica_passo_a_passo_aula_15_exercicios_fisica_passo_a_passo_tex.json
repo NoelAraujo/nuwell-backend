@@ -1,0 +1,227 @@
+[
+  {
+    "type": "markdown",
+    "title": "Objetivo da aula",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Objetivo da aula\n\n- Resolver três exercícios de gravitação com derivação detalhada.\n- Mostrar a passagem de uma expressão principal para as etapas intermediárias.\n- Usar blocos de `align` para tornar cada transformação explícita.\n- Fechar cada problema com o resultado e uma leitura física curta.\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Estrutura</div>\n<div class=\"beamer-block__body\">\n\nCada exercício aparece em dois ou três slides: enunciado, desenvolvimento e resposta final.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Roteiro",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Roteiro\n\n1. Leis de Kepler: período orbital de Marte a partir da distância média.\n2. Gravitação: força entre a Terra e a Lua.\n3. Velocidade orbital: velocidade da Terra em torno do Sol.\n\n<div class=\"beamer-block\" data-block-type=\"alertblock\">\n<div class=\"beamer-block__title\">Ideia central</div>\n<div class=\"beamer-block__body\">\n\nEm todos os casos, a solução começa com a expressão física principal e vai sendo aberta em etapas curtas.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Exercício 1: período orbital de Marte",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "leis-de-kepler",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Exercício 1: período orbital de Marte\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Enunciado</div>\n<div class=\"beamer-block__body\">\n\nMarte orbita o Sol a uma distância média de $1{,}524$ UA.\n    Use a terceira lei de Kepler para estimar o período orbital em anos.\n\n</div>\n</div>\n\n- Dado principal: $a = 1{,}524$ UA.\n- A terceira lei na forma $T^2 = a^3$ vale com $T$ em anos e $a$ em UA."
+  },
+  {
+    "type": "markdown",
+    "title": "Leis de Kepler: abertura da derivação",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "leis-de-kepler",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Leis de Kepler: abertura da derivação\n\nPartindo da relação principal:\n  $$\n\\begin{aligned}\nT^2 &= a^3 \\\\\n    T &= a^{3/2} \\\\\n      &= (1{,}524)^{3/2}.\n\\end{aligned}\n$$\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Leitura física</div>\n<div class=\"beamer-block__body\">\n\nO período cresce mais rápido que a distância: dobrar a distância aumenta o período por um fator próximo de $2{,}83$.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Leis de Kepler: fechamento",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "leis-de-kepler",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Leis de Kepler: fechamento\n\nCalculando o fator numérico:\n  $$\n\\begin{aligned}\nT &= 1{,}524 \\cdot \\sqrt{1{,}524} \\\\\n      &\\approx 1{,}524 \\cdot 1{,}234 \\\\\n      &\\approx 1{,}881.\n\\end{aligned}\n$$\n\n  $$\nT \\approx 1{,}881\\ \\text{anos}\n$$\n\n  O valor é o período orbital de Marte em anos terrestres."
+  },
+  {
+    "type": "markdown",
+    "title": "Leis de Kepler: comparação",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "leis-de-kepler",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Leis de Kepler: comparação\n\nA mesma regra organiza os planetas:\n  $$\n\\begin{aligned}\nT_{\\text{Terra}} &= (1{,}000)^{3/2} = 1{,}000 \\\\\n    T_{\\text{Júpiter}} &= (5{,}203)^{3/2} \\approx 11{,}86.\n\\end{aligned}\n$$\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Interpretação</div>\n<div class=\"beamer-block__body\">\n\nPlanetas mais distantes têm períodos maiores, e a terceira lei permite comparar os valores sem medir cada órbita separadamente.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Exercício 2: força entre a Terra e a Lua",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "gravitacao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Exercício 2: força entre a Terra e a Lua\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Enunciado</div>\n<div class=\"beamer-block__body\">\n\nCalcule a intensidade da força gravitacional entre a Terra e a Lua quando a distância entre os centros é $3{,}84\\cdot10^{8}$ m.\n\n</div>\n</div>\n\n- Massa da Terra: $m_1 = 5{,}97\\cdot10^{24}$ kg.\n- Massa da Lua: $m_2 = 7{,}35\\cdot10^{22}$ kg.\n- Constante: $G = 6{,}674\\cdot10^{-11}$ N\\,m$^2$/kg$^2$."
+  },
+  {
+    "type": "markdown",
+    "title": "Gravitação: abertura da derivação",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "gravitacao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Gravitação: abertura da derivação\n\nA lei da gravitação universal fornece a força:\n  $$\n\\begin{aligned}\nF &= G\\,\\frac{m_1 m_2}{r^2} \\\\\n    F &= 6{,}674\\cdot10^{-11}\\,\n         \\frac{5{,}97\\cdot10^{24}\\cdot 7{,}35\\cdot10^{22}}\n              {(3{,}84\\cdot10^{8})^2}.\n\\end{aligned}\n$$\n\n  O numerador reúne as duas massas e o denominador mede o afastamento ao quadrado."
+  },
+  {
+    "type": "markdown",
+    "title": "Gravitação: resultado final",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "gravitacao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Gravitação: resultado final\n\nJuntando os fatores:\n  $$\n\\begin{aligned}\nF &= 6{,}674\\cdot10^{-11}\\,\n         \\frac{4{,}39\\cdot10^{47}}{1{,}475\\cdot10^{17}} \\\\\n      &\\approx 1{,}99\\cdot10^{20}\\ \\text{N}.\n\\end{aligned}\n$$\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Cheque rápido</div>\n<div class=\"beamer-block__body\">\n\nA força é atrativa e age nos dois corpos, com o mesmo módulo e sentidos opostos. O valor elevado reflete as massas planetárias envolvidas.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Exercício 3: velocidade orbital da Terra",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "velocidade-orbital",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Exercício 3: velocidade orbital da Terra\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Enunciado</div>\n<div class=\"beamer-block__body\">\n\nEstime a velocidade orbital da Terra em torno do Sol, supondo uma órbita circular de raio $1$ UA.\n\n</div>\n</div>\n\n- Massa do Sol: $M = 1{,}989\\cdot10^{30}$ kg.\n- Distância: $r = 1{,}496\\cdot10^{11}$ m.\n- Constante: $G = 6{,}674\\cdot10^{-11}$ N\\,m$^2$/kg$^2$."
+  },
+  {
+    "type": "markdown",
+    "title": "Velocidade orbital: abertura da derivação",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "velocidade-orbital",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Velocidade orbital: abertura da derivação\n\nPara uma órbita circular, a força gravitacional faz o papel de força centrípeta:\n  $$\n\\begin{aligned}\n\\frac{GM}{r^2} &= \\frac{v^2}{r} \\\\\n    v^2 &= \\frac{GM}{r} \\\\\n    v &= \\sqrt{\\frac{GM}{r}}.\n\\end{aligned}\n$$"
+  },
+  {
+    "type": "markdown",
+    "title": "Velocidade orbital: valores",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "velocidade-orbital",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Velocidade orbital: valores\n\nSubstituindo os dados:\n  $$\n\\begin{aligned}\nv &= \\sqrt{\\frac{6{,}674\\cdot10^{-11}\\cdot 1{,}989\\cdot10^{30}}\n                        {1{,}496\\cdot10^{11}}} \\\\\n      &\\approx 2{,}98\\cdot10^{4}\\ \\text{m/s}.\n\\end{aligned}\n$$\n\n  $$\nv \\approx 29{,}8\\ \\text{km/s}\n$$\n\n  O resultado é a velocidade média de uma órbita circular com o raio da órbita terrestre."
+  },
+  {
+    "type": "markdown",
+    "title": "Velocidade orbital: leitura física",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "velocidade-orbital",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Velocidade orbital: leitura física\n\n$$\nv=\\sqrt{\\frac{GM}{r}}\n$$\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Interpretação</div>\n<div class=\"beamer-block__body\">\n\nA velocidade diminui com a raiz da distância. Um satélite mais distante precisa de menos velocidade para se manter em órbita circular, mas leva mais tempo para completar uma volta.\n\n</div>\n</div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Resposta final",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "velocidade-orbital",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Resposta final\n\n<div class=\"beamer-block\" data-block-type=\"block\">\n<div class=\"beamer-block__title\">Resultado consolidado</div>\n<div class=\"beamer-block__body\">\n\nAs três relações resumem os exercícios: período pela terceira lei, força pela gravitação universal e velocidade pela órbita circular.\n\n</div>\n</div>\n\n  $$\nT=a^{3/2}, \\qquad\n    F=G\\,\\frac{m_1 m_2}{r^2}, \\qquad\n    v=\\sqrt{\\frac{GM}{r}}\n$$\n\n  A estratégia foi sempre a mesma: escrever a equação principal, separar a parte geométrica ou dinâmica, aplicar os dados e só então fechar o resultado."
+  },
+  {
+    "type": "markdown",
+    "title": "Resumo final",
+    "filename": "Exerc-cios-de-Gravita-o-Resolvidos-Passo-a-Passo.md",
+    "displayName": "Exercícios de Gravitação Resolvidos Passo a Passo",
+    "beamerMeta": {
+      "title": "Exercícios de Gravitação Resolvidos Passo a Passo",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "velocidade-orbital",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Resumo final\n\n- Leis de Kepler: $T = a^{3/2}$ para $a$ em UA e $T$ em anos.\n- Gravitação: $F = G\\,m_1 m_2/r^2$.\n- Velocidade orbital: $v = \\sqrt{GM/r}$ para órbita circular.\n\n  Quando a derivação é longa, vale a pena abrir a expressão principal em várias linhas curtas e manter cada transformação justificável."
+  }
+]

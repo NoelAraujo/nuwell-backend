@@ -1,0 +1,210 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplos-clock.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Aula: Contagem para um Eclipse",
+      "content": "# Aula: Contagem para um Eclipse\n\n## O que é uma efeméride?\n\nEfeméride é a previsão de posições e eventos celestes ao longo do tempo.\nEla aparece no planejamento de observações, na programação de telescópios e na comparação entre períodos orbitais.\nMedir intervalos com precisão é parte essencial desse trabalho.\n\n<div id=\"nuwell-inline-activity-quiz-1bf7c04f2d3f\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-1bf7c04f2d3f\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-1bf7c04f2d3f",
+          "activityKey": "quiz-1bf7c04f2d3f",
+          "type": "quiz",
+          "question": "Qual grandeza mede o tempo necessário para um corpo completar uma volta em sua órbita?",
+          "questionHtml": "<p>Qual grandeza mede o tempo necessário para um corpo completar uma volta em sua órbita?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Raio médio",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Período orbital",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Excentricidade",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Inclinação",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nQual grandeza mede o tempo necessário para um corpo completar uma volta em sua órbita?\n- [ ] Raio médio\n- [x] Período orbital\n- [ ] Excentricidade\n- [ ] Inclinação\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Contagem regressiva para o eclipse",
+      "content": "## Contagem regressiva para o eclipse\n\nUm eclipse fictício está previsto para daqui a 8 minutos.\nAntes de observar, converta o intervalo em horas, minutos e segundos e prepare o cronômetro.\n\n```python\ndef preparar_contagem(minutos):\n    segundos = minutos * 60\n    horas = segundos // 3600\n    minutos_restantes = (segundos % 3600) // 60\n    segundos_restantes = segundos % 60\n    return horas, minutos_restantes, segundos_restantes\n\nprint(preparar_contagem(8))\n```",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "clock",
+      "title": "Organize o equipamento e aguarde a contagem para o eclipse fictício.",
+      "content": ":::clock\nduration: 8\ntitle: Organize o equipamento e aguarde a contagem para o eclipse fictício.\n:::",
+      "isSubtopic": false,
+      "htmlContent": "",
+      "order": 2000,
+      "linkedAssetIds": [],
+      "clock": {
+        "duration": 480,
+        "title": "Organize o equipamento e aguarde a contagem para o eclipse fictício.",
+        "mode": "timer"
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Período orbital da ISS",
+      "content": "## Período orbital da ISS\n\nA Estação Espacial Internacional completa uma volta em cerca de 90 minutos, em uma órbita baixa.\nO período pode ser estimado a partir do semieixo maior e do parâmetro gravitacional da Terra.\n\n```python\nimport math\n\ndef periodo_orbital(a_km, mu):\n    return 2 * math.pi * math.sqrt(a_km ** 3 / mu)\n\na_iss = 6771\nmu_terra = 398600\nsegundos = periodo_orbital(a_iss, mu_terra)\nprint(\"Período da ISS:\", round(segundos / 60, 1), \"minutos\")\n```",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "clock",
+      "title": "Calcule o período da ISS e compare com o valor aproximado de 90 minutos.",
+      "content": ":::clock mode=activity\nduration: 12\ntitle: Calcule o período da ISS e compare com o valor aproximado de 90 minutos.\nkicker: exercício individual\nnote: Use a = 6771 km e mu = 398600 km³/s². Converta o resultado para minutos.\nbullets:\n- Implemente `periodo_orbital`.\n- Confira as unidades de `a` e de `mu`.\n- Explique a diferença entre o valor calculado e o valor aproximado.\n:::",
+      "isSubtopic": false,
+      "htmlContent": "",
+      "order": 4000,
+      "linkedAssetIds": [],
+      "clock": {
+        "duration": 720,
+        "title": "Calcule o período da ISS e compare com o valor aproximado de 90 minutos.",
+        "mode": "activity",
+        "note": "Use a = 6771 km e mu = 398600 km³/s². Converta o resultado para minutos.",
+        "kicker": "exercício individual",
+        "bullets": [
+          "Implemente `periodo_orbital`.",
+          "Confira as unidades de `a` e de `mu`.",
+          "Explique a diferença entre o valor calculado e o valor aproximado."
+        ]
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Comparação de períodos",
+      "content": "## Comparação de períodos\n\n:::table Períodos orbitais de referência\n| Corpo      | Semieixo maior | Período orbital |\n| ---------- | -------------- | --------------- |\n| ISS        | 6 771 km       | 92,7 min        |\n| Lua        | 384 400 km     | 27,3 dias       |\n| Terra      | 1,000 UA       | 365,25 dias     |\n| Júpiter    | 5,203 UA       | 11,86 anos      |\n:::",
+      "isSubtopic": false,
+      "order": 5000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Qual corpo da tabela tem o maior período orbital?",
+      "content": "<div id=\"nuwell-inline-activity-quiz-ad97856c1f9d\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-ad97856c1f9d\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 6000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-ad97856c1f9d",
+          "activityKey": "quiz-ad97856c1f9d",
+          "type": "quiz",
+          "question": "Qual corpo da tabela tem o maior período orbital?",
+          "questionHtml": "<p>Qual corpo da tabela tem o maior período orbital?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "ISS",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Lua",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Terra",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Júpiter",
+              "correct": true
+            }
+          ],
+          "rawContent": ":::quiz\nQual corpo da tabela tem o maior período orbital?\n- [ ] ISS\n- [ ] Lua\n- [ ] Terra\n- [x] Júpiter\n:::"
+        }
+      ]
+    },
+    {
+      "type": "clock",
+      "title": "Retorno previsto às 10:30.",
+      "content": ":::clock mode=break\nduration: 5\ntitle: Retorno previsto às 10:30.\nnote: Pausa rápida — aproveite para observar o céu.\n:::",
+      "isSubtopic": false,
+      "htmlContent": "",
+      "order": 7000,
+      "linkedAssetIds": [],
+      "clock": {
+        "duration": 300,
+        "title": "Retorno previsto às 10:30.",
+        "mode": "break",
+        "note": "Pausa rápida — aproveite para observar o céu."
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Conversão de unidades de tempo",
+      "content": "## Conversão de unidades de tempo\n\nAo comparar observações, é comum converter minutos em horas ou dias.\nO código abaixo faz a conversão e destaca o resto da divisão.\n\n```python\ndef minutos_para_horas(minutos):\n    horas = minutos // 60\n    resto = minutos % 60\n    return horas, resto\n\nfor valor in [8, 90, 92.7, 1440]:\n    print(valor, \"min ->\", minutos_para_horas(valor))\n```",
+      "isSubtopic": false,
+      "order": 8000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "clock",
+      "title": "Converta os períodos da tabela para a mesma unidade e ordene-os.",
+      "content": ":::clock mode=activity\nduration: 15\ntitle: Converta os períodos da tabela para a mesma unidade e ordene-os.\nkicker: atividade guiada\nbullets:\n- Converta todos os períodos para dias.\n- Ordene do menor para o maior.\n- Explique por que a ISS tem o menor período.\n:::",
+      "isSubtopic": false,
+      "htmlContent": "",
+      "order": 9000,
+      "linkedAssetIds": [],
+      "clock": {
+        "duration": 900,
+        "title": "Converta os períodos da tabela para a mesma unidade e ordene-os.",
+        "mode": "activity",
+        "kicker": "atividade guiada",
+        "bullets": [
+          "Converta todos os períodos para dias.",
+          "Ordene do menor para o maior.",
+          "Explique por que a ISS tem o menor período."
+        ]
+      }
+    },
+    {
+      "type": "markdown",
+      "title": "Compare o período orbital da ISS com o da Lua. Por que a diferen",
+      "content": "<div id=\"nuwell-inline-activity-open-response-5b3d838615de\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"open-response-5b3d838615de\" data-inline-activity-type=\"open-response\"></div>",
+      "isSubtopic": false,
+      "order": 10000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "open-response-5b3d838615de",
+          "activityKey": "open-response-5b3d838615de",
+          "type": "open-response",
+          "prompt": "Compare o período orbital da ISS com o da Lua. Por que a diferença é tão grande, mesmo os dois orbitando a Terra?",
+          "promptHtml": "<p>Compare o período orbital da ISS com o da Lua. Por que a diferença é tão grande, mesmo os dois orbitando a Terra?</p>",
+          "inputType": "text",
+          "maxLength": 500,
+          "rawContent": ":::open-response\nCompare o período orbital da ISS com o da Lua. Por que a diferença é tão grande, mesmo os dois orbitando a Terra?\n:::"
+        }
+      ]
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "type": "markdown",
+    "title": "Tabela Básica",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela Básica\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"UGxhbmV0YSxEaXN0w6JuY2lhIChVQSksUGVyw61vZG8gKGFub3MpCk1lcmPDunJpbywiMCwzODciLCIwLDI0MSIKVsOqbnVzLCIwLDcyMyIsIjAsNjE1IgpUZXJyYSwiMSwwMDAiLCIxLDAwMCIKTWFydGUsIjEsNTI0IiwiMSw4ODEi\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Tabela Estilo Publicação (booktabs)",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela Estilo Publicação (booktabs)\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"UGxhbmV0YSxSYWlvIChrbSksTWFzc2EgKCQxMF57MjR9JCBrZykKTWVyY8O6cmlvLDI0NDAsIjAsMzMwIgpWw6pudXMsNjA1MiwiNCw4NyIKVGVycmEsNjM3MSwiNSw5NyIKTWFydGUsMzM5MCwiMCw2NDIiCkrDunBpdGVyLDY5OTExLDE4OTgKU2F0dXJubyw1ODIzMiw1NjgKVG90YWwsLS0sIjI0NzgsOCI=\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Tabela com Linhas Coloridas",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela com Linhas Coloridas\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"UGxhbmV0YSwkYSQgKFVBKSwkVCQgKGFub3MpLCRUXjIvYV4zJApNZXJjw7pyaW8sIjAsMzg3IiwiMCwyNDEiLCIxLDAwIgpWw6pudXMsIjAsNzIzIiwiMCw2MTUiLCIxLDAwIgpUZXJyYSwiMSwwMDAiLCIxLDAwMCIsIjEsMDAiCk1hcnRlLCIxLDUyNCIsIjEsODgxIiwiMSwwMCIKSsO6cGl0ZXIsIjUsMjAzIiwiMTEsODYiLCIxLDAwIgpTYXR1cm5vLCI5LDUzNyIsIjI5LDQ1IiwiMSwwMCI=\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Tabela com Mesclagem de Células",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela com Mesclagem de Células\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"VGlwbyxQbGFuZXRhLMOTcmJpdGEsCiwsJGEkIChVQSksJFQkIChhbm9zKQpSb2Nob3NvLE1lcmPDunJpbywiMCwzODciLCIwLDI0MSIKLFbDqm51cywiMCw3MjMiLCIwLDYxNSIKLFRlcnJhLCIxLDAwMCIsIjEsMDAwIgosTWFydGUsIjEsNTI0IiwiMSw4ODEiCkdpZ2FudGUsSsO6cGl0ZXIsIjUsMjAzIiwiMTEsODYiCixTYXR1cm5vLCI5LDUzNyIsIjI5LDQ1Ig==\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Tabela com Células Destacadas",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela com Células Destacadas\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"TcOpdHJpY2EsTWVyY8O6cmlvLFRlcnJhLErDunBpdGVyCiRhJCAoVUEpLCIwLDM4NyIsIjEsMDAwIiwiNSwyMDMiCiRUJCAoYW5vcyksIjAsMjQxIiwiMSwwMDAiLCIxMSw4NiIKRXhjZW50cmljaWRhZGUsIjAsMjA2IiwiMCwwMTciLCIwLDA0OSIKUmFpbyAoa20pLDI0NDAsNjM3MSw2OTkxMQ==\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Tabela com Largura Automática (tabularx)",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela com Largura Automática (tabularx)\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"Q8OzZGlnbyxEZXNjcmnDp8OjbyBkbyBQbGFuZXRhLE1hc3NhICgkMTBeezI0fSQga2cpCk9SQi0wMSwiUGxhbmV0YSByb2Nob3NvIG1haXMgcHLDs3hpbW8gZG8gU29sLCBjb20gw7NyYml0YSBjdXJ0YSBlIHN1cGVyZsOtY2llIG1hcmNhZGEgcG9yIGNyYXRlcmFzIiwiMCwzMzAiCk9SQi0wMixQbGFuZXRhIGNvbSBhdG1vc2ZlcmEgZGVuc2EgZSB0ZW1wZXJhdHVyYSBzdXBlcmZpY2lhbCBlbGV2YWRhLCI0LDg3IgpPUkItMDMsUGxhbmV0YSBjb20gw6FndWEgbMOtcXVpZGEgZSBhdG1vc2ZlcmEgcmljYSBlbSBuaXRyb2fDqm5pbyBlIG94aWfDqm5pbywiNSw5NyIKT1JCLTA0LCJQbGFuZXRhIGZyaW8gZSBzZWNvLCBjb20gY2Fsb3RhcyBwb2xhcmVzIGUgdGVtcGVzdGFkZXMgZGUgcG9laXJhIiwiMCw2NDIiClRvdGFsIGRvcyBpbnRlcm5vcywsIjExLDgi\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  },
+  {
+    "type": "markdown",
+    "title": "Dados Experimentais",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Dados Experimentais\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"JHQkIChzKSwkdiQgKG0vcyksJHkkIChtKSxGYXNlCiIwLDAwIiwiMCwwMDAiLCIwLDAwMCIscmVwb3VzbwoiMCw1MCIsIjEsODU1IiwiMCw0NjQiLHF1ZWRhCiIxLDAwIiwiMyw3MTAiLCIxLDg1NSIscXVlZGEKIjEsNTAiLCI1LDU2NSIsIjQsMTc0IixxdWVkYQoiMiwwMCIsIjcsNDIwIiwiNyw0MjAiLGltcGFjdG8=\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>\n\n   Queda livre em Marte --- resistência do ar desprezada ($g = 3{,}71\\,\\text{m/s}^2$)"
+  },
+  {
+    "type": "markdown",
+    "title": "Comparação de Planetas",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Comparação de Planetas\n\n\n<div class=\"md-columns\" style=\"display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.75rem; align-items:start;\"><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Terra</strong></div><div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"Q2FyYWN0ZXLDrXN0aWNhIFRpcG8sQ2FyYWN0ZXLDrXN0aWNhIFJvY2hvc28KJGEkIChVQSksIjEsMDAwIgokVCQgKGFub3MpLCIxLDAwMCIKUmFpbyAoa20pLDYzNzE=\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div></div><div class=\"md-column\" style=\"padding:0.5rem;\"><div class=\"md-column-block\"><strong>Júpiter</strong></div><div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"Q2FyYWN0ZXLDrXN0aWNhIFRpcG8sQ2FyYWN0ZXLDrXN0aWNhIEdpZ2FudGUKJGEkIChVQSksIjUsMjAzIgokVCQgKGFub3MpLCIxMSw4NiIKUmFpbyAoa20pLDY5OTEx\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div></div></div>\n"
+  },
+  {
+    "type": "markdown",
+    "title": "Calendário de Observação",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Calendário de Observação\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"RmFzZSxTMSxTMixTMyxTNCxTNSxTNixTNyxTOApNYXBlYW1lbnRvLOKckyzinJMsLCwsLCwKQ2FsaWJyYcOnw6NvLCzinJMs4pyTLCwsLCwKQ29sZXRhLCws4pyTLOKckyzinJMsLCwKQW7DoWxpc2UsLCws4pyTLOKckyzinJMsLApQdWJsaWNhw6fDo28sLCwsLCzinJMs4pyTLA==\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>\n\n       Concluído     Em andamento"
+  },
+  {
+    "type": "markdown",
+    "title": "Tabela com Bordas Personalizadas",
+    "filename": "Tabelas-de-Planetas.md",
+    "displayName": "Tabelas de Planetas",
+    "beamerMeta": {
+      "title": "Tabelas de Planetas",
+      "author": "Aula Exemplo",
+      "institute": "Nuwell",
+      "date": ""
+    },
+    "beamerTocSectionSlug": "secao",
+    "beamerTocSubsectionSlug": "secao",
+    "content": "# Tabela com Bordas Personalizadas\n\n<div class=\"csv-table-widget csv-table-inline-widget\" data-csv-table-root=\"true\" data-csv-table-title=\"\" data-csv-table-content-b64=\"UGxhbmV0YSwkYSQgKFVBKSwkVCQgKGFub3MpLEV4Y2VudHJpY2lkYWRlCk1lcmPDunJpbywiMCwzODciLCIwLDI0MSIsIjAsMjA2IgpWw6pudXMsIjAsNzIzIiwiMCw2MTUiLCIwLDAwNyIKVGVycmEsIjEsMDAwIiwiMSwwMDAiLCIwLDAxNyIKTWFydGUsIjEsNTI0IiwiMSw4ODEiLCIwLDA5MyI=\" data-csv-table-separator=\",\" data-csv-table-hide-title=\"true\" data-csv-table-discreet=\"true\"></div>"
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "Órbitas de Kepler",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Dados orbitais dos seis planetas.",
+      "content": "Dados orbitais dos seis planetas.\n\nA tabela abaixo reúne os valores usados nos cálculos:\n\n:::table Planetas do Sistema Solar\nsource: planetas.csv\n:::\n\n```python\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv('planetas.csv')\n\nfig, ax = plt.subplots(figsize=(8, 5))\nax.plot(df['a (UA)'], df['Período (anos)'], 'o', color='tab:red', label='dados')\na = df['a (UA)']\nax.plot(a, a ** 1.5, color='tab:blue', label='$T = a^{3/2}$')\n\nax.set_xlabel('Distância média a (UA)')\nax.set_ylabel('Período orbital T (anos)')\nax.set_title('Terceira lei de Kepler')\nax.legend()\nax.grid(True, alpha=0.3)\n\nplt.tight_layout()\nplt.show()\n```\n\n![Saida de imagem da celula 2](jupyter-cell-2-output-1.png)",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Qual planeta do conjunto tem o maior período orbital?",
+      "content": "<div id=\"nuwell-inline-activity-quiz-eb6fc1d7ce5d\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-eb6fc1d7ce5d\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-eb6fc1d7ce5d",
+          "activityKey": "quiz-eb6fc1d7ce5d",
+          "type": "quiz",
+          "question": "Qual planeta do conjunto tem o maior período orbital?",
+          "questionHtml": "<p>Qual planeta do conjunto tem o maior período orbital?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mercúrio",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Terra",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Marte",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Júpiter",
+              "correct": false
+            },
+            {
+              "id": "e",
+              "text": "Saturno",
+              "correct": true
+            }
+          ],
+          "rawContent": ":::quiz\nQual planeta do conjunto tem o maior período orbital?\n- [ ] Mercúrio\n- [ ] Terra\n- [ ] Marte\n- [ ] Júpiter\n- [x] Saturno\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Para finalizar",
+      "content": "# Para finalizar\n\nA elipse abaixo mostra o Sol em um dos focos e o raio que liga o astro ao planeta:\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ntheta = np.linspace(0, 2 * np.pi, 400)\na, e = 1.0, 0.35\nr = a * (1 - e**2) / (1 + e * np.cos(theta))\nx = r * np.cos(theta)\ny = r * np.sin(theta)\n\nfig, ax = plt.subplots(figsize=(6, 4))\nax.plot(x, y, color='tab:blue')\nax.plot([-a * e], [0], 'o', color='orange', label='Sol')\nax.set_aspect('equal')\nax.legend()\nplt.title('Órbita elíptica de um planeta')\nplt.savefig('orbita.png', dpi=120, bbox_inches='tight')\nplt.show()\n```\n\n![Órbita elíptica com o Sol em um dos focos](orbita.png)\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ntheta = np.linspace(0, 2 * np.pi, 400)\na, e = 1.0, 0.35\nr = a * (1 - e**2) / (1 + e * np.cos(theta))\nx = r * np.cos(theta)\ny = r * np.sin(theta)\n\nfig, ax = plt.subplots(figsize=(6, 4))\nax.plot(x, y, color='tab:blue')\nax.plot([-a * e], [0], 'o', color='orange', label='Sol')\nax.set_aspect('equal')\nax.legend()\nplt.title('Órbita elíptica de um planeta')\nplt.savefig('orbita.png', dpi=120, bbox_inches='tight')\nplt.show()\n```\n\n![Saida de imagem da celula 6](jupyter-cell-6-output-1.png)",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

@@ -1,0 +1,171 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazilian.ldf}{\usepackage[brazilian]{babel}}{\usepackage[english]{babel}}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{codebg}{RGB}{248,250,252}
+\definecolor{codecomment}{RGB}{71,85,105}
+\definecolor{codekeyword}{RGB}{30,64,175}
+\definecolor{codestring}{RGB}{166,23,14}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekeyword}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\scriptsize\ttfamily,
+  numbersep=10pt,
+  xleftmargin=1.8em,
+  framexleftmargin=1.2em
+}
+
+\title[Leis de Kepler]{Leis de Kepler}
+\subtitle{Do período orbital à distância média}
+\author{Aula Exemplo}
+\institute{Nuwell}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Objetivos da aula}
+  \begin{itemize}
+    \item Relacionar o período orbital $T$ com a distância média $a$.
+    \item Aplicar $T^2=a^3$ com $T$ em anos e $a$ em unidades astronômicas.
+    \item Comparar planetas internos e externos a partir dos mesmos dados.
+    \item Interpretar o resultado no modelo heliocêntrico \citep{dados-orbitais,leis-kepler}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Duas imagens para análise}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+      \centering
+      \textbf{Terra (terra.jpg)}\\[4pt]
+      \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{terra.jpg}
+
+    \column{0.49\textwidth}
+      \centering
+      \textbf{Marte (marte.jpg)}\\[4pt]
+      \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{marte.jpg}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Enunciado da terceira lei}
+Para um planeta com período orbital $T$ e distância média $a$:
+
+\[
+T^2=a^3
+\]
+
+\begin{itemize}
+  \item $T$ é medido em anos terrestres.
+  \item $a$ é medido em unidades astronômicas.
+  \item A relação vale para os planetas do Sistema Solar com boa aproximação.
+\end{itemize}
+\vspace{4pt}
+\small Referências: \citep{leis-kepler,gravitacao}.
+\end{frame}
+
+\begin{frame}{Três formas de olhar a órbita}
+\small
+\begin{columns}[T]
+  \column{0.33\textwidth}
+  \textbf{Elipse}
+  \[
+  r=\frac{a(1-e^2)}{1+e\cos\theta}
+  \]
+
+  \column{0.33\textwidth}
+  \textbf{Vis-viva}
+  \[
+  v^2=GM\left(\frac{2}{r}-\frac{1}{a}\right)
+  \]
+
+  \column{0.33\textwidth}
+  \textbf{Período}
+  \[
+  T^2=a^3
+  \]
+\end{columns}
+\vspace{3pt}
+\small Cada expressão descreve uma face diferente do mesmo movimento \citep{gravitacao}.
+\end{frame}
+
+\begin{frame}[fragile]{Código: período de Marte}
+\begin{lstlisting}
+import math
+
+# Distancia media de Marte em unidades astronomicas
+a = 1.524
+
+# Terceira lei de Kepler: T^2 = a^3
+T = a ** 1.5
+
+print(f"Periodo de Marte: {T:.3f} anos")
+\end{lstlisting}
+\small O expoente $3/2$ vem de $T=a^{3/2}$.
+\end{frame}
+
+\begin{frame}{Do período à distância}
+Invertendo a terceira lei:
+\[
+a=T^{2/3}
+\]
+
+\begin{itemize}
+  \item Se o período é conhecido, a distância média fica determinada.
+  \item Um período quatro vezes maior corresponde a uma distância cerca de $2{,}52$ vezes maior.
+  \item A relação é uma ferramenta de escala para o Sistema Solar.
+\end{itemize}
+\small Referências: \citep{dados-orbitais,observacao}.
+\end{frame}
+
+\begin{frame}{Interpretação dos resultados esperados}
+\begin{block}{Terra (terra.jpg)}
+Com $a=1{,}000$ UA, a terceira lei devolve $T=1{,}000$ ano.
+\end{block}
+
+\begin{block}{Marte (marte.jpg)}
+Com $a=1{,}524$ UA, a terceira lei devolve $T\approx 1{,}881$ anos.
+\end{block}
+
+\begin{alertblock}{Boa prática}
+Comparar o valor calculado com o período observado ajuda a perceber o alcance e os limites da aproximação.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Resumo}
+\begin{itemize}
+  \item A terceira lei relaciona período e distância média.
+  \item O expoente $3/2$ converte distância em período.
+  \item Os dados dos planetas permitem testar a relação em uma tabela simples.
+  \item Em aplicações reais, vale comparar o modelo com observações.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referências}
+\bibliographystyle{plainnat}
+\bibliography{referencias-kepler}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,56 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "tabelas-markdown.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Tabelas Interativas com :::table",
+      "content": "# Tabelas Interativas com :::table",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Tabela Simples",
+      "content": "# Tabela Simples\n\n:::table Planetas do Sistema Solar\n| Planeta  | a (UA) | Período (anos) | Excentricidade |\n|----------|--------|----------------|----------------|\n| Mercúrio | 0.387  | 0.241          | 0.206          |\n| Vênus    | 0.723  | 0.615          | 0.007          |\n| Terra    | 1.000  | 1.000          | 0.017          |\n| Marte    | 1.524  | 1.881          | 0.093          |\n| Júpiter  | 5.203  | 11.86          | 0.049          |\n| Saturno  | 9.537  | 29.45          | 0.057          |\n:::",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Tabela de Instrumentos",
+      "content": "# Tabela de Instrumentos\n\n:::table Instrumentos do Observatório\n| Instrumento         | Abertura (m) | Montagem   | Última calibração |\n|---------------------|--------------|------------|-------------------|\n| Telescópio refletor | 1.20         | equatorial | 2026-11-02        |\n| Refrator guia       | 0.15         | equatorial | 2026-10-18        |\n| Espectrógrafo       | 0.30         | acoplado   | 2026-09-30        |\n| Fotômetro           | 0.20         | acoplado   | 2026-11-11        |\n| Câmera CCD          | 0.05         | acoplado   | 2026-11-20        |\n:::",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Tabela com Dados Numéricos",
+      "content": "# Tabela com Dados Numéricos\n\n:::table Órbitas e a Terceira Lei de Kepler\n| Planeta  | a (UA) | T (anos) | T²     | a³     |\n|----------|--------|----------|--------|--------|\n| Mercúrio | 0.387  | 0.241    | 0.058  | 0.058  |\n| Vênus    | 0.723  | 0.615    | 0.378  | 0.378  |\n| Terra    | 1.000  | 1.000    | 1.000  | 1.000  |\n| Marte    | 1.524  | 1.881    | 3.538  | 3.540  |\n| Júpiter  | 5.203  | 11.86    | 140.66 | 140.85 |\n| Saturno  | 9.537  | 29.45    | 867.30 | 867.45 |\n:::",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Gravidade superficial — via CSV",
+      "content": "# Gravidade superficial — via CSV\n\n:::table Gravidade superficial (m/s²)\nsource: gravidade-superficial.csv\n:::",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Planetas — via CSV",
+      "content": "# Planetas — via CSV\n\n:::table Planetas do Sistema Solar (dados orbitais)\nsource: planetas.csv\n:::",
+      "isSubtopic": false,
+      "order": 5000,
+      "linkedAssetIds": []
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

@@ -1,0 +1,28 @@
+# Dependências e artefatos locais
+node_modules
+coverage
+
+# Caches gerados em runtime (podem passar de 250 MB na máquina de dev)
+model_cache/
+asset_cache/
+
+# Segredos e estado local
+.env
+dump.rdb
+*.log
+*.pid
+test_output.txt
+server.log
+server.pid
+
+# Metadados de VCS e ferramental de agente/spec
+.git
+.github
+.gitignore
+.claude/
+.specify/
+specs/
+
+# Documentação (não é usada em runtime)
+docs/
+*.md

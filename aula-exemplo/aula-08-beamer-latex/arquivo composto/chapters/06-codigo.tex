@@ -1,0 +1,16 @@
+\section{Código}
+
+\begin{frame}[fragile]{Snippet de código (listings)}
+\begin{lstlisting}[language=Python]
+planetas = [
+    {"nome": "Terra", "a": 1.000},
+    {"nome": "Marte", "a": 1.524},
+    {"nome": "Jupiter", "a": 5.203}
+]
+
+# Terceira lei de Kepler: T = a ** 1.5
+for planeta in planetas:
+    periodo = planeta["a"] ** 1.5
+    print(f"{planeta['nome']}: {periodo:.3f} anos")
+\end{lstlisting}
+\end{frame}

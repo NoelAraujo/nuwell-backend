@@ -1,0 +1,169 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplo-estrutura-dados.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Aula: Ciclo de Vida das Estrelas",
+      "content": "# Aula: Ciclo de Vida das Estrelas\nNesta aula, cada tópico tem:\n- slide principal com o conceito;\n- subslide vertical com implementação em código.",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Sequência de fases (lista)",
+      "content": "# Sequência de fases (lista)\n**Conceito:** estrutura sequencial com acesso por índice em tempo constante ($O(1)$).\n\n- Ideal para percorrer as fases em ordem.\n- Inserção/remoção no meio costuma custar $O(n)$.",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Código: Fases em Python",
+      "content": "## Código: Fases em Python\n```python\nfases = [\"nebulosa\", \"protoestrela\", \"sequência principal\", \"gigante vermelha\", \"anã branca\"]\n\nprint(\"Primeira fase:\", fases[0])\n\n# Atualização por índice\nfases[3] = \"supergigante vermelha\"\n\n# Inserção no fim\nfases.append(\"nebulosa planetária\")\n\nmassas = [0.8, 1.0, 1.4, 3.0, 8.0]\nmedia = sum(massas) / len(massas)\nprint(\"Massa média da amostra:\", round(media, 2), \"massas solares\")\n```",
+      "isSubtopic": true,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Ao guardar as fases de uma estrela em uma lista (array), qual op",
+      "content": "<div id=\"nuwell-inline-activity-quiz-f4ec6b7137d1\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-f4ec6b7137d1\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": true,
+      "order": 3000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-f4ec6b7137d1",
+          "activityKey": "quiz-f4ec6b7137d1",
+          "type": "quiz",
+          "question": "Ao guardar as fases de uma estrela em uma lista (array), qual operação tipicamente tem custo $O(1)$?",
+          "questionHtml": "<p>Ao guardar as fases de uma estrela em uma lista (array), qual operação tipicamente tem custo $O(1)$?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Acesso por índice",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Inserção no início",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Remoção no meio",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nAo guardar as fases de uma estrela em uma lista (array), qual operação tipicamente tem custo $O(1)$?\n- [x] Acesso por índice\n- [ ] Inserção no início\n- [ ] Remoção no meio\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Camadas de fusão (pilha)",
+      "content": "# Camadas de fusão (pilha)\n**Conceito:** política LIFO (Last In, First Out).\n\n- A última camada inserida é a primeira a sair.\n- Operações principais: `push`, `pop`, `top`.",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Código: Pilha de camadas em Python",
+      "content": "## Código: Pilha de camadas em Python\n```python\ncamadas = []\n\n# push\ncamadas.append(\"hidrogênio\")\ncamadas.append(\"hélio\")\ncamadas.append(\"carbono\")\n\nprint(\"Camada atual:\", camadas[-1])\n\n# pop\nremovida = camadas.pop()\nprint(\"Removida:\", removida)\nprint(\"Camadas restantes:\", camadas)\n```",
+      "isSubtopic": true,
+      "order": 5000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Em uma pilha de camadas de fusão, qual camada sai primeiro?",
+      "content": "<div id=\"nuwell-inline-activity-quiz-ba99a097be33\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-ba99a097be33\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": true,
+      "order": 6000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-ba99a097be33",
+          "activityKey": "quiz-ba99a097be33",
+          "type": "quiz",
+          "question": "Em uma pilha de camadas de fusão, qual camada sai primeiro?",
+          "questionHtml": "<p>Em uma pilha de camadas de fusão, qual camada sai primeiro?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "A primeira que entrou",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "A última que entrou",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "A camada do meio",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nEm uma pilha de camadas de fusão, qual camada sai primeiro?\n- [ ] A primeira que entrou\n- [x] A última que entrou\n- [ ] A camada do meio\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Fila de observação (FIFO)",
+      "content": "# Fila de observação (FIFO)\n**Conceito:** política FIFO (First In, First Out).\n\n- O primeiro alvo a entrar é o primeiro a ser observado.\n- Muito usada em filas de agendamento de telescópios.",
+      "isSubtopic": false,
+      "order": 7000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Código: Fila com deque",
+      "content": "## Código: Fila com deque\n```python\nfrom collections import deque\n\nfila = deque()\n\n# enqueue\nfila.append(\"alvo_1\")\nfila.append(\"alvo_2\")\nfila.append(\"alvo_3\")\n\n# dequeue\nobservado = fila.popleft()\n\nprint(\"Observado:\", observado)\nprint(\"Próximo da fila:\", fila[0])\nprint(\"Fila atual:\", list(fila))\n```",
+      "isSubtopic": true,
+      "order": 8000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Qual estrutura segue a política FIFO em uma fila de observação?",
+      "content": "<div id=\"nuwell-inline-activity-quiz-e964790d7605\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-e964790d7605\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": true,
+      "order": 9000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-e964790d7605",
+          "activityKey": "quiz-e964790d7605",
+          "type": "quiz",
+          "question": "Qual estrutura segue a política FIFO em uma fila de observação?",
+          "questionHtml": "<p>Qual estrutura segue a política FIFO em uma fila de observação?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pilha",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Fila",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Árvore binária",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nQual estrutura segue a política FIFO em uma fila de observação?\n- [ ] Pilha\n- [x] Fila\n- [ ] Árvore binária\n:::"
+        }
+      ]
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

@@ -1,0 +1,12 @@
+{
+  "title": "slide-3-cpp.cpp",
+  "slides": [
+    {
+      "type": "code",
+      "title": "slide-3-cpp.cpp",
+      "content": "<section class=\"source-code-slide\"><h2>slide-3-cpp.cpp</h2><pre><code class=\"language-cpp\">#include &lt;iostream&gt;\n#include &lt;cmath&gt;\n\nint main() {\n    // Comentário de linha simples\n    std::cout &lt;&lt; &quot;Olá, Universo&quot; &lt;&lt; std::endl;\n\n    /*\n     * Comentário multilinha em C++\n     * Terceira lei de Kepler: T = a^(3/2)\n     */\n    double a_ua = 0.723;\n    std::cout &lt;&lt; &quot;Vênus: &quot; &lt;&lt; std::pow(a_ua, 1.5) &lt;&lt; &quot; anos&quot; &lt;&lt; std::endl;\n    return 0;\n}</code></pre></section>",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "planetas.csv",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "planetas",
+      "content": ":::table\ntitle: planetas\nPlaneta,a (UA),Período (anos),Excentricidade,Raio (km),Massa (10^24 kg)\nMercúrio,0.387,0.241,0.206,2440,0.330\nVênus,0.723,0.615,0.007,6052,4.87\nTerra,1.000,1.000,0.017,6371,5.97\nMarte,1.524,1.881,0.093,3390,0.642\nJúpiter,5.203,11.86,0.049,69911,1898\nSaturno,9.537,29.45,0.057,58232,568\n:::",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

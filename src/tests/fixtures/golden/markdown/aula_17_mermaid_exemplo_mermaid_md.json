@@ -1,0 +1,53 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "Diagramas de Astronomia",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Diagramas de Processos Astronômicos com Mermaid",
+      "content": "# Diagramas de Processos Astronômicos com Mermaid\n\nMermaid é uma ferramenta incrível para renderizar gráficos e diagramas diretamente de blocos de código em markdown.\n\nVamos explorar alguns tipos comuns de diagramas aplicados ao céu.",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "1. Fluxograma (Flowchart)",
+      "content": "## 1. Fluxograma (Flowchart)\n\nFluxograma básico mostrando o ciclo de vida de uma estrela a partir de sua massa inicial.\n\n```mermaid\ngraph TD\n    A[Nuvem molecular] --> B{Estrela massiva?}\n    B -- Sim --> C[Supergigante]\n    B -- Não --> D[Gigante vermelha]\n    C --> E[Supernova]\n    D --> F[Nebulosa planetária]\n    E --> G[Estrela de nêutrons ou buraco negro]\n    F --> H[Anã branca]\n```",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "2. Diagrama de Sequência (Sequence Diagram)",
+      "content": "## 2. Diagrama de Sequência (Sequence Diagram)\n\nÚtil para demonstrar a interação entre o pesquisador, o agendador e o telescópio.\n\n```mermaid\nsequenceDiagram\n    autonumber\n    Pesquisador->>Agendador: Solicita observação do cometa\n    Agendador->>Catálogo: Consulta coordenadas do alvo\n    Catálogo-->>Agendador: Ascensão reta e declinação\n    Agendador->>Telescópio: Reserva a janela de céu limpo\n    Telescópio-->>Pesquisador: Confirma a sessão\n    Pesquisador->>Telescópio: Inicia a captura\n```",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "3. Diagrama de Classe (Class Diagram)",
+      "content": "## 3. Diagrama de Classe (Class Diagram)\n\nRepresentação orientada a objetos da hierarquia do Sistema Solar.\n\n```mermaid\nclassDiagram\n    class CorpoCeleste {\n        +string nome\n        +float raioKm\n        +orbitar()\n    }\n    class Estrela {\n        +float massaSolar\n        +emitirLuz()\n    }\n    class Planeta {\n        +float aUa\n        +float excentricidade\n        +periodoKepler()\n    }\n    class Satelite {\n        +float periodoDias\n        +orbitarPlaneta()\n    }\n    CorpoCeleste <|-- Estrela\n    CorpoCeleste <|-- Planeta\n    CorpoCeleste <|-- Satelite\n    Planeta --> Satelite : possui\n```",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "4. Gráfico de Gantt (Gantt Chart)",
+      "content": "## 4. Gráfico de Gantt (Gantt Chart)\n\nDemonstração de cronograma de uma missão fictícia ao cometa Boreal.\n\n```mermaid\ngantt\n    title Cronograma da missão ao cometa Boreal\n    dateFormat  YYYY-MM-DD\n    section Planejamento\n    Definição dos alvos :active, 2027-01-05, 2027-01-18\n    section Cruzeiro\n    Viagem até a órbita do cometa : 2027-01-19, 45d\n    Calibração dos instrumentos : 2027-02-20, 10d\n    section Encontro\n    Coleta de imagens : 2027-03-03, 12d\n    Análise dos dados : 2027-03-15, 8d\n```",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    }
+  ],
+  "coverMetadata": {
+    "title": "Diagramas de Astronomia",
+    "professorName": "Exemplo Mermaid",
+    "institutionName": "Nuwell University"
+  },
+  "linkedAssets": [],
+  "diagnostics": []
+}

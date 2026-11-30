@@ -1,0 +1,198 @@
+{
+  "parserVersion": "2.0.0",
+  "title": "exemplos-quiz.md",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "Aula: O Sistema Solar e as Leis de Kepler",
+      "content": "# Aula: O Sistema Solar e as Leis de Kepler\n\n## O que é o Sistema Solar?\n\nDe modo geral, o Sistema Solar é o conjunto formado pelo Sol e por todos os corpos que orbitam ao seu redor.\nAcredita-se que ele tenha se formado há cerca de 4,6 bilhões de anos, a partir de uma nuvem de gás e poeira.\nO Sol concentra a maior parte da massa e mantém os planetas em órbitas quase coplanares.\n\n<div id=\"nuwell-inline-activity-quiz-a093b300d6a6\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-a093b300d6a6\" data-inline-activity-type=\"quiz\"></div>\n\n## Constelações\n\nAs constelações são agrupamentos aparentes de estrelas, vistos da Terra.\nAs estrelas de uma mesma constelação podem estar a distâncias muito diferentes e não formam, necessariamente, um grupo físico.\nElas continuam úteis para localizar objetos no céu e para organizar a observação.\n\n<div id=\"nuwell-inline-activity-quiz-998bad0ef5c7\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-998bad0ef5c7\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 0,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-a093b300d6a6",
+          "activityKey": "quiz-a093b300d6a6",
+          "type": "quiz",
+          "question": "Qual alternativa representa melhor a origem do Sistema Solar?",
+          "questionHtml": "<p>Qual alternativa representa melhor a origem do Sistema Solar?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Uma explosão isolada que lançou planetas prontos pelo espaço",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Um conjunto de estrelas que se formou ao mesmo tempo que a Via Láctea",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "O colapso de uma nuvem de gás e poeira, com formação do Sol e de discos de matéria",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "A colisão entre dois planetas gigantes que criou todos os demais corpos",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nQual alternativa representa melhor a origem do Sistema Solar?\n- [ ] Uma explosão isolada que lançou planetas prontos pelo espaço\n- [ ] Um conjunto de estrelas que se formou ao mesmo tempo que a Via Láctea\n- [x] O colapso de uma nuvem de gás e poeira, com formação do Sol e de discos de matéria\n- [ ] A colisão entre dois planetas gigantes que criou todos os demais corpos\n:::"
+        },
+        {
+          "id": "quiz-998bad0ef5c7",
+          "activityKey": "quiz-998bad0ef5c7",
+          "type": "quiz",
+          "question": "Qual afirmação sobre constelações está mais alinhada à astronomia atual?",
+          "questionHtml": "<p>Qual afirmação sobre constelações está mais alinhada à astronomia atual?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Todas as estrelas de uma constelação estão à mesma distância da Terra",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "São agrupamentos aparentes, com estrelas que podem estar a distâncias muito diferentes",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Cada constelação corresponde a um planeta do Sistema Solar",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Constelações só podem ser vistas do hemisfério sul",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nQual afirmação sobre constelações está mais alinhada à astronomia atual?\n- [ ] Todas as estrelas de uma constelação estão à mesma distância da Terra\n- [x] São agrupamentos aparentes, com estrelas que podem estar a distâncias muito diferentes\n- [ ] Cada constelação corresponde a um planeta do Sistema Solar\n- [ ] Constelações só podem ser vistas do hemisfério sul\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Ordem dos planetas",
+      "content": "## Ordem dos planetas\n\nPartindo do Sol, encontramos primeiro os planetas rochosos e, depois, os gigantes gasosos.\nOs planetas rochosos são Mercúrio, Vênus, Terra e Marte; em seguida vêm Júpiter e Saturno.\nAs distâncias crescem de forma marcante depois de Marte, o que também aumenta os períodos orbitais.\n\n<div id=\"nuwell-inline-activity-quiz-4baac928c616\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-4baac928c616\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 1000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-4baac928c616",
+          "activityKey": "quiz-4baac928c616",
+          "type": "quiz",
+          "question": "Qual sequência parte do Sol para fora?",
+          "questionHtml": "<p>Qual sequência parte do Sol para fora?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Vênus, Mercúrio, Terra, Marte, Saturno, Júpiter",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Terra, Mercúrio, Marte, Vênus, Júpiter, Saturno",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Marte, Terra, Vênus, Mercúrio, Saturno, Júpiter",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nQual sequência parte do Sol para fora?\n- [ ] Vênus, Mercúrio, Terra, Marte, Saturno, Júpiter\n- [x] Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno\n- [ ] Terra, Mercúrio, Marte, Vênus, Júpiter, Saturno\n- [ ] Marte, Terra, Vênus, Mercúrio, Saturno, Júpiter\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Terceira lei de Kepler",
+      "content": "## Terceira lei de Kepler\n\nPara corpos que orbitam o Sol, a terceira lei de Kepler pode ser escrita como $T^2 = a^3$,\ncom o período $T$ em anos e o semieixo maior $a$ em unidades astronômicas.\nQuanto mais distante o planeta, mais lento é o seu movimento orbital.\nA relação vale para planetas, asteroides e cometas que giram em torno do Sol.\n\n<div id=\"nuwell-inline-activity-quiz-76091118023b\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-76091118023b\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-76091118023b",
+          "activityKey": "quiz-76091118023b",
+          "type": "quiz",
+          "question": "Se um planeta tem semieixo maior $a = 4$ UA, qual é o período orbital previsto por $T^2 = a^3$?",
+          "questionHtml": "<p>Se um planeta tem semieixo maior $a = 4$ UA, qual é o período orbital previsto por $T^2 = a^3$?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "2 anos",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "4 anos",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "8 anos",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "16 anos",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nSe um planeta tem semieixo maior $a = 4$ UA, qual é o período orbital previsto por $T^2 = a^3$?\n- [ ] 2 anos\n- [ ] 4 anos\n- [x] 8 anos\n- [ ] 16 anos\n:::"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "title": "Pequenos corpos",
+      "content": "## Pequenos corpos\n\nAlém dos planetas, o Sistema Solar abriga asteroides, cometas e satélites naturais.\nA maior parte do cinturão de asteroides fica entre as órbitas de Marte e Júpiter.\nOs cometas vêm de regiões mais afastadas e podem exibir cauda quando se aproximam do Sol.\n\n<div id=\"nuwell-inline-activity-quiz-d461c486b3d9\" class=\"inline-interactive-activity-mount\" data-inline-activity-key=\"quiz-d461c486b3d9\" data-inline-activity-type=\"quiz\"></div>",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": [],
+      "inlineActivities": [
+        {
+          "id": "quiz-d461c486b3d9",
+          "activityKey": "quiz-d461c486b3d9",
+          "type": "quiz",
+          "question": "Onde se concentra a maior parte do cinturão de asteroides?",
+          "questionHtml": "<p>Onde se concentra a maior parte do cinturão de asteroides?</p>",
+          "options": [
+            {
+              "id": "a",
+              "text": "Entre a Terra e Vênus",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Entre Marte e Júpiter",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Depois de Saturno, na borda do Sistema Solar",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Dentro da órbita de Mercúrio",
+              "correct": false
+            }
+          ],
+          "rawContent": ":::quiz\nOnde se concentra a maior parte do cinturão de asteroides?\n- [ ] Entre a Terra e Vênus\n- [x] Entre Marte e Júpiter\n- [ ] Depois de Saturno, na borda do Sistema Solar\n- [ ] Dentro da órbita de Mercúrio\n:::"
+        }
+      ]
+    }
+  ],
+  "linkedAssets": [],
+  "diagnostics": []
+}

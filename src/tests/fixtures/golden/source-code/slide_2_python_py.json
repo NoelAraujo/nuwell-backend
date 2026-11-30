@@ -1,0 +1,12 @@
+{
+  "title": "slide-2-python.py",
+  "slides": [
+    {
+      "type": "code",
+      "title": "slide-2-python.py",
+      "content": "<section class=\"source-code-slide\"><h2>slide-2-python.py</h2><pre><code class=\"language-cpp\"># Comentário de linha simples: Exemplo em Python\nprint(&quot;Olá, Universo&quot;)\n\n&quot;&quot;&quot;\nComentário multilinha (docstring) em Python\nTerceira lei de Kepler: T = a ** 1.5\n&quot;&quot;&quot;\na_ua = 1.524\nprint(&quot;Marte: período de&quot;, round(a_ua ** 1.5, 2), &quot;anos&quot;)</code></pre></section>",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

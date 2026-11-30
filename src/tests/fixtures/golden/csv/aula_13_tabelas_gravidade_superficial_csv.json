@@ -1,0 +1,12 @@
+{
+  "title": "gravidade-superficial.csv",
+  "slides": [
+    {
+      "type": "markdown",
+      "title": "gravidade-superficial",
+      "content": ":::table\ntitle: gravidade-superficial\nPlaneta,Gravidade superficial (m/s²)\nMercúrio,3.70\nVênus,8.87\nTerra,9.82\nMarte,3.73\nJúpiter,25.92\nSaturno,11.18\n:::",
+      "isSubtopic": false,
+      "order": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+node_modules
+coverage
+.env
+*.log
+*.pid
+dump.rdb
+model_cache/
+asset_cache/
+
+# Ferramental de spec/agente: local, nao compartilhado pelo repo
+.claude/
+.specify/
+specs/

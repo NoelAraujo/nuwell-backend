@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figuras com legenda no reveal</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" id="theme">
+
+  <style>
+    :root {
+      --fig-color: #1d4ed8;
+      --fig-muted: #334155;
+      --fig-border: #cbd5e1;
+    }
+
+    body {
+      counter-reset: fig-counter;
+    }
+
+    .reveal .slides section {
+      text-align: left;
+    }
+
+    .reveal figure {
+      margin: 0.8rem auto 1rem;
+      max-width: 78%;
+      border: 1px solid var(--fig-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      counter-increment: fig-counter;
+    }
+
+    .reveal figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 52vh;
+      object-fit: contain;
+      background: #f8fafc;
+    }
+
+    .reveal figcaption {
+      padding: 0.6rem 0.8rem;
+      border-top: 1px solid var(--fig-border);
+      color: var(--fig-muted);
+      font-size: 0.8em;
+      line-height: 1.4;
+    }
+
+    .reveal figcaption::before {
+      content: "Figura " counter(fig-counter) " - ";
+      color: var(--fig-color);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <h2>Figuras com legenda no reveal</h2>
+        <p>Teste de figuras numeradas com <strong>figure</strong> e <strong>figcaption</strong>.</p>
+      </section>
+
+      <section>
+        <h3>Terra</h3>
+        <figure>
+          <img src="terra.webp" alt="Terra vista do espaço">
+          <figcaption>Terra vista do espaço, com continentes, oceanos e nuvens em contraste.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h3>Lua</h3>
+        <figure>
+          <img src="lua.jpg" alt="Lua em fase cheia">
+          <figcaption>Lua em fase cheia, com numeração contínua entre os slides.</figcaption>
+        </figure>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true
+    });
+  </script>
+</body>
+</html>
