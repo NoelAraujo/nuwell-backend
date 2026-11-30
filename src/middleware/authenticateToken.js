@@ -9,7 +9,7 @@ export const authenticateToken = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(403).json({
+      return res.status(401).json({
         success: false,
         error: {
           code: "E_AUTH",
@@ -28,12 +28,12 @@ export const authenticateToken = async (req, res, next) => {
       decoded = tokenService.verifyTokenSignature(token);
     } catch (err) {
       if (err.name === "TokenExpiredError") {
-        return res.status(403).json({
+        return res.status(401).json({
           success: false,
           error: { code: "E_AUTH", message: "Token expirado" },
         });
       }
-      return res.status(403).json({
+      return res.status(401).json({
         success: false,
         error: { code: "E_AUTH", message: "Token inválido" },
       });

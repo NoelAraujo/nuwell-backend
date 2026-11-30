@@ -1,9 +1,21 @@
 import { AppError } from "../errors/AppError.js";
 
+function invalidTokenError(err) {
+  return AppError.unauthorized(
+    err?.name === "TokenExpiredError" ? "Token expirado" : "Token invalido",
+    "E_AUTH",
+  );
+}
+
 export async function resolveTokenUser(req, { required = false } = {}) {
   const authHeader = req.headers.authorization;
   if (!authHeader?.startsWith("Bearer ")) {
-    if (required) throw AppError.unauthorized("Token obrigatorio", "E_AUTH");
+    // Em `enforce` a rota é protegida mesmo quando o controller é o primeiro a
+    // validar o token (ex.: GET progress e rename). Em `warn`/`off` o usuário
+    // continua opcional.
+    if (required || req.activityAuthMode === "enforce") {
+      throw AppError.unauthorized("Token obrigatorio", "E_AUTH");
+    }
     return null;
   }
 
@@ -11,7 +23,19 @@ export async function resolveTokenUser(req, { required = false } = {}) {
   if (!token) throw AppError.unauthorized("Token obrigatorio", "E_AUTH");
 
   const tokenService = req.container.getTokenService();
-  const decoded = tokenService.verifyTokenSignature(token);
+  let decoded;
+  try {
+    decoded = tokenService.verifyTokenSignature(token);
+  } catch (err) {
+    // `jsonwebtoken` lança JsonWebTokenError/TokenExpiredError. Sem este
+    // mapeamento o erro caía no errorHandler como 500/E_SERVER.
+    throw invalidTokenError(err);
+  }
+
+  if (!decoded || typeof decoded !== "object" || Array.isArray(decoded)) {
+    throw AppError.unauthorized("Token invalido", "E_AUTH");
+  }
+
   if (decoded.jti && (await tokenService.isTokenRevoked(decoded.jti))) {
     throw AppError.forbidden("Token revogado", "E_AUTH");
   }

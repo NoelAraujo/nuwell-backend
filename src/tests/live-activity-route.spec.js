@@ -600,13 +600,10 @@ describe("live activity routes", () => {
     );
   });
 
-  it("documenta comportamento atual de token com assinatura inválida no /start", async () => {
-    // Cobertura do caso "token malformado / assinatura inválida". O módulo
-    // activityRequest.js chama tokenService.verifyTokenSignature(token) sem
-    // envolver o erro — uma exceção de jsonwebtoken vira 500/E_SERVER via
-    // errorHandler. A spec pede "erro, sem 500"; este teste documenta o
-    // comportamento atual (500/E_SERVER) para que qualquer mudança fique
-    // visível. See relatório do cartão BE-01: divergência reportada.
+  it("responde 401/E_AUTH para token com assinatura inválida no /start", async () => {
+    // O controller chama resolveTokenUser; o erro do jsonwebtoken é mapeado
+    // para AppError 401/E_AUTH em activityRequest.js, sem chegar ao
+    // errorHandler como 500/E_SERVER.
     const { app } = createApp();
 
     const response = await badSignatureAuth(
@@ -624,11 +621,8 @@ describe("live activity routes", () => {
       durationSeconds: 60,
     });
 
-    // Comportamento atual: 500/E_SERVER (jsonwebtoken não é mapeado pelo
-    // errorHandler). A spec do cartão pede "erro, sem 500"; a divergência
-    // está reportada no relatório final.
-    expect(response.status).toBe(500);
+    expect(response.status).toBe(401);
     expect(response.body.success).toBe(false);
-    expect(response.body.error.code).toBe("E_SERVER");
+    expect(response.body.error.code).toBe("E_AUTH");
   });
 });
