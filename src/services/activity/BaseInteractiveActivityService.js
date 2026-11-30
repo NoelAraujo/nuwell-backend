@@ -5,11 +5,11 @@ import { AppError } from "../../errors/AppError.js";
 export const ACTIVITY_TTL_SECONDS = 14400;
 
 /**
- * Builds a human-friendly session code in format 'XXXX-XXXX'.
+ * Gera o código de sessão de 8 caracteres hexadecimais (ex.: 'A3F9B21C'), o mesmo tamanho que o
+ * frontend gera. A separação 'XXXX-XXXX' é só de exibição; o código guardado não tem hífen.
  */
 export function buildSessionCode() {
-  const rawCode = randomBytes(4).toString("hex").toUpperCase();
-  return `${rawCode.slice(0, 4)}-${rawCode.slice(4)}`;
+  return randomBytes(4).toString("hex").toUpperCase();
 }
 
 /**

@@ -201,7 +201,7 @@ describe("CodeActivityService", () => {
     vi.useRealTimers();
   });
 
-  it("gera codigo de acesso com 8 caracteres em dois blocos", async () => {
+  it("gera codigo de acesso com 8 caracteres hexadecimais, sem hífen", async () => {
     const progress = await service.startActivity({
       slideId: "slide-1",
       slideTitle: "Python",
@@ -212,7 +212,7 @@ describe("CodeActivityService", () => {
       durationSeconds: 600,
     });
 
-    expect(progress.activity.sessionCode).toMatch(/^[A-F0-9]{4}-[A-F0-9]{4}$/);
+    expect(progress.activity.sessionCode).toMatch(/^[A-F0-9]{8}$/);
     expect(progress.activity.activityType).toBe("code");
     expect(progress.activity.kind).toBe("code.typing");
     expect(progress.activity.maxStudents).toBe(45);
