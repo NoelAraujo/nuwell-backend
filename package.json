@@ -1,6 +1,6 @@
 {
   "name": "nuwell-backend",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "API do Nuwell: importação de apresentações, atividades ao vivo e geração de slides",
   "private": true,
   "engines": {
