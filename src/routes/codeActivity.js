@@ -12,6 +12,7 @@ import {
   resolveCodeKindFromMode,
   validateActivityBody,
 } from "../controllers/CodeActivityController.js";
+import { requireSessionNotPaused } from "../middleware/sessionPaused.js";
 
 const sessionLifecycleLimiter = createRateLimiter({
   windowMs: 60 * 1000,
@@ -48,6 +49,7 @@ export function createCodeActivityRouter({
   router.post(
     "/:sessionId/progress",
     requireStudentOfSession({ mode: activityAuthMode }),
+    requireSessionNotPaused(),
     validateActivityBody(
       activityRegistry,
       () => "code.typing",

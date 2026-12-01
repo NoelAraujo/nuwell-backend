@@ -76,7 +76,7 @@ export const errorHandler = (err, req, res, _next) => {
     code = ErrorCodes.AUTH;
   } else if (statusCode === 404) {
     code = ErrorCodes.NOT_FOUND;
-  } else if (statusCode === 409) {
+  } else if (statusCode === 409 && code === ErrorCodes.SERVER) {
     code = ErrorCodes.CONFLICT;
   }
 

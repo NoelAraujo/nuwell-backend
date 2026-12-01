@@ -11,6 +11,10 @@ import { ActivityBroadcaster } from "../services/activity/activityBroadcaster.js
 import { createDefaultActivityRegistry } from "../services/activity/defaultActivityRegistry.js";
 import { LiveActivityController } from "../controllers/LiveActivityController.js";
 import { validateActivityBody } from "../controllers/activityRequest.js";
+import { LiveSessionController } from "../controllers/LiveSessionController.js";
+import { requireSessionNotPaused } from "../middleware/sessionPaused.js";
+import { RestartLiveSessionSchema } from "../contracts/live-activity.contract.js";
+import { validateBody } from "../middleware/validateBody.js";
 
 const uploadMiddleware = multer({
   storage: multer.memoryStorage(),
@@ -58,6 +62,7 @@ export function createLiveActivityRouter({
     activityRegistry,
     createBroadcaster,
   });
+  const sessionController = new LiveSessionController();
 
   router.post(
     "/start",
@@ -74,6 +79,7 @@ export function createLiveActivityRouter({
     "/:sessionId/progress",
     writeLimiter,
     requireStudentOfSession({ mode: activityAuthMode }),
+    requireSessionNotPaused(),
     validateActivityBody(
       activityRegistry,
       (body) => body?.kind,
@@ -94,7 +100,40 @@ export function createLiveActivityRouter({
     "/:sessionId/open-response-image",
     uploadLimiter,
     uploadMiddleware.single("image"),
+    requireSessionNotPaused(),
     controller.saveImage,
+  );
+
+  // Controle da sessão ao vivo pelo professor (Configurações globais).
+  router.get(
+    "/:sessionId/session/state",
+    requireSessionMember({ mode: activityAuthMode }),
+    sessionController.getState,
+  );
+  router.post(
+    "/:sessionId/session/pause",
+    writeLimiter,
+    requireTeacher({ mode: activityAuthMode, sessionFrom: "params" }),
+    sessionController.pause,
+  );
+  router.post(
+    "/:sessionId/session/resume",
+    writeLimiter,
+    requireTeacher({ mode: activityAuthMode, sessionFrom: "params" }),
+    sessionController.resume,
+  );
+  router.post(
+    "/:sessionId/session/disconnect-students",
+    writeLimiter,
+    requireTeacher({ mode: activityAuthMode, sessionFrom: "params" }),
+    sessionController.disconnectStudents,
+  );
+  router.post(
+    "/:sessionId/session/restart",
+    writeLimiter,
+    requireTeacher({ mode: activityAuthMode, sessionFrom: "params" }),
+    validateBody(RestartLiveSessionSchema),
+    sessionController.restart,
   );
 
   router.get(

@@ -3,6 +3,7 @@ import {
   teacherBroadcastSchema,
   NextSlideSchema,
 } from "../../schemas/socket.js";
+import { isSessionPaused } from "../liveSessionService.js";
 
 const MAX_PROFESSOR_NAME_LENGTH = 64;
 const ANSWERS_LIST_MAX_LENGTH = 500;
@@ -100,6 +101,18 @@ export function registerSocketEvents({
         }
 
         const validated = studentAnswerSchema.parse(payload);
+
+        if (await isSessionPaused(redisClient, sessionId)) {
+          socket.emit("session:paused", {
+            success: false,
+            error: {
+              code: "E_SESSION_PAUSED",
+              message:
+                "Sessão pausada pelo professor. Aguarde a retomada para enviar.",
+            },
+          });
+          return;
+        }
 
         const liveActiveStr = await redisClient.get(
           `live-activity:session:${sessionId}:active`,

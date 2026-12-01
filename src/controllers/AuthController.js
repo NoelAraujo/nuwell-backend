@@ -2,6 +2,8 @@ import { randomBytes, createHash } from "crypto";
 import { AUTH_TOKEN_TTL_SECONDS } from "../contracts/live-activity.contract.js";
 import { ValidateTokenSchema } from "../schemas/auth.js";
 import { EVENTOS } from "../services/statsService.js";
+import { AppError } from "../errors/AppError.js";
+import { endedKey, studentTokensKey } from "../services/liveSessionService.js";
 
 function hashOwnerSecret(secret) {
   return createHash("sha256").update(secret).digest("hex");
@@ -46,6 +48,15 @@ export class AuthController {
         req.body;
       const tokenService = req.container.getTokenService();
       const redis = req.container.getRedis();
+
+      // Código antigo de uma sessão reiniciada não aceita novas entradas.
+      if (await redis.get(endedKey(sessionId))) {
+        throw new AppError(
+          "Esta sessão foi encerrada pelo professor. Use o código novo.",
+          410,
+          "E_SESSION_ENDED",
+        );
+      }
 
       let existingMeta = null;
       try {
@@ -157,6 +168,10 @@ export class AuthController {
       }
       await redis.sAdd(`session:${sessionId}:tokens`, dec.jti);
       await redis.expire(`session:${sessionId}:tokens`, AUTH_TOKEN_TTL_SECONDS);
+      if (resolvedRole === "student") {
+        await redis.sAdd(studentTokensKey(sessionId), dec.jti);
+        await redis.expire(studentTokensKey(sessionId), AUTH_TOKEN_TTL_SECONDS);
+      }
 
       const responseData = {
         token,
