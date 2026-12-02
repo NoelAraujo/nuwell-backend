@@ -554,6 +554,7 @@ export const StartOpenResponseActivitySchema = z
       .max(OPEN_RESPONSE_MAX_LENGTH_LIMIT)
       .default(OPEN_RESPONSE_DEFAULT_MAX_LENGTH),
     allowImage: z.boolean().default(true),
+    allowText: z.boolean().default(true),
     durationSeconds: z.number().int().min(10).max(7200).default(600),
     maxStudents: z.number().int().min(1).max(1000).default(45),
   })
@@ -591,6 +592,7 @@ export const OpenResponsePayloadSchema = z
     promptHtmlUrl: z.string().optional(),
     maxLength: z.number().int().positive(),
     allowImage: z.boolean(),
+    allowText: z.boolean().default(true),
   })
   .describe("Open-response payload consumed by student views.");
 

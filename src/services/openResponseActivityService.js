@@ -44,6 +44,7 @@ function sanitizeActivity(activity) {
         : {}),
       maxLength: activity.maxLength,
       allowImage: activity.allowImage,
+      allowText: activity.allowText !== false,
     },
     lessonId: activity.lessonId || null,
     slideId: activity.slideId,
@@ -133,6 +134,7 @@ export class OpenResponseActivityService extends BaseInteractiveActivityService 
       promptHtmlUrl,
       maxLength: payload.maxLength,
       allowImage: payload.allowImage,
+      allowText: payload.allowText !== false,
       durationSeconds: payload.durationSeconds,
       maxStudents: payload.maxStudents || 45,
       startedAt: now,
@@ -271,9 +273,12 @@ export class OpenResponseActivityService extends BaseInteractiveActivityService 
       return this.getProgress(sessionId, activity.id);
     }
 
-    const text = String(payload.text || "")
-      .trim()
-      .slice(0, activity.maxLength);
+    const text =
+      activity.allowText === false
+        ? ""
+        : String(payload.text || "")
+            .trim()
+            .slice(0, activity.maxLength);
     const image = payload.imageContentKey
       ? await this.resolveImageMetadata(
           sessionId,
