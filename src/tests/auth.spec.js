@@ -109,15 +109,33 @@ describe("Auth & Capabilities Token Suite (Phase 5)", () => {
     });
 
     it("POST /api/auth retorna novo token canônico com TTL e 200", async () => {
+      const sessionId = "123e4567-e89b-12d3-a456-426614174000";
+      const teacherRes = await request(app).post("/api/auth").send({
+        role: "teacher",
+        sessionId,
+      });
+      expect(teacherRes.status).toBe(200);
+
       const res = await request(app).post("/api/auth").send({
         role: "student",
-        sessionId: "123e4567-e89b-12d3-a456-426614174000",
+        sessionId,
       });
 
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
       expect(res.body.data.token).toBeDefined();
       expect(res.body.data.expiresIn).toBe(14400);
+    });
+
+    it("POST /api/auth rejeita aluno com código de sessão inexistente (404)", async () => {
+      const res = await request(app).post("/api/auth").send({
+        role: "student",
+        sessionId: "ZZZZ9999",
+      });
+
+      expect(res.status).toBe(404);
+      expect(res.body.success).toBe(false);
+      expect(res.body.error.message).toMatch(/Sessão não encontrada/i);
     });
 
     it("POST /api/auth/create-token sai do contrato canônico e retorna 404", async () => {

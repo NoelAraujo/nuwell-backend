@@ -68,6 +68,18 @@ export class AuthController {
         // ignore JSON parse or key lookup failures
       }
 
+      const ownerKey = `session:${sessionId}:owner`;
+      const existingOwnerHash = await redis.get(ownerKey);
+
+      // Aluno só pode entrar em sessão já aberta por um professor; código inventado não cria sessão.
+      if (role === "student" && !existingOwnerHash) {
+        throw new AppError(
+          "Sessão não encontrada. Confira o código exibido pelo professor.",
+          404,
+          "E_SESSION_NOT_FOUND",
+        );
+      }
+
       // TOFU robusto: só quem provar posse do segredo gerado pelo servidor no
       // instante da criação pode reivindicar o papel de professor novamente.
       // Falha na verificação nunca gera erro visível — apenas rebaixa em
@@ -77,9 +89,6 @@ export class AuthController {
       let ownership = "n/a";
 
       if (role === "teacher") {
-        const ownerKey = `session:${sessionId}:owner`;
-        const existingOwnerHash = await redis.get(ownerKey);
-
         if (!existingOwnerHash) {
           // A posse é reivindicada com SET NX, não com ler-e-depois-gravar: dois
           // pedidos simultâneos para a mesma sessão nova passavam ambos pelo

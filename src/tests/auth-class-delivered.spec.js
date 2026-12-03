@@ -68,6 +68,7 @@ describe("aula entregue contada na entrada do aluno", () => {
   });
 
   it("conta uma vez quando o primeiro aluno entra", async () => {
+    await redis.set("session:AULA-1:owner", HASH("dono-1"));
     const { statusCode, erro } = await entrar(container, {
       role: "student",
       sessionId: "AULA-1",
@@ -80,6 +81,7 @@ describe("aula entregue contada na entrada do aluno", () => {
   });
 
   it("não conta de novo quando o segundo aluno entra na mesma aula", async () => {
+    await redis.set("session:AULA-1:owner", HASH("dono-1"));
     await entrar(container, {
       role: "student",
       sessionId: "AULA-1",
@@ -100,6 +102,8 @@ describe("aula entregue contada na entrada do aluno", () => {
   });
 
   it("conta aulas diferentes separadamente", async () => {
+    await redis.set("session:AULA-1:owner", HASH("dono-1"));
+    await redis.set("session:AULA-2:owner", HASH("dono-2"));
     await entrar(container, {
       role: "student",
       sessionId: "AULA-1",
@@ -163,6 +167,7 @@ describe("aula entregue contada na entrada do aluno", () => {
   });
 
   it("não quebra a entrada do aluno quando a métrica falha", async () => {
+    await redis.set("session:AULA-3:owner", HASH("dono-3"));
     const containerSemMetrica = {
       ...container,
       getStatsService: () => ({
@@ -178,5 +183,19 @@ describe("aula entregue contada na entrada do aluno", () => {
 
     expect(erro).toBeNull();
     expect(statusCode).toBe(200);
+  });
+
+  it("rejeita aluno em código inventado sem criar sessão nem contar aula entregue", async () => {
+    const { statusCode, erro } = await entrar(container, {
+      role: "student",
+      sessionId: "INVENTADO99",
+      scope: "session",
+    });
+
+    expect(statusCode).toBeNull();
+    expect(erro?.status).toBe(404);
+    expect(erro?.code).toBe("E_SESSION_NOT_FOUND");
+    expect(await redis.get("session:INVENTADO99")).toBeNull();
+    expect(await contarAulasEntregues(redis)).toBeNull();
   });
 });
