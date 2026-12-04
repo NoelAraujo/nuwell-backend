@@ -4,26 +4,34 @@
   "slides": [
     {
       "type": "markdown",
-      "title": "Campo gravitacional 2D — verificação",
-      "content": "# Campo gravitacional 2D — verificação\n\n$$\\mathbf{F}(x, y) = \\left( -\\frac{x-1}{((x-1)^2+y^2)^{3/2}} - \\frac{x+1}{((x+1)^2+y^2)^{3/2}},\\; -\\frac{y}{((x-1)^2+y^2)^{3/2}} - \\frac{y}{((x+1)^2+y^2)^{3/2}} \\right)$$",
+      "title": "Campos Gravitacionais em Sistemas Binários",
+      "content": "# Campos Gravitacionais em Sistemas Binários\n\nComo a superposição da gravidade de duas estrelas molda o espaço ao redor de um sistema binário.",
       "isSubtopic": false,
       "order": 0,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Duas massas desiguais",
-      "content": "## Duas massas desiguais\n\n$$\\mathbf{F}(x, y) = \\left( -\\frac{2(x-1)}{((x-1)^2+y^2)^{3/2}} - \\frac{x+1}{((x+1)^2+y^2)^{3/2}},\\; -\\frac{2y}{((x-1)^2+y^2)^{3/2}} - \\frac{y}{((x+1)^2+y^2)^{3/2}} \\right)$$",
+      "title": "Estrelas gêmeas (massas iguais)",
+      "content": "## Estrelas gêmeas (massas iguais)\n\nDuas estrelas idênticas em $(-1, 0)$ e $(1, 0)$ criam um campo simétrico com ponto de equilíbrio exatamente no meio:\n\n$$\n\\mathbf{F}(x, y) = \\left( -\\frac{x-1}{((x-1)^2+y^2)^{3/2}} - \\frac{x+1}{((x+1)^2+y^2)^{3/2}},\\; -\\frac{y}{((x-1)^2+y^2)^{3/2}} - \\frac{y}{((x+1)^2+y^2)^{3/2}} \\right)\n$$",
       "isSubtopic": false,
       "order": 1000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Órbita de teste (campo com atrator)",
-      "content": "## Órbita de teste (campo com atrator)\n\n$$\\mathbf{F}(x, y) = \\left( -\\frac{x}{(x^2+y^2)^{3/2}} - 0.2y,\\; -\\frac{y}{(x^2+y^2)^{3/2}} + 0.2x \\right)$$",
+      "title": "Sistema binário assimétrico",
+      "content": "## Sistema binário assimétrico\n\nQuando uma estrela tem o dobro da massa da outra, o ponto de equilíbrio gravitacional desloca-se para mais perto da estrela menor:\n\n$$\n\\mathbf{F}(x, y) = \\left( -\\frac{2(x-1)}{((x-1)^2+y^2)^{3/2}} - \\frac{x+1}{((x+1)^2+y^2)^{3/2}},\\; -\\frac{2y}{((x-1)^2+y^2)^{3/2}} - \\frac{y}{((x+1)^2+y^2)^{3/2}} \\right)\n$$",
       "isSubtopic": false,
       "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Campo central com termo rotacional",
+      "content": "## Campo central com termo rotacional\n\nEm um referencial que acompanha a rotação orbital, além da atração central surgem componentes tangenciais que curvam as trajetórias:\n\n$$\n\\mathbf{F}(x, y) = \\left( -\\frac{x}{(x^2+y^2)^{3/2}} - 0.2y,\\; -\\frac{y}{(x^2+y^2)^{3/2}} + 0.2x \\right)\n$$",
+      "isSubtopic": false,
+      "order": 3000,
       "linkedAssetIds": []
     }
   ],

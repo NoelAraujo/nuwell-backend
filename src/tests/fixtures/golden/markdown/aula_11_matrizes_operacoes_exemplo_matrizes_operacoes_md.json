@@ -4,210 +4,74 @@
   "slides": [
     {
       "type": "markdown",
-      "title": "Aula: Matrizes e Operações Matriciais em Astronomia",
-      "content": "# Aula: Matrizes e Operações Matriciais em Astronomia\nObjetivo: praticar visualização e manipulação de matrizes com dados de observação do céu, em vários casos (estilo bateria de testes).",
+      "title": "Matrizes na Astronomia Observacional",
+      "content": "# Matrizes na Astronomia Observacional\n\nComo a álgebra linear organiza imagens de telescópio, mudanças de referencial e incertezas de medição.",
       "isSubtopic": false,
       "order": 0,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "1) Soma de Matrizes (contagens de fótons)",
-      "content": "# 1) Soma de Matrizes (contagens de fótons)\n$$\nA + B =\n\\begin{bmatrix}\n1.0 & -0.6 & -0.5 \\\\\n-0.6 & 1.0 & 0.9 \\\\\n-0.5 & 0.9 & 1.0\n\\end{bmatrix}\n+\n\\begin{bmatrix}\n0.5 & 0.2 & 0.1 \\\\\n0.2 & 0.5 & -0.3 \\\\\n0.1 & -0.3 & 0.5\n\\end{bmatrix}\n$$",
+      "title": "Calibração de brilho por escalar",
+      "content": "## Calibração de brilho por escalar\n\nCada pixel de uma câmera CCD registra contagens de fótons. Multiplicar a matriz por um fator de ganho calibra o brilho do quadro:\n\n$$\n3A = 3\n\\begin{bmatrix}\n-2 & 1 & 0 \\\\\n4 & -1 & 3\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n-6 & 3 & 0 \\\\\n12 & -3 & 9\n\\end{bmatrix}\n$$",
       "isSubtopic": false,
       "order": 1000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "2) Subtração de Matrizes (mapas de céu)",
-      "content": "# 2) Subtração de Matrizes (mapas de céu)\n$$\nA - B =\n\\begin{bmatrix}\n4 & 1 & -2 \\\\\n0 & 3 & 5 \\\\\n7 & -1 & 2\n\\end{bmatrix}\n-\n\\begin{bmatrix}\n1 & -2 & 0 \\\\\n3 & 1 & 1 \\\\\n-4 & 2 & -3\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
+      "title": "Subtração do fundo do céu",
+      "content": "## Subtração do fundo do céu\n\nPara isolar o brilho real de uma estrela, subtraímos o mapa de fundo do céu $B$ da exposição original $A$:\n\n$$\nA - B =\n\\begin{bmatrix}\n4 & 1 & -2 \\\\\n0 & 3 & 5 \\\\\n7 & -1 & 2\n\\end{bmatrix}\n-\n\\begin{bmatrix}\n1 & -2 & 0 \\\\\n3 & 1 & 1 \\\\\n-4 & 2 & -3\n\\end{bmatrix}\n$$",
+      "isSubtopic": false,
       "order": 2000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "3) Multiplicação de Matrizes (mudança de coordenadas)",
-      "content": "# 3) Multiplicação de Matrizes (mudança de coordenadas)\n$$\nA \\times B =\n\\begin{bmatrix}\n1 & 2 \\\\\n3 & 4 \\\\\n5 & 6\n\\end{bmatrix}\n\\begin{bmatrix}\n-1 & 0 & 2 \\\\\n1 & 3 & -2\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n1 & 6 & -2 \\\\\n1 & 12 & -2 \\\\\n1 & 18 & -2\n\\end{bmatrix}\n$$",
+      "title": "Máscara de pixels defeituosos",
+      "content": "## Máscara de pixels defeituosos\n\nO produto de Hadamard (elemento a elemento) aplica uma máscara de pesos sobre o detector:\n\n$$\nA \\circ B =\n\\begin{bmatrix}\n1 & 2 \\\\\n3 & 4\n\\end{bmatrix}\n\\circ\n\\begin{bmatrix}\n-1 & 0 \\\\\n2 & -2\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n-1 & 0 \\\\\n6 & -8\n\\end{bmatrix}\n$$",
       "isSubtopic": false,
       "order": 3000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "4) Produto por Escalar (calibração de brilho)",
-      "content": "# 4) Produto por Escalar (calibração de brilho)\n$$\n3A = 3\n\\begin{bmatrix}\n-2 & 1 & 0 \\\\\n4 & -1 & 3\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n-6 & 3 & 0 \\\\\n12 & -3 & 9\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
+      "title": "Rotação no plano celeste",
+      "content": "## Rotação no plano celeste\n\nAo girar a câmera ou trocar o referencial do céu em $90^\\circ$, as coordenadas se transformam pela matriz de rotação:\n\n$$\nR_{90^\\circ} =\n\\begin{bmatrix}\n\\cos(90^\\circ) & -\\sin(90^\\circ) \\\\\n\\sin(90^\\circ) & \\cos(90^\\circ)\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n0 & -1 \\\\\n1 & 0\n\\end{bmatrix}\n$$",
+      "isSubtopic": false,
       "order": 4000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "5) Matriz Identidade (referencial de observação)",
-      "content": "# 5) Matriz Identidade (referencial de observação)\n$$\nI_4 =\n\\begin{bmatrix}\n1 & 0 & 0 & 0 \\\\\n0 & 1 & 0 & 0 \\\\\n0 & 0 & 1 & 0 \\\\\n0 & 0 & 0 & 1\n\\end{bmatrix}\n$$",
+      "title": "Mudança de coordenadas",
+      "content": "## Mudança de coordenadas\n\nA multiplicação matricial combina projeções entre sistemas de referência (por exemplo, horizontal para equatorial):\n\n$$\nA \\times B =\n\\begin{bmatrix}\n1 & 2 \\\\\n3 & 4 \\\\\n5 & 6\n\\end{bmatrix}\n\\begin{bmatrix}\n-1 & 0 & 2 \\\\\n1 & 3 & -2\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n1 & 6 & -2 \\\\\n1 & 12 & -2 \\\\\n1 & 18 & -2\n\\end{bmatrix}\n$$",
       "isSubtopic": false,
       "order": 5000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "6) Matriz Transposta (troca de eixos)",
-      "content": "# 6) Matriz Transposta (troca de eixos)\n$$\nA^T =\n\\begin{bmatrix}\n1 & 2 & 3 \\\\\n4 & 5 & 6\n\\end{bmatrix}^T\n=\n\\begin{bmatrix}\n1 & 4 \\\\\n2 & 5 \\\\\n3 & 6\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
+      "title": "Matriz inversa e calibração reversa",
+      "content": "## Matriz inversa e calibração reversa\n\nSe uma matriz $M$ distorce um instrumento, sua inversa $M^{-1}$ recupera o sinal original:\n\n$$\n\\begin{bmatrix}\n4 & 7 \\\\\n2 & 6\n\\end{bmatrix}\n\\begin{bmatrix}\n0.6 & -0.7 \\\\\n-0.2 & 0.4\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n1 & 0 \\\\\n0 & 1\n\\end{bmatrix}\n$$",
+      "isSubtopic": false,
       "order": 6000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "7) Determinante (vmatrix)",
-      "content": "# 7) Determinante (vmatrix)\n$$\n\\det(A) =\n\\begin{vmatrix}\n4 & 0 & 0 & 0 \\\\\n-2 & 3 & 0 & 0 \\\\\n1 & -1 & -2 & 0 \\\\\n5 & 2 & 4 & 1\n\\end{vmatrix}\n= 4 \\cdot 3 \\cdot (-2) \\cdot 1 = -24\n$$",
+      "title": "Covariância em medidas astrométricas",
+      "content": "## Covariância em medidas astrométricas\n\nErros em ascensão reta, declinação e paralaxe raramente são independentes; a matriz simétrica $\\Sigma$ registra essas correlações:\n\n$$\n\\Sigma =\n\\begin{bmatrix}\n1.00 & 0.85 & -0.52 \\\\\n0.85 & 1.00 & 0.20 \\\\\n-0.52 & 0.20 & 1.00\n\\end{bmatrix}\n$$",
       "isSubtopic": false,
       "order": 7000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "8) Norma com Vmatrix (distância angular)",
-      "content": "# 8) Norma com Vmatrix (distância angular)\n$$\n\\|\\vec{v}\\| =\n\\begin{Vmatrix}\n3 \\\\\n-4\n\\end{Vmatrix}\n= \\sqrt{3^2 + (-4)^2} = 5\n$$",
-      "isSubtopic": true,
+      "title": "Síntese",
+      "content": "## Síntese\n\n- **Soma e escalar:** calibração de ganho e remoção do fundo do céu.\n- **Multiplicação e rotação:** mudança de referencial e alinhamento de campos estelares.\n- **Inversa e covariância:** correção instrumental e análise de incertezas.",
+      "isSubtopic": false,
       "order": 8000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "9) Sistema Linear (Ax=b) — correções de apontamento",
-      "content": "# 9) Sistema Linear (Ax=b) — correções de apontamento\n$$\n\\begin{pmatrix}\n5 & -2 & 1 \\\\\n0 & 3 & -4 \\\\\n-1 & 2 & 6\n\\end{pmatrix}\n\\begin{pmatrix}\n2 \\\\\n-1 \\\\\n3\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n15 \\\\\n-15 \\\\\n14\n\\end{pmatrix}\n$$",
-      "isSubtopic": false,
-      "order": 9000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "10) Eliminação Gaussiana (elementos de uma órbita)",
-      "content": "# 10) Eliminação Gaussiana (elementos de uma órbita)\n$$\n\\begin{bmatrix}\n2 & 1 & -1 \\\\\n-3 & -1 & 2 \\\\\n-2 & 1 & 2\n\\end{bmatrix}\n\\xrightarrow{L_2 + 1.5L_1}\n\\begin{bmatrix}\n2 & 1 & -1 \\\\\n0 & 0.5 & 0.5 \\\\\n-2 & 1 & 2\n\\end{bmatrix}\n\\xrightarrow{L_3 + L_1}\n\\begin{bmatrix}\n2 & 1 & -1 \\\\\n0 & 0.5 & 0.5 \\\\\n0 & 2 & 1\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
-      "order": 10000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "11) Matriz Inversa (calibração de instrumento)",
-      "content": "# 11) Matriz Inversa (calibração de instrumento)\n$$\n\\begin{bmatrix}\n4 & 7 \\\\\n2 & 6\n\\end{bmatrix}\n\\begin{bmatrix}\n0.6 & -0.7 \\\\\n-0.2 & 0.4\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n1 & 0 \\\\\n0 & 1\n\\end{bmatrix}\n$$",
-      "isSubtopic": false,
-      "order": 11000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "12) Traço de Matriz (invariante de transformação)",
-      "content": "# 12) Traço de Matriz (invariante de transformação)\n$$\n\\mathrm{Tr}\\left(\n\\begin{bmatrix}\n4 & -1 & 2 \\\\\n0 & 5 & 8 \\\\\n1 & -2 & -3\n\\end{bmatrix}\n\\right)\n= 4 + 5 + (-3) = 6\n$$",
-      "isSubtopic": true,
-      "order": 12000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "13) Matriz Simétrica (covariância de medidas)",
-      "content": "# 13) Matriz Simétrica (covariância de medidas)\n$$\nS =\n\\begin{bmatrix}\n2 & -1 & 3 \\\\\n-1 & 4 & 0 \\\\\n3 & 0 & 5\n\\end{bmatrix}\n\\quad\\Rightarrow\\quad S^T = S\n$$",
-      "isSubtopic": false,
-      "order": 13000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "14) Matriz Antissimétrica (rotação infinitesimal)",
-      "content": "# 14) Matriz Antissimétrica (rotação infinitesimal)\n$$\nK =\n\\begin{bmatrix}\n0 & 2 & -1 \\\\\n-2 & 0 & 4 \\\\\n1 & -4 & 0\n\\end{bmatrix}\n\\quad\\Rightarrow\\quad K^T = -K\n$$",
-      "isSubtopic": true,
-      "order": 14000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "15) Produto Interno (projeção de vetores de observação)",
-      "content": "# 15) Produto Interno (projeção de vetores de observação)\n$$\n\\vec{v}\\cdot\\vec{w} =\n\\begin{bmatrix}\n4.2 & -2.1 & 0.8\n\\end{bmatrix}\n\\begin{bmatrix}\n1.5 \\\\\n-0.5 \\\\\n3.2\n\\end{bmatrix}\n= 9.91\n$$",
-      "isSubtopic": false,
-      "order": 15000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "16) Produto Externo (mapa de projeção)",
-      "content": "# 16) Produto Externo (mapa de projeção)\n$$\n\\vec{u}\\otimes\\vec{v} =\n\\begin{bmatrix}\n1 \\\\\n2 \\\\\n3\n\\end{bmatrix}\n\\begin{bmatrix}\n-1 & 0 & 2\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n-1 & 0 & 2 \\\\\n-2 & 0 & 4 \\\\\n-3 & 0 & 6\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
-      "order": 16000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "17) Produto Hadamard (máscara de pixels do detector)",
-      "content": "# 17) Produto Hadamard (máscara de pixels do detector)\n$$\nA \\circ B =\n\\begin{bmatrix}\n1 & 2 \\\\\n3 & 4\n\\end{bmatrix}\n\\circ\n\\begin{bmatrix}\n-1 & 0 \\\\\n2 & -2\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n-1 & 0 \\\\\n6 & -8\n\\end{bmatrix}\n$$",
-      "isSubtopic": false,
-      "order": 17000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "18) Rotação 2D (mudança de referencial celeste)",
-      "content": "# 18) Rotação 2D (mudança de referencial celeste)\n$$\nR_{90^\\circ} =\n\\begin{bmatrix}\n\\cos(90^\\circ) & -\\sin(90^\\circ) \\\\\n\\sin(90^\\circ) & \\cos(90^\\circ)\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n0 & -1 \\\\\n1 & 0\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
-      "order": 18000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "19) Permutação de Linhas (reordenação de canais)",
-      "content": "# 19) Permutação de Linhas (reordenação de canais)\n$$\nP\\cdot A =\n\\begin{bmatrix}\n0 & 1 & 0 \\\\\n1 & 0 & 0 \\\\\n0 & 0 & 1\n\\end{bmatrix}\n\\begin{bmatrix}\n1 & 2 \\\\\n3 & 4 \\\\\n5 & 6\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n3 & 4 \\\\\n1 & 2 \\\\\n5 & 6\n\\end{bmatrix}\n$$",
-      "isSubtopic": false,
-      "order": 19000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "20) Autovalor e Autovetor (eixos principais de uma órbita)",
-      "content": "# 20) Autovalor e Autovetor (eixos principais de uma órbita)\n$$\nA\\vec{v} =\n\\begin{bmatrix}\n2 & 1 \\\\\n1 & 2\n\\end{bmatrix}\n\\begin{bmatrix}\n1 \\\\\n1\n\\end{bmatrix}\n=\n3\n\\begin{bmatrix}\n1 \\\\\n1\n\\end{bmatrix}\n= \\lambda\\vec{v}\n$$",
-      "isSubtopic": true,
-      "order": 20000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "21) Matriz de Covariância (erros de medição de estrelas)",
-      "content": "# 21) Matriz de Covariância (erros de medição de estrelas)\n$$\n\\Sigma =\n\\begin{bmatrix}\n1.00 & 0.85 & -0.52 \\\\\n0.85 & 1.00 & 0.20 \\\\\n-0.52 & 0.20 & 1.00\n\\end{bmatrix}\n$$",
-      "isSubtopic": false,
-      "order": 21000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "22) Matriz Jacobiana (propagação de órbita)",
-      "content": "# 22) Matriz Jacobiana (propagação de órbita)\n$$\nJ =\n\\begin{bmatrix}\n2.5 & -1.0 & 0.0 \\\\\n1.0 & 3.2 & 2.1 \\\\\n0.0 & 4.5 & 1.0\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
-      "order": 22000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "23) Cadeia de Markov (estados de qualidade do céu)",
-      "content": "# 23) Cadeia de Markov (estados de qualidade do céu)\n$$\nT =\n\\begin{bmatrix}\n0.8 & 0.2 & 0.0 \\\\\n0.3 & 0.5 & 0.2 \\\\\n0.1 & 0.1 & 0.8\n\\end{bmatrix}\n$$",
-      "isSubtopic": false,
-      "order": 23000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "24) Matriz Nilpotente (operador de deslocamento)",
-      "content": "# 24) Matriz Nilpotente (operador de deslocamento)\n$$\nN =\n\\begin{bmatrix}\n0 & 1 & 0 \\\\\n0 & 0 & 1 \\\\\n0 & 0 & 0\n\\end{bmatrix},\n\\qquad\nN^2 =\n\\begin{bmatrix}\n0 & 0 & 1 \\\\\n0 & 0 & 0 \\\\\n0 & 0 & 0\n\\end{bmatrix}\n$$",
-      "isSubtopic": true,
-      "order": 24000,
-      "linkedAssetIds": []
-    },
-    {
-      "type": "markdown",
-      "title": "Desafio Final",
-      "content": "# Desafio Final\nEscolha 3 exemplos acima e responda:\n\n1. Qual operação matricial está sendo aplicada aos dados astronômicos?\n2. A matriz envolvida é quadrada? Sim ou não?\n3. Existe interpretação geométrica direta (rotação, projeção, mudança de referencial, etc.)?",
-      "isSubtopic": false,
-      "order": 25000,
       "linkedAssetIds": []
     }
   ],

@@ -4,42 +4,58 @@
   "slides": [
     {
       "type": "markdown",
-      "title": "Eliminação Gaussiana em Dados Orbitais",
-      "content": "# Eliminação Gaussiana em Dados Orbitais\n\nClique com o botão direito em cada expressão matemática destacada abaixo para abrir o overlay unificado de eliminação gaussiana.",
+      "title": "Eliminação Gaussiana no Ajuste de Órbitas",
+      "content": "# Eliminação Gaussiana no Ajuste de Órbitas\n\nComo resolver sistemas lineares para refinar o apontamento de telescópios e os parâmetros orbitais de um asteroide.",
       "isSubtopic": false,
       "order": 0,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Sistema Linear 2x2",
-      "content": "## Sistema Linear 2x2\n\nO sistema abaixo deve abrir a opção de eliminação gaussiana por estar bem delimitado como sistema linear. Ele pode representar duas correções de uma órbita:\n\n$$\n\\begin{aligned}\n2x + y &= 5 \\\\\nx - y &= 1\n\\end{aligned}\n$$",
+      "title": "Por que surgem sistemas lineares?",
+      "content": "## Por que surgem sistemas lineares?\n\nQuando medimos um corpo celeste em várias noites, pequenas diferenças entre a posição prevista e a observada geram equações acopladas nas correções $(\\Delta x, \\Delta y, \\Delta z)$.\n\nResolver o sistema encontra o ajuste simultâneo de todos os parâmetros.",
       "isSubtopic": false,
       "order": 1000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Matriz Aumentada 3x3",
-      "content": "## Matriz Aumentada 3x3\n\nTambém funciona com matriz aumentada em `array` com barra separando a coluna do termo independente:\n\n$$\n\\left[\n\\begin{array}{ccc|c}\n1 & 1 & 1 & 6 \\\\\n2 & -1 & 1 & 3 \\\\\n1 & 2 & -1 & 3\n\\end{array}\n\\right]\n$$",
+      "title": "Correção de apontamento em dois eixos",
+      "content": "## Correção de apontamento em dois eixos\n\nUm telescópio apresenta pequenos desvios em azimute ($x$) e altura ($y$), modelados por duas estrelas de referência:\n\n$$\n\\begin{aligned}\n2x + y &= 5 \\\\\nx - y &= 1\n\\end{aligned}\n$$",
       "isSubtopic": false,
       "order": 2000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Sistema com Frações",
-      "content": "## Sistema com Frações\n\nCoeficientes fracionários em LaTeX também entram no mesmo fluxo:\n\n$$\n\\begin{aligned}\n\\frac{1}{2}x + y &= 3 \\\\\nx - y &= 1\n\\end{aligned}\n$$",
+      "title": "Calibração astrométrica em 3D",
+      "content": "## Calibração astrométrica em 3D\n\nCom três observações independentes, montamos a matriz aumentada para determinar as três componentes do deslocamento orbital:\n\n$$\n\\left[\n\\begin{array}{ccc|c}\n1 & 1 & 1 & 6 \\\\\n2 & -1 & 1 & 3 \\\\\n1 & 2 & -1 & 3\n\\end{array}\n\\right]\n$$",
       "isSubtopic": false,
       "order": 3000,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Outra Matriz Aumentada",
-      "content": "## Outra Matriz Aumentada\n\nMais um exemplo numérico maior para navegar pelos passos do pivoteamento parcial e da substituição regressiva:\n\n$$\n\\left[\n\\begin{array}{ccc|c}\n2 & 1 & -1 & 8 \\\\\n-3 & -1 & 2 & -11 \\\\\n-2 & 1 & 2 & -3\n\\end{array}\n\\right]\n$$",
+      "title": "Pesos fracionários nas observações",
+      "content": "## Pesos fracionários nas observações\n\nNoites com melhor qualidade de céu recebem maior peso no ajuste, originando coeficientes fracionários:\n\n$$\n\\begin{aligned}\n\\frac{1}{2}x + y &= 3 \\\\\nx - y &= 1\n\\end{aligned}\n$$",
       "isSubtopic": false,
       "order": 4000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Pivoteamento e substituição regressiva",
+      "content": "## Pivoteamento e substituição regressiva\n\nEm ajustes maiores, a eliminação escalona a matriz aumentada e recupera as correções de baixo para cima:\n\n$$\n\\left[\n\\begin{array}{ccc|c}\n2 & 1 & -1 & 8 \\\\\n-3 & -1 & 2 & -11 \\\\\n-2 & 1 & 2 & -3\n\\end{array}\n\\right]\n$$",
+      "isSubtopic": false,
+      "order": 5000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Síntese",
+      "content": "## Síntese\n\n- A eliminação gaussiana transforma um sistema acoplado em forma triangular.\n- O pivoteamento parcial evita divisão por valores muito pequenos e melhora a estabilidade numérica.",
+      "isSubtopic": false,
+      "order": 6000,
       "linkedAssetIds": []
     }
   ],

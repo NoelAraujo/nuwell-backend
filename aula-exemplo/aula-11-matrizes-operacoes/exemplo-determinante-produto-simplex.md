@@ -1,12 +1,12 @@
-# Determinante, Produto Matricial e Simplex em Astronomia
+# Rotações, Determinantes e Alocação de Telescópios
 
-Clique com o botão direito em cada bloco matemático para verificar quais recursos novos aparecem no menu contextual.
+Três ferramentas de álgebra linear e otimização aplicadas à astronomia observacional.
 
 ---
 
-## Determinante: casos que devem ativar
+## Conservação de área no plano celeste
 
-Forma com `\det` e matriz de rotação explícita no mesmo bloco:
+Uma rotação do campo de visão não distorce a área aparente de uma galáxia porque seu determinante é igual a $1$:
 
 $$
 \det\left(
@@ -17,7 +17,11 @@ $$
 \right)
 $$
 
-Forma com `vmatrix`:
+---
+
+## Determinante de uma rotação de 90°
+
+No caso particular de uma rotação de $90^\circ$ no plano do detector, o determinante mantém o sinal positivo (orientação preservada):
 
 $$
 \begin{vmatrix}
@@ -26,28 +30,11 @@ $$
 \end{vmatrix}
 $$
 
-## Determinante: casos que não devem ativar
-
-Sem matriz explícita no mesmo bloco:
-
-$$
-\det(A)
-$$
-
-Norma escrita com `Vmatrix`:
-
-$$
-\begin{Vmatrix}
-x \\
-y
-\end{Vmatrix}
-$$
-
 ---
 
-## Produto matricial: caso que deve ativar
+## Composição de transformações de referencial
 
-Duas matrizes numéricas explícitas separadas por `\times`, representando a composição de duas rotações de referencial:
+Aplicar duas transformações lineares sucessivas sobre um catálogo de estrelas equivale ao produto de suas matrizes:
 
 $$
 \begin{bmatrix}
@@ -61,32 +48,17 @@ $$
 \end{bmatrix}
 $$
 
-## Produto matricial: casos que não devem ativar
+---
 
-Produto simbólico:
+## Planejamento de noites de observação
 
-$$
-A \times B
-$$
-
-Justaposição sem `\times`:
-
-$$
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix}
-\begin{bmatrix}
-5 & 6 \\
-7 & 8
-\end{bmatrix}
-$$
+Um observatório precisa dividir horas entre dois projetos: espectroscopia ($x_1$) e fotometria ($x_2$), respeitando limites de tempo de céu e calibração.
 
 ---
 
-## Simplex: caso que deve ativar
+## Modelo de otimização linear (Simplex)
 
-Problema inteiro no mesmo bloco, com a alocação de duas noites de observação, restrições `\le` e não negatividade:
+Queremos maximizar o retorno científico $Z$ sujeito às restrições operacionais da noite:
 
 $$
 \begin{aligned}
@@ -98,26 +70,10 @@ x_1, x_2 &\ge 0
 \end{aligned}
 $$
 
-## Simplex: casos que não devem ativar no V1
+---
 
-Minimização do tempo de calibração:
+## Síntese
 
-$$
-\begin{aligned}
-\min Z &= 3x_1 + 5x_2 \\
-x_1 &\le 4 \\
-x_1, x_2 &\ge 0
-\end{aligned}
-$$
-
-Restrição `\ge`:
-
-$$
-\begin{aligned}
-\max Z &= 3x_1 + 5x_2 \\
-x_1 + x_2 &\ge 6 \\
-x_1, x_2 &\ge 0
-\end{aligned}
-$$
-
-Problema repartido entre blocos separados também fica fora do V1 atual.
+- **Determinante:** mede se uma mudança de coordenadas preserva área e orientação.
+- **Produto matricial:** compõe rotações e projeções em uma única transformação.
+- **Simplex:** aloca recursos escassos de observatório de forma ótima.

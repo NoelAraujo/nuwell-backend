@@ -1,12 +1,20 @@
-# Eliminação Gaussiana em Dados Orbitais
+# Eliminação Gaussiana no Ajuste de Órbitas
 
-Clique com o botão direito em cada expressão matemática destacada abaixo para abrir o overlay unificado de eliminação gaussiana.
+Como resolver sistemas lineares para refinar o apontamento de telescópios e os parâmetros orbitais de um asteroide.
 
 ---
 
-## Sistema Linear 2x2
+## Por que surgem sistemas lineares?
 
-O sistema abaixo deve abrir a opção de eliminação gaussiana por estar bem delimitado como sistema linear. Ele pode representar duas correções de uma órbita:
+Quando medimos um corpo celeste em várias noites, pequenas diferenças entre a posição prevista e a observada geram equações acopladas nas correções $(\Delta x, \Delta y, \Delta z)$.
+
+Resolver o sistema encontra o ajuste simultâneo de todos os parâmetros.
+
+---
+
+## Correção de apontamento em dois eixos
+
+Um telescópio apresenta pequenos desvios em azimute ($x$) e altura ($y$), modelados por duas estrelas de referência:
 
 $$
 \begin{aligned}
@@ -17,9 +25,9 @@ $$
 
 ---
 
-## Matriz Aumentada 3x3
+## Calibração astrométrica em 3D
 
-Também funciona com matriz aumentada em `array` com barra separando a coluna do termo independente:
+Com três observações independentes, montamos a matriz aumentada para determinar as três componentes do deslocamento orbital:
 
 $$
 \left[
@@ -33,9 +41,9 @@ $$
 
 ---
 
-## Sistema com Frações
+## Pesos fracionários nas observações
 
-Coeficientes fracionários em LaTeX também entram no mesmo fluxo:
+Noites com melhor qualidade de céu recebem maior peso no ajuste, originando coeficientes fracionários:
 
 $$
 \begin{aligned}
@@ -46,9 +54,9 @@ $$
 
 ---
 
-## Outra Matriz Aumentada
+## Pivoteamento e substituição regressiva
 
-Mais um exemplo numérico maior para navegar pelos passos do pivoteamento parcial e da substituição regressiva:
+Em ajustes maiores, a eliminação escalona a matriz aumentada e recupera as correções de baixo para cima:
 
 $$
 \left[
@@ -59,3 +67,10 @@ $$
 \end{array}
 \right]
 $$
+
+---
+
+## Síntese
+
+- A eliminação gaussiana transforma um sistema acoplado em forma triangular.
+- O pivoteamento parcial evita divisão por valores muito pequenos e melhora a estabilidade numérica.

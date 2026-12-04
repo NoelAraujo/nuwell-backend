@@ -4,18 +4,74 @@
   "slides": [
     {
       "type": "markdown",
-      "title": "Exemplos de EDOs em Astronomia",
-      "content": "# Exemplos de EDOs em Astronomia\n\nEste arquivo contém várias equações diferenciais ordinárias (EDOs) que aparecem em modelos de movimento orbital, pêndulos, oscilações estelares e decaimento de massa, para testar detecção e plot.\n\n## EDOs de 1ª ordem — velocidade, massa e temperatura\n\n$$\n\\dfrac{dv}{dt} = -0.6v\n$$\n\n$$\n\\dfrac{dv}{dt} = \\sin(t) - 0.3v\n$$\n\n$$\n\\dfrac{dm}{dt} = -0.02m\n$$\n\n$$\n\\dfrac{dT}{dt} = -0.6T\n$$\n\n$$\n\\dfrac{dr}{dt} = t^2 - r\n$$\n\n$$\n\\dfrac{dv}{dt} = v\\cos(t)\n$$\n\n$$\n\\dfrac{dm}{dt} = 1 - m^2\n$$\n\n$$\n\\dfrac{dT}{dt} = e^{-t} - T\n$$\n\n$$\n\\dfrac{dy}{dt} = \\dfrac{t+1}{y^2+1}\n$$\n\n$$\n\\dfrac{dy}{dt} = y - t^3\n$$\n\n$$\n\\dfrac{dy}{dt} = y(2-y) - 0.2\n$$\n\n$$\nx' = -0.4x + \\cos(t)\n$$\n\n## EDOs de 2ª ordem — oscilações e órbitas\n\n$$\n\\dfrac{d^2\\theta}{dt^2} = -\\theta\n$$\n\n$$\n\\dfrac{d^2\\theta}{dt^2} = -0.35\\dfrac{d\\theta}{dt} - \\theta\n$$\n\n$$\ny'' = -2y' - 4y\n$$\n\n$$\ny'' = -0.15y' - 2.5y\n$$\n\n$$\ny'' = -0.4y' - y + \\sin(t)\n$$\n\n$$\ny'' = -0.5y' - 0.8y + \\cos(2t)\n$$\n\n$$\ny'' = -3y' - y\n$$\n\n$$\ny'' = -0.2y' - 1.6y + 0.5\n$$\n\n$$\ny'' = -0.7y' - 2.2y + e^{-t}\n$$\n\n$$\ny'' = -0.5y' - y^3\n$$\n\n$$\n\\dfrac{d^2 r}{dt^2} = -0.25\\dfrac{dr}{dt} - 1.4r\n$$\n\n$$\nr'' = -0.4r - 0.2r'\n$$\n\n## Notação alternativa útil para o parser\n\n$$\n\\frac{dy}{dt} = y - t\n$$\n\n$$\n\\frac{d^2y}{dt^2} + 0.5\\frac{dy}{dt} + y = 0\n$$\n\n$$\n\\dot{y} = -0.2y + \\sin(t)\n$$",
+      "title": "Equações Diferenciais e Cálculo em Astrofísica",
+      "content": "# Equações Diferenciais e Cálculo em Astrofísica\n\nComo taxas de variação, oscilações, integrais e limites descrevem a evolução de estrelas, órbitas e instrumentos.",
       "isSubtopic": false,
       "order": 0,
       "linkedAssetIds": []
     },
     {
       "type": "markdown",
-      "title": "Integrais e limites em problemas de observação",
-      "content": "## Integrais e limites em problemas de observação\n\n### Integrais em formato compatível com o plotter\n\nÁreas de seções de um detector e fluxo acumulado:\n\n$$\n\\int sin(x)dx\n$$\n\n$$\n\\int x^3 - 2x + 1 dx\n$$\n\n$$\n\\int_{0}^{2*pi} cos(x)^2dx\n$$\n\n$$\n\\int_{-2}^{2} exp(-x^2)dx\n$$\n\n$$\n\\int_{-4}^{4}\\frac{dx}{1 + x^2}\n$$\n\n### Limites para testar overlay e plot da expressão interna\n\nRazões entre distâncias e correções de apontamento:\n\n$$\n\\lim_{x\\to 0}\\frac{\\sin x}{x}\n$$\n\n$$\n\\lim_{x\\to 2}\\frac{x^2-4}{x-2}\n$$\n\n$$\n\\lim_{x\\to \\infty}\\frac{\\ln x}{x}\n$$\n\n$$\n\\lim_{x\\to 2}\\frac{1}{(x-2)^2}\n$$\n\n$$\n\\lim_{x\\to 0^-}\\frac{|x|}{x}\n$$",
+      "title": "Decaimento radioativo em meteoritos",
+      "content": "## Decaimento radioativo em meteoritos\n\nIsótopos radioativos em meteoritos perdem massa proporcionalmente à quantidade restante — base da datação do Sistema Solar:\n\n$$\n\\dfrac{dm}{dt} = -0.02m\n$$",
       "isSubtopic": false,
       "order": 1000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Resfriamento de uma anã branca",
+      "content": "## Resfriamento de uma anã branca\n\nSem fusão nuclear no núcleo, a temperatura superficial cai de forma exponencial ao irradiar energia para o espaço:\n\n$$\n\\dfrac{dT}{dt} = -0.6T\n$$",
+      "isSubtopic": false,
+      "order": 2000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Arrasto atmosférico em órbita baixa",
+      "content": "## Arrasto atmosférico em órbita baixa\n\nSatélites na termosfera sofrem frenagem proporcional à velocidade, reduzindo lentamente sua altitude:\n\n$$\n\\dfrac{dv}{dt} = -0.6v\n$$",
+      "isSubtopic": false,
+      "order": 3000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Libração lunar e pequenas oscilações",
+      "content": "## Libração lunar e pequenas oscilações\n\nUm corpo em equilíbrio gravitacional sujeito a torque restaurador oscila como um pêndulo harmônico simples:\n\n$$\n\\dfrac{d^2\\theta}{dt^2} = -\\theta\n$$",
+      "isSubtopic": false,
+      "order": 4000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Pulsação radial de uma estrela Cefeida",
+      "content": "## Pulsação radial de uma estrela Cefeida\n\nO raio de uma estrela pulsante oscila com amortecimento viscoso em torno do raio de equilíbrio:\n\n$$\n\\dfrac{d^2 r}{dt^2} = -0.25\\dfrac{dr}{dt} - 1.4r\n$$",
+      "isSubtopic": false,
+      "order": 5000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Fluxo acumulado em uma linha espectral",
+      "content": "## Fluxo acumulado em uma linha espectral\n\nO perfil gaussiano de uma linha de emissão estelar tem sua energia total dada pela integral do fluxo:\n\n$$\n\\int_{-2}^{2} \\exp(-x^2)\\,dx\n$$",
+      "isSubtopic": false,
+      "order": 6000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Aproximação de pequenos ângulos na paralaxe",
+      "content": "## Aproximação de pequenos ângulos na paralaxe\n\nComo a paralaxe estelar é minúscula, usamos o limite fundamental que garante $\\sin x \\approx x$ em radianos:\n\n$$\n\\lim_{x\\to 0}\\frac{\\sin x}{x}\n$$",
+      "isSubtopic": false,
+      "order": 7000,
+      "linkedAssetIds": []
+    },
+    {
+      "type": "markdown",
+      "title": "Síntese",
+      "content": "## Síntese\n\n- **EDOs de 1ª ordem:** decaimento, resfriamento e arrasto.\n- **EDOs de 2ª ordem:** oscilações orbitais e pulsações estelares.\n- **Integrais e limites:** fluxo espectral e aproximações angulares.",
+      "isSubtopic": false,
+      "order": 8000,
       "linkedAssetIds": []
     }
   ],
