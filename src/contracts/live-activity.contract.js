@@ -170,10 +170,15 @@ export const NextSlideSchema = z
   .describe("Socket event payload sent on slide transitions.");
 
 export const ActivityProgressUnitSchema = z.enum(["lines", "chars", "items"]);
-export const CodeActivityModeSchema = z.enum(["typing", "reconstruction"]);
+export const CodeActivityModeSchema = z.enum([
+  "typing",
+  "reconstruction",
+  "free",
+]);
 export const CodeActivityKindSchema = z.enum([
   "code.typing",
   "code.reconstruction",
+  "code.free",
 ]);
 export const QuizActivityKindSchema = z.literal("quiz.multiple-choice");
 export const PoolActivityKindSchema = z.literal("poll.multiple-choice");
@@ -213,6 +218,17 @@ export const StartCodeActivitySchema = z
     mode: CodeActivityModeSchema,
     durationSeconds: z.number().int().min(30).max(7200).default(600),
     maxStudents: z.number().int().min(1).max(1000).default(45),
+  })
+  .superRefine((activity, context) => {
+    if (activity.mode !== "free" || activity.sourceCode.length <= 16_384) {
+      return;
+    }
+
+    context.addIssue({
+      code: "custom",
+      path: ["sourceCode"],
+      message: "Código de edição livre não pode exceder 16.384 caracteres.",
+    });
   })
   .describe("Request accepted by POST /api/code-activity/start.");
 

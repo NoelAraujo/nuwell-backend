@@ -91,3 +91,18 @@ export const NextSlideSchema = z.object({
     .min(0)
     .describe("The index of the newly navigated slide."),
 });
+
+/**
+ * Subscribe de um documento individual de rascunho. O `studentId` é apenas um
+ * seletor para o professor; para aluno a identidade vem do token.
+ */
+export const codeDraftSubscribeSchema = z
+  .object({
+    activityId: z.string().trim().min(1).max(120),
+    studentId: z.preprocess(
+      (value) =>
+        typeof value === "string" && value.trim() === "" ? undefined : value,
+      z.string().trim().min(1).max(120).optional(),
+    ),
+  })
+  .describe("Payload de `code:draft:subscribe`.");

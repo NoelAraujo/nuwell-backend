@@ -10,6 +10,7 @@ import {
   createActivityDependencies,
 } from "./activityRequest.js";
 import { studentIdentityOf } from "../middleware/activityAuth.js";
+import { CodeDraftService } from "../services/codeDraftService.js";
 
 export function createService(req, activityRegistry, kind = "code.typing") {
   const dependencies = createActivityDependencies(req);
@@ -49,13 +50,29 @@ function emitSessionLifecycleUpdate(req, createBroadcaster, sessionId, reason) {
  * / broadcaster factories.
  */
 export class CodeActivityController {
-  constructor({ activityRegistry, createBroadcaster }) {
+  constructor({
+    activityRegistry,
+    createBroadcaster,
+    createDraftBroadcaster = null,
+  }) {
     this.activityRegistry = activityRegistry;
     this.createBroadcaster = createBroadcaster;
+    this.createDraftBroadcaster = createDraftBroadcaster;
   }
 
   _createService(req, kind) {
     return createService(req, this.activityRegistry, kind);
+  }
+
+  _createDraftService(req) {
+    // O serviço também pode liberar uma reserva vencida antes do comando; nesse
+    // caso ele mesmo emite `code:draft:changed`. O broadcast normal do PATCH
+    // continua sendo feito pelo controller depois do CAS.
+    return new CodeDraftService({
+      redis: req.container.getRedis(),
+      logger: req.container.getLogger(),
+      broadcaster: this.createDraftBroadcaster?.(req) ?? null,
+    });
   }
 
   start = async (req, res, next) => {
@@ -153,6 +170,70 @@ export class CodeActivityController {
         progress,
       );
       res.status(200).json(progress);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  /**
+   * GET do documento individual. A rota usa `requireSessionMember` em modo
+   * `enforce` fixo, portanto `req.user` sempre existe aqui, mesmo quando a
+   * flag geral `ACTIVITY_AUTH` está em warn/off.
+   */
+  getDraft = async (req, res, next) => {
+    try {
+      const user =
+        req.user ?? (await resolveTokenUser(req, { required: true }));
+      const service = this._createDraftService(req);
+      const { documento } = await service.loadDocument({
+        sessionId: req.params.sessionId,
+        activityId: req.query.activityId,
+        user,
+        requestedStudentId: req.query.studentId,
+      });
+
+      res.setHeader("Cache-Control", "private, no-store");
+      res.status(200).json({ documento });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  /**
+   * PATCH de comando no documento. Só emite `code:draft:changed` depois que o
+   * serviço retorna sucesso, isto é, depois do CAS atômico do Redis.
+   */
+  patchDraft = async (req, res, next) => {
+    try {
+      const user =
+        req.user ?? (await resolveTokenUser(req, { required: true }));
+      const service = this._createDraftService(req);
+      const result = await service.applyCommand({
+        sessionId: req.params.sessionId,
+        activityId: req.body.activityId,
+        user,
+        requestedStudentId: req.body.studentId,
+        comando: req.body.comando,
+      });
+
+      // O documento já foi gravado pelo CAS; falha de socket não pode
+      // transformar uma edição confirmada em erro HTTP.
+      try {
+        this.createDraftBroadcaster?.(req)?.emitChanged?.({
+          sessionId: result.activity.sessionId,
+          activityId: result.activity.id,
+          studentId: result.studentId,
+          documento: result.documento,
+        });
+      } catch (err) {
+        req.container
+          ?.getLogger?.()
+          ?.warn("Falha ao emitir code:draft:changed", {
+            error: err?.message,
+          });
+      }
+
+      res.status(200).json({ documento: result.documento });
     } catch (err) {
       next(err);
     }

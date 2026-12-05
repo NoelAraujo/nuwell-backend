@@ -6,6 +6,10 @@ import { createSocketAuthMiddleware } from "./websocket/socketAuthMiddleware.js"
 import { SocketPresenceManager } from "./websocket/presenceManager.js";
 import { ActivityLifecycleHandler } from "./websocket/activityLifecycleHandler.js";
 import { registerSocketEvents } from "./websocket/socketEventRouter.js";
+import {
+  startCodeDraftLeaseWorker,
+  stopCodeDraftLeaseWorker,
+} from "./websocket/codeDraftEvents.js";
 
 const ROOM_EMIT_WINDOW_MS = 1000;
 const ROOM_EMIT_MAX = 200;
@@ -30,14 +34,28 @@ export function setupWebsocket(server, container) {
   const tokenService = container.getTokenService();
   const abuseListService = container.getAbuseListService();
 
+  const allowedOrigins = config.CORS_ORIGIN.split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   const io = new Server(server, {
     adapter: createAdapter(pubClient, subClient),
     cors: {
-      origin: config.CORS_ORIGIN || "*",
+      origin:
+        allowedOrigins.length && !allowedOrigins.includes("*")
+          ? allowedOrigins
+          : "*",
       credentials: true,
     },
     pingInterval: 30000,
     pingTimeout: 5000,
+  });
+
+  // O worker de leases é único por processo (não por conexão). Ele varre o
+  // índice Redis de reservas pendentes e, no boot, recupera vencimentos que o
+  // timer local do processo anterior perdeu.
+  startCodeDraftLeaseWorker({ redisClient, logger, io });
+  server.once("close", () => {
+    stopCodeDraftLeaseWorker({ redisClient });
   });
 
   // Rate limiters em memória por identidade

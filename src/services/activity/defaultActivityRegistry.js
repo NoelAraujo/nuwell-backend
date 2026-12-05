@@ -2,6 +2,7 @@ import { CodeActivityService } from "../codeActivityService.js";
 import { OpenResponseActivityService } from "../openResponseActivityService.js";
 import { PoolActivityService } from "../poolActivityService.js";
 import { QuizActivityService } from "../quizActivityService.js";
+import { codeFreeEnvelope } from "../../contracts/activities/code-free.envelope.js";
 import { codeReconstructionEnvelope } from "../../contracts/activities/code-reconstruction.envelope.js";
 import { codeTypingEnvelope } from "../../contracts/activities/code-typing.envelope.js";
 import { openResponseEnvelope } from "../../contracts/activities/open-response.envelope.js";
@@ -37,6 +38,21 @@ function createCodeReconstructionActivityAdapter() {
 // guarda apenas `kind`, `activityType` e o `createService`.
 function createCodeTypingActivityAdapter() {
   const { kind, activityType, realtime, schemas } = codeTypingEnvelope;
+  return {
+    kind,
+    activityType,
+    schemas,
+    realtime,
+    createService: (dependencies) => new CodeActivityService(dependencies),
+  };
+}
+
+// Code.free: edição livre. O descritor usa o envelope único e o mesmo
+// `CodeActivityService` dos demais modos de código; o que muda é o `kind`
+// (`code.free`), o `mode: "free"` aceito no início e o rascunho individual que
+// usa `activity.sourceCode` como código inicial.
+function createCodeFreeActivityAdapter() {
+  const { kind, activityType, realtime, schemas } = codeFreeEnvelope;
   return {
     kind,
     activityType,
@@ -110,6 +126,7 @@ export function createDefaultActivityRegistry() {
   return new ActivityRegistry()
     .register(createCodeTypingActivityAdapter())
     .register(createCodeReconstructionActivityAdapter())
+    .register(createCodeFreeActivityAdapter())
     .register(createQuizActivityAdapter())
     .register(createOpenResponseActivityAdapter())
     .register(createPoolActivityAdapter());

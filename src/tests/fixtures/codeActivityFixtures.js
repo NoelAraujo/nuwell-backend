@@ -26,6 +26,15 @@ int main() {
     std::cout << "Vênus: " << std::pow(a_ua, 1.5) << " anos" << std::endl;
     return 0;
 }`;
+const JULIA_EXAMPLE_SOURCE = `# Comentário de linha simples: Exemplo em Julia
+println("Olá, Universo")
+
+#=
+Comentário multilinha em Julia
+Terceira lei de Kepler: T = a^1.5
+=#
+a_ua = 5.203
+println("Júpiter: período de ", a_ua^1.5, " anos")`;
 
 export const codeActivityFixtures = [
   {
@@ -105,6 +114,45 @@ export const codeActivityFixtures = [
       averageProgress: 62,
       status: "typing",
       tabCount: 0,
+    },
+  },
+  {
+    fixtureVersion: CODE_ACTIVITY_FIXTURE_VERSION,
+    id: "code-free-basic",
+    mode: "free",
+    sourceFile: "aula-exemplo/aula-01-hello-world/slide-1-julia.jl",
+    expectedKind: "code.free",
+    expectedUnit: "lines",
+    startRequest: {
+      sessionId: "FREE-0001",
+      lessonId: "aula-01-hello-world",
+      slideId: "slide-julia-free",
+      slideTitle: "Julia free editing drill",
+      language: "julia",
+      sourceCode: JULIA_EXAMPLE_SOURCE,
+      displayTextContent: JULIA_EXAMPLE_SOURCE,
+      totalLines: JULIA_EXAMPLE_SOURCE.split("\n").length,
+      mode: "free",
+      durationSeconds: 600,
+      maxStudents: 30,
+    },
+    reportRequest: {
+      studentId: "student-free-1",
+      studentName: "Aluno Três",
+      linesCompleted: 4,
+      totalLines: JULIA_EXAMPLE_SOURCE.split("\n").length,
+      completedUnits: 4,
+      totalUnits: JULIA_EXAMPLE_SOURCE.split("\n").length,
+      unit: "lines",
+      tabCount: 1,
+      progressPercent: 44,
+      status: "typing",
+    },
+    expectedProgress: {
+      completed: 0,
+      averageProgress: 44,
+      status: "typing",
+      tabCount: 1,
     },
   },
 ];

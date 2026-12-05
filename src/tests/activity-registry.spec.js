@@ -74,6 +74,7 @@ describe("activity backend contracts", () => {
     expect(registry.listKinds()).toEqual([
       "code.typing",
       "code.reconstruction",
+      "code.free",
       "quiz.multiple-choice",
       "open-response.text",
       "poll.multiple-choice",
@@ -82,6 +83,8 @@ describe("activity backend contracts", () => {
     expect(
       registry.get("code.reconstruction")?.schemas.reportProgress,
     ).toBeDefined();
+    expect(registry.get("code.free")?.schemas.start).toBeDefined();
+    expect(registry.get("code.free")?.schemas.reportProgress).toBeDefined();
     expect(registry.get("quiz.multiple-choice")?.schemas.start).toBeDefined();
     expect(
       registry.get("open-response.text")?.schemas.reportProgress,
@@ -204,6 +207,14 @@ describe("activity backend contracts", () => {
         },
       },
       "code.reconstruction": {
+        eventPrefix: "code-activity",
+        events: {
+          started: "code-activity:started",
+          progress: "code-activity:progress",
+          ended: "code-activity:ended",
+        },
+      },
+      "code.free": {
         eventPrefix: "code-activity",
         events: {
           started: "code-activity:started",

@@ -94,6 +94,36 @@ describe("code activity routes", () => {
     );
   });
 
+  it("starts free code activity through the code.free adapter", async () => {
+    const { app, emit, to } = createApp();
+
+    const response = await request(app).post("/api/code-activity/start").send({
+      sessionId: "7F3A-1C2D",
+      slideId: "slide-free",
+      slideTitle: "Julia",
+      language: "julia",
+      sourceCode: 'println("oi")',
+      totalLines: 1,
+      mode: "free",
+      durationSeconds: 600,
+    });
+
+    expect(response.status).toBe(201);
+    expect(response.body.success).toBe(true);
+    expect(response.body.data.activity.kind).toBe("code.free");
+    expect(response.body.data.activity.mode).toBe("free");
+    expect(response.body.data.activity.sourceCode).toBe('println("oi")');
+    expect(response.body.data.activity.payload.unit).toBe("lines");
+    expect(to).toHaveBeenCalledWith("session:7F3A-1C2D");
+    expect(emit).toHaveBeenCalledWith(
+      "update",
+      expect.objectContaining({
+        success: true,
+        data: expect.objectContaining({ event: "code-activity:started" }),
+      }),
+    );
+  });
+
   it("rejects unregistered activity modes before service creation", async () => {
     const { app } = createApp();
 

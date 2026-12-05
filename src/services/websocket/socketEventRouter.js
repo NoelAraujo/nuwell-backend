@@ -4,6 +4,7 @@ import {
   NextSlideSchema,
 } from "../../schemas/socket.js";
 import { isSessionPaused } from "../liveSessionService.js";
+import { registerCodeDraftEvents } from "./codeDraftEvents.js";
 
 const MAX_PROFESSOR_NAME_LENGTH = 64;
 const ANSWERS_LIST_MAX_LENGTH = 500;
@@ -66,7 +67,7 @@ export async function handleRateLimitViolation({
  */
 export function registerSocketEvents({
   socket,
-  _io,
+  io,
   redisClient,
   logger,
   tokenService,
@@ -279,4 +280,14 @@ export function registerSocketEvents({
       }
     });
   }
+
+  // Rascunho de código: disponível para aluno e professor, mas o handler
+  // revalida token/sessão/papel/atividade a cada subscribe.
+  registerCodeDraftEvents({
+    socket,
+    redisClient,
+    tokenService,
+    logger,
+    io,
+  });
 }
