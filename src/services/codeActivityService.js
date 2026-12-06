@@ -18,17 +18,62 @@ function normalizeProgressPercent(linesCompleted, totalLines, explicitPercent) {
   );
 }
 
-function buildCodeActivityPayload(payload) {
-  const displayTextContent = payload.displayTextContent || payload.sourceCode;
-  const typingTextContent = payload.typingTextContent || payload.sourceCode;
+function buildGapSkeleton(sourceCode, gaps = []) {
+  const gapSegments = [];
+  const gapMeta = [];
+  let cursor = 0;
+
+  for (const gap of gaps) {
+    gapSegments.push(sourceCode.slice(cursor, gap.start));
+    const answer = sourceCode.slice(gap.start, gap.end);
+    const lines = answer.split("\n");
+    const longestLine = Math.max(...lines.map((line) => line.length));
+    gapMeta.push({
+      width: Math.max(8, Math.min(48, longestLine + 2)),
+      multiline: lines.length > 1,
+      lines: Math.min(40, lines.length),
+    });
+    cursor = gap.end;
+  }
+  gapSegments.push(sourceCode.slice(cursor));
+
+  return {
+    gapSegments,
+    gapMeta,
+    skeletonCode: gapSegments.join("___"),
+  };
+}
+
+function buildCodeActivityPayload(payload, gapData = null) {
+  const publicSource = gapData ? gapData.skeletonCode : payload.sourceCode;
+  const displayTextContent = gapData
+    ? gapData.skeletonCode
+    : payload.displayTextContent || payload.sourceCode;
+  const typingTextContent = gapData
+    ? gapData.skeletonCode
+    : payload.typingTextContent || payload.sourceCode;
 
   return {
     language: payload.language,
-    sourceCode: payload.sourceCode,
+    sourceCode: publicSource,
     displayTextContent,
     typingTextContent,
     totalLines: payload.totalLines,
-    unit: payload.mode === "typing" ? "chars" : "lines",
+    unit:
+      payload.mode === "typing"
+        ? "chars"
+        : payload.mode === "gaps"
+          ? "items"
+          : "lines",
+    ...(gapData
+      ? {
+          gapSegments: gapData.gapSegments,
+          gapMeta: gapData.gapMeta,
+          instructions: payload.instructions || undefined,
+          allowRun: payload.allowRun !== false,
+          allowRetry: payload.allowRetry !== false,
+        }
+      : {}),
   };
 }
 
@@ -86,6 +131,11 @@ export class CodeActivityService extends BaseInteractiveActivityService {
     await this.assertNoConflictingActivity(sessionId, this.liveRepository);
 
     const activityId = `code-${now.toString(36)}-${randomBytes(2).toString("hex")}`;
+    const gapData =
+      payload.mode === "gaps"
+        ? buildGapSkeleton(payload.sourceCode, payload.gaps || [])
+        : null;
+    const publicSource = gapData ? gapData.skeletonCode : payload.sourceCode;
     const activity = {
       id: activityId,
       sessionId,
@@ -97,12 +147,25 @@ export class CodeActivityService extends BaseInteractiveActivityService {
       slideId: payload.slideId,
       slideTitle: payload.slideTitle,
       language: payload.language,
-      sourceCode: payload.sourceCode,
-      displayTextContent: payload.displayTextContent || payload.sourceCode,
-      typingTextContent: payload.typingTextContent || payload.sourceCode,
+      sourceCode: publicSource,
+      displayTextContent: gapData
+        ? gapData.skeletonCode
+        : payload.displayTextContent || payload.sourceCode,
+      typingTextContent: gapData
+        ? gapData.skeletonCode
+        : payload.typingTextContent || payload.sourceCode,
+      ...(gapData
+        ? {
+            gapSegments: gapData.gapSegments,
+            gapMeta: gapData.gapMeta,
+            instructions: payload.instructions || undefined,
+            allowRun: payload.allowRun !== false,
+            allowRetry: payload.allowRetry !== false,
+          }
+        : {}),
       mode: payload.mode,
       totalLines: payload.totalLines,
-      payload: buildCodeActivityPayload(payload),
+      payload: buildCodeActivityPayload(payload, gapData),
       durationSeconds: payload.durationSeconds,
       maxStudents: payload.maxStudents || 45,
       startedAt: now,

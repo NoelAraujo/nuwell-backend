@@ -75,6 +75,7 @@ describe("activity backend contracts", () => {
       "code.typing",
       "code.reconstruction",
       "code.free",
+      "code.gaps",
       "quiz.multiple-choice",
       "open-response.text",
       "poll.multiple-choice",
@@ -215,6 +216,14 @@ describe("activity backend contracts", () => {
         },
       },
       "code.free": {
+        eventPrefix: "code-activity",
+        events: {
+          started: "code-activity:started",
+          progress: "code-activity:progress",
+          ended: "code-activity:ended",
+        },
+      },
+      "code.gaps": {
         eventPrefix: "code-activity",
         events: {
           started: "code-activity:started",

@@ -78,12 +78,22 @@ describe("Gate 6 code activity harness", () => {
 
       expect(started.activity.kind).toBe(fixture.expectedKind);
       expect(started.activity.payload.unit).toBe(fixture.expectedUnit);
-      expect(started.activity.sourceCode.trimEnd()).toBe(
-        readAulaExemploSource(fixture.sourceFile),
-      );
-      expect(started.activity.payload.sourceCode.trimEnd()).toBe(
-        readAulaExemploSource(fixture.sourceFile),
-      );
+      if (fixture.mode === "gaps") {
+        expect(started.activity.gapSegments).toHaveLength(
+          fixture.startRequest.gaps.length + 1,
+        );
+        expect(started.activity.sourceCode).toContain("___");
+        expect(started.activity.payload.sourceCode).toBe(
+          started.activity.sourceCode,
+        );
+      } else {
+        expect(started.activity.sourceCode.trimEnd()).toBe(
+          readAulaExemploSource(fixture.sourceFile),
+        );
+        expect(started.activity.payload.sourceCode.trimEnd()).toBe(
+          readAulaExemploSource(fixture.sourceFile),
+        );
+      }
       expect(started.activity.maxStudents).toBe(
         fixture.startRequest.maxStudents,
       );

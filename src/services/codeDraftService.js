@@ -87,7 +87,10 @@ export class CodeDraftService {
     activityRepository = null,
     paused = isSessionPaused,
     initialCode = (activity) =>
-      activity.mode === "free" || activity.kind === "code.free"
+      activity.mode === "free" ||
+      activity.kind === "code.free" ||
+      activity.mode === "gaps" ||
+      activity.kind === "code.gaps"
         ? activity.payload?.sourceCode || activity.sourceCode || ""
         : "",
     now,

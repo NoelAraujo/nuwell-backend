@@ -3,6 +3,7 @@ import { OpenResponseActivityService } from "../openResponseActivityService.js";
 import { PoolActivityService } from "../poolActivityService.js";
 import { QuizActivityService } from "../quizActivityService.js";
 import { codeFreeEnvelope } from "../../contracts/activities/code-free.envelope.js";
+import { codeGapsEnvelope } from "../../contracts/activities/code-gaps.envelope.js";
 import { codeReconstructionEnvelope } from "../../contracts/activities/code-reconstruction.envelope.js";
 import { codeTypingEnvelope } from "../../contracts/activities/code-typing.envelope.js";
 import { openResponseEnvelope } from "../../contracts/activities/open-response.envelope.js";
@@ -53,6 +54,17 @@ function createCodeTypingActivityAdapter() {
 // usa `activity.sourceCode` como código inicial.
 function createCodeFreeActivityAdapter() {
   const { kind, activityType, realtime, schemas } = codeFreeEnvelope;
+  return {
+    kind,
+    activityType,
+    schemas,
+    realtime,
+    createService: (dependencies) => new CodeActivityService(dependencies),
+  };
+}
+
+function createCodeGapsActivityAdapter() {
+  const { kind, activityType, realtime, schemas } = codeGapsEnvelope;
   return {
     kind,
     activityType,
@@ -127,6 +139,7 @@ export function createDefaultActivityRegistry() {
     .register(createCodeTypingActivityAdapter())
     .register(createCodeReconstructionActivityAdapter())
     .register(createCodeFreeActivityAdapter())
+    .register(createCodeGapsActivityAdapter())
     .register(createQuizActivityAdapter())
     .register(createOpenResponseActivityAdapter())
     .register(createPoolActivityAdapter());

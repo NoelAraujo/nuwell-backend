@@ -174,12 +174,33 @@ export const CodeActivityModeSchema = z.enum([
   "typing",
   "reconstruction",
   "free",
+  "gaps",
 ]);
 export const CodeActivityKindSchema = z.enum([
   "code.typing",
   "code.reconstruction",
   "code.free",
+  "code.gaps",
 ]);
+export const CodeGapRangeSchema = z
+  .object({
+    start: z.number().int().min(0),
+    end: z.number().int().min(1),
+  })
+  .refine((range) => range.end > range.start, {
+    message: "Intervalo de lacuna inválido.",
+  })
+  .describe(
+    "Intervalo [start, end) em caracteres no código-fonte de referência.",
+  );
+
+export const CodeGapMetaSchema = z
+  .object({
+    width: z.number().int().min(4).max(60),
+    multiline: z.boolean(),
+    lines: z.number().int().min(1).max(40),
+  })
+  .describe("Metadados públicos de renderização de uma lacuna.");
 export const QuizActivityKindSchema = z.literal("quiz.multiple-choice");
 export const PoolActivityKindSchema = z.literal("poll.multiple-choice");
 export const OpenResponseActivityKindSchema = z.literal("open-response.text");
@@ -218,17 +239,50 @@ export const StartCodeActivitySchema = z
     mode: CodeActivityModeSchema,
     durationSeconds: z.number().int().min(30).max(7200).default(600),
     maxStudents: z.number().int().min(1).max(1000).default(45),
+    gaps: z.array(CodeGapRangeSchema).max(50).optional(),
+    instructions: z.string().trim().max(1000).optional(),
+    allowRun: z.boolean().optional(),
+    allowRetry: z.boolean().optional(),
   })
   .superRefine((activity, context) => {
-    if (activity.mode !== "free" || activity.sourceCode.length <= 16_384) {
+    if (
+      (activity.mode === "free" || activity.mode === "gaps") &&
+      activity.sourceCode.length > 16_384
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["sourceCode"],
+        message: "Código da atividade não pode exceder 16.384 caracteres.",
+      });
+    }
+
+    if (activity.mode !== "gaps") {
       return;
     }
 
-    context.addIssue({
-      code: "custom",
-      path: ["sourceCode"],
-      message: "Código de edição livre não pode exceder 16.384 caracteres.",
-    });
+    if (!activity.gaps || activity.gaps.length === 0) {
+      context.addIssue({
+        code: "custom",
+        path: ["gaps"],
+        message: "Atividade de completar código exige ao menos uma lacuna.",
+      });
+      return;
+    }
+
+    let cursor = 0;
+    for (let index = 0; index < activity.gaps.length; index += 1) {
+      const gap = activity.gaps[index];
+      if (gap.start < cursor || gap.end > activity.sourceCode.length) {
+        context.addIssue({
+          code: "custom",
+          path: ["gaps", index],
+          message:
+            "As lacunas devem estar ordenadas, sem sobreposição e dentro do código.",
+        });
+        return;
+      }
+      cursor = gap.end;
+    }
   })
   .describe("Request accepted by POST /api/code-activity/start.");
 
@@ -269,6 +323,11 @@ export const CodeActivityPayloadSchema = z
     typingTextContent: z.string(),
     totalLines: z.number().int().min(1),
     unit: ActivityProgressUnitSchema,
+    gapSegments: z.array(z.string()).optional(),
+    gapMeta: z.array(CodeGapMetaSchema).optional(),
+    instructions: z.string().optional(),
+    allowRun: z.boolean().optional(),
+    allowRetry: z.boolean().optional(),
   })
   .describe("Code activity payload consumed by student views.");
 
@@ -288,6 +347,11 @@ export const CodeActivitySchema = z
     sourceCode: z.string(),
     displayTextContent: z.string().optional(),
     typingTextContent: z.string().optional(),
+    gapSegments: z.array(z.string()).optional(),
+    gapMeta: z.array(CodeGapMetaSchema).optional(),
+    instructions: z.string().optional(),
+    allowRun: z.boolean().optional(),
+    allowRetry: z.boolean().optional(),
     mode: CodeActivityModeSchema,
     totalLines: z.number().int().min(1),
     durationSeconds: z.number().int().positive(),
