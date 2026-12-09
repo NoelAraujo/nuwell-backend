@@ -31,7 +31,7 @@ export function createColabRouter({ salas }) {
 
   router.put(
     "/salas/:id/imagens/:hash",
-    express.raw({ type: () => true, limit: "8mb" }),
+    express.raw({ type: () => true, limit: "30mb" }),
     rota(async (req, res) => {
       await salas.guardarImagem(
         req.params.id,

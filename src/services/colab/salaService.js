@@ -26,7 +26,9 @@ export const LIMITES_PADRAO = Object.freeze({
 });
 
 const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const TIPOS_DE_IMAGEM = /^image\/(png|jpeg|gif|webp|svg\+xml|avif)$/;
+// Imagens e modelos 3D (GLB) que viajam com a apresentação.
+const TIPOS_DE_IMAGEM =
+  /^(image\/(png|jpeg|gif|webp|svg\+xml|avif)|model\/gltf-binary)$/;
 const COMPACTAR_A_CADA = 200;
 
 // 24 símbolos de 32 (120 bits): só circula dentro de um link e não se confunde com os 8 do aluno.
