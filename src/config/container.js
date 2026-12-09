@@ -6,6 +6,7 @@ import { StorageFactory } from "../services/storage/StorageFactory.js";
 import { TokenService } from "../services/tokenService.js";
 import { AbuseListService } from "../services/abuseListService.js";
 import { StatsService } from "../services/statsService.js";
+import { SalaService } from "../services/colab/salaService.js";
 
 class Container {
   constructor() {
@@ -17,6 +18,7 @@ class Container {
     this.tokenService = null;
     this.abuseListService = null;
     this.statsService = null;
+    this.salaService = null;
   }
 
   /**
@@ -136,6 +138,20 @@ class Container {
       });
     }
     return this.statsService;
+  }
+
+  /**
+   * Salas de edição em grupo (só usadas com `COLAB_ENABLED=true`).
+   * @returns {SalaService}
+   */
+  getSalaService() {
+    if (!this.salaService) {
+      this.salaService = new SalaService({
+        redis: this.getRedis(),
+        logger: this.getLogger(),
+      });
+    }
+    return this.salaService;
   }
 }
 

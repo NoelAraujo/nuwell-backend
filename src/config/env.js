@@ -18,6 +18,8 @@ const envSchema = z.object({
   // negado; "enforce" devolve 401/403; "off" desliga o middleware.
   ACTIVITY_AUTH: z.enum(["enforce", "warn", "off"]).default("warn"),
   API_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(1000),
+  // Edição em grupo (experimental): rotas /api/colab e Socket.IO em /colab-socket.
+  COLAB_ENABLED: z.enum(["true", "false"]).default("false"),
   STORAGE_TYPE: z.enum(["local", "s3"]).default("local"),
 
   // S3StorageAdapter
