@@ -14,10 +14,13 @@ import liveActivityRouter from "./routes/liveActivity.js";
 import createAssetRouter from "./routes/assets.js";
 import createStatsRouter from "./routes/stats.js";
 import healthRouter from "./routes/health.js";
+import { createColabRouter } from "./routes/colab.js";
 import { abuseContainment } from "./middleware/abuseContainment.js";
 
-function shouldSkipGlobalRateLimit(req) {
+function shouldSkipGlobalRateLimit(req, colab) {
   const url = String(req.originalUrl || req.url || "");
+  // A edição em grupo tem limites próprios: uma turma inteira sai pelo mesmo IP.
+  if (colab && url.startsWith("/api/colab/")) return true;
   return (
     req.method === "GET" && /^\/api\/(code-activity|live-activity)\//.test(url)
   );
@@ -31,7 +34,10 @@ function shouldSkipGlobalRateLimit(req) {
  * @param {any} [options.customContainer] - Container de dependências opcional (útil para testes).
  * @returns {import('express').Express}
  */
-export function createApp({ customContainer = container } = {}) {
+export function createApp({
+  customContainer = container,
+  colab = config.COLAB_ENABLED === "true",
+} = {}) {
   const app = express();
 
   // Reverse proxy setup
@@ -94,7 +100,7 @@ export function createApp({ customContainer = container } = {}) {
   const memoryLimiter = createRateLimiter({
     windowMs: 15 * 60 * 1000,
     limit: config.API_RATE_LIMIT_MAX,
-    skip: shouldSkipGlobalRateLimit,
+    skip: (req) => shouldSkipGlobalRateLimit(req, colab),
   });
 
   app.use("/api", memoryLimiter);
@@ -117,6 +123,13 @@ export function createApp({ customContainer = container } = {}) {
   app.use("/api/code-activity", codeActivityRouter);
   app.use("/api/live-activity", liveActivityRouter);
   app.use("/api/stats", createStatsRouter({ statsService }));
+
+  if (colab) {
+    app.use(
+      "/api/colab",
+      createColabRouter({ salas: customContainer.getSalaService() }),
+    );
+  }
 
   // Global Error Handler
   app.use(errorHandler);

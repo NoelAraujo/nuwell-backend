@@ -4,6 +4,7 @@ import { container } from "./config/container.js";
 import { config } from "./config/env.js";
 import { setupWebsocket } from "./services/websocket.js";
 import { startSessionWorker } from "./services/sessionWorker.js";
+import { setupColabSocket } from "./services/colab/colabSocket.js";
 
 const server = createServer(app);
 const logger = container.getLogger();
@@ -27,6 +28,18 @@ async function bootstrap() {
 
     const io = setupWebsocket(server, container);
     app.set("io", io);
+
+    if (config.COLAB_ENABLED === "true") {
+      const salas = container.getSalaService();
+      salas.iniciar();
+      setupColabSocket(server, {
+        salas,
+        logger,
+        origens: config.CORS_ORIGIN.split(",")
+          .map((origem) => origem.trim())
+          .filter((origem) => origem && origem !== "*"),
+      });
+    }
 
     server.listen(config.PORT, () => {
       logger.info(`Server listening on port ${config.PORT}`);
