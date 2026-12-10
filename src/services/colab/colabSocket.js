@@ -36,6 +36,7 @@ export function setupColabSocket(server, { salas, logger, origens }) {
     removida: (id, pessoaId) =>
       desligar(id, (s) => s.data.pessoaId === pessoaId, "removido"),
     apagada: (id) => desligar(id, () => true, "apagada"),
+    arquivo: (id, hash) => io.to(canal(id)).emit("arquivo", hash),
   };
   for (const [nome, ouvinte] of Object.entries(ouvintes))
     salas.on(nome, ouvinte);

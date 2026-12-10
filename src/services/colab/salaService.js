@@ -494,6 +494,8 @@ export class SalaService extends EventEmitter {
         413,
         "E_TAMANHO",
       );
+    // Quem espera por este arquivo baixa na hora, sem esperar a próxima tentativa.
+    this.emit("arquivo", salaId, hash);
   }
 
   async imagem(salaId, chave, hash) {

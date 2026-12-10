@@ -444,7 +444,10 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
         .send(corpo);
     await enviar(com, sem.chave).expect(403);
     await enviar(com, com.chave, "0".repeat(64)).expect(400);
+    const avisado = await conectar(com);
     await enviar(com, com.chave).expect(201);
+    await espera(50);
+    expect(avisado.eventos).toContainEqual(["arquivo", hash]);
     const grande = Buffer.alloc(200, 1);
     await enviar(
       com,
