@@ -14,7 +14,7 @@ import { AppError } from "../../errors/AppError.js";
 import { SalaStore } from "./salaStore.js";
 
 export const LIMITES_PADRAO = Object.freeze({
-  duracaoMs: 4 * 60 * 60 * 1000,
+  duracaoMs: 48 * 60 * 60 * 1000,
   inatividadeMs: 30 * 60 * 1000,
   retencaoMs: 10 * 60 * 1000,
   donoForaMs: 15 * 60 * 1000,

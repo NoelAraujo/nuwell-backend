@@ -49,6 +49,12 @@ export function setupColabSocket(server, { salas, logger, origens }) {
       );
       Object.assign(socket.data, { salaId, chave, pessoaId: pessoa.id, meta });
       await salas.conectar(salaId, pessoa, meta);
+      // Quem cai durante a conferência nunca emite "disconnect": sem desfazer
+      // aqui, a aba fantasma ocupa a vaga até o servidor reiniciar.
+      if (socket.conn.readyState !== "open") {
+        await salas.desconectar(salaId, pessoa.id);
+        return next(new Error("E_SERVER"));
+      }
       socket.once("disconnect", () => {
         salas
           .desconectar(salaId, pessoa.id)

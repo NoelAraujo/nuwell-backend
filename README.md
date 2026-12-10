@@ -6,7 +6,7 @@ Node ≥ 20, Express, Socket.IO e Redis. Licença **AGPL-3.0-or-later**; o nome 
 
 ## O que o servidor guarda
 
-Só dados temporários de sessão, no Redis, e todos expiram em até quatro horas: o código da sessão, os participantes, os nomes (o aluno entra só com o código e recebe um nome de animal), as respostas e as fotos de respostas abertas. Métricas de uso são contadores anônimos e agregados. O servidor não tem contas, não guarda projetos e não registra o conteúdo das atividades nos logs. A política completa está na documentação do frontend, em `docs/POLITICA-DE-PRIVACIDADE.md`.
+Só dados temporários de sessão, no Redis. Os das atividades ao vivo expiram em até quatro horas e os das salas de edição em grupo em até 48 horas: o código da sessão, os participantes, os nomes (o aluno entra só com o código e recebe um nome de animal), as respostas e as fotos de respostas abertas. Métricas de uso são contadores anônimos e agregados. O servidor não tem contas, não guarda projetos e não registra o conteúdo das atividades nos logs. A política completa está na documentação do frontend, em `docs/POLITICA-DE-PRIVACIDADE.md`.
 
 ## Rodar localmente
 

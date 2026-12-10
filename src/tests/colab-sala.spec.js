@@ -280,6 +280,30 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
     await expect(conectar(dono)).rejects.toThrow("E_ABAS");
   });
 
+  it("queda durante a conexão não deixa aba fantasma ocupando a vaga", async () => {
+    const dono = await salas.criar({ vagas: 2, apelido: "Ana" });
+    const original = salas.conectar.bind(salas);
+    salas.conectar = async (...args) => {
+      await espera(200);
+      return original(...args);
+    };
+    try {
+      const socket = Cliente(url, {
+        path: "/colab-socket",
+        auth: { salaId: dono.salaId, chave: dono.chave },
+        transports: ["websocket"],
+        forceNew: true,
+        reconnection: false,
+      });
+      await espera(80);
+      socket.close();
+      await espera(300);
+    } finally {
+      salas.conectar = original;
+    }
+    expect(salas.abertas.get(dono.salaId).online.size).toBe(0);
+  });
+
   it("cair não libera a vaga; sair libera", async () => {
     const dono = await criar(2);
     const bia = (await entrar({ codigo: dono.codigo })).body.data;
