@@ -25,7 +25,14 @@ redis.call('HSET', KEYS[1], ARGV[2], pessoa)
 return 1
 `;
 
-const NUMEROS = ["vagas", "criadaEm", "fimEm", "encerradaEm", "donoForaDesde"];
+const NUMEROS = [
+  "vagas",
+  "criadaEm",
+  "fimEm",
+  "encerradaEm",
+  "donoForaDesde",
+  "versao",
+];
 const BOOLEANOS = ["imagens", "fechada", "pausada"];
 
 export class SalaStore {

@@ -358,17 +358,21 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
       expect(await redis.pTTL(chave)).toBeGreaterThan(47 * 60 * 60 * 1000);
   });
 
-  it("só o dono liga o envio de imagens de uma sala já criada", async () => {
+  it("sala antiga sai da pausa automática e passa a aceitar imagens", async () => {
     const dono = await criar(2);
-    const bia = (await entrar({ codigo: dono.codigo, apelido: "Bia" })).body
-      .data;
-    const a = await conectar(dono);
-    const b = await conectar(bia);
-    expect((await pedir(b, "acao", { tipo: "ligarImagens" })).erro).toBe(
-      "E_DONO",
-    );
-    expect((await pedir(a, "acao", { tipo: "ligarImagens" })).ok).toBe(true);
-    expect((await salas.info(dono.salaId)).imagens).toBe(true);
+    await salas.store.gravarMeta(dono.salaId, {
+      imagens: false,
+      pausada: true,
+    });
+    await redis.hDel(`colab:sala:${dono.salaId}`, "versao");
+    const a = await participante(dono);
+    const info = await salas.info(dono.salaId);
+    expect([info.imagens, info.pausada]).toEqual([true, false]);
+    expect((await a.escrever("de volta")).ok).toBe(true);
+    // A pausa pedida depois disso continua valendo.
+    await pedir(a.socket, "acao", { tipo: "pausar" });
+    await salas.membro(dono.salaId, dono.chave);
+    expect((await salas.info(dono.salaId)).pausada).toBe(true);
   });
 
   it("dono fora: o coautor mais antigo pode assumir depois do prazo", async () => {
@@ -426,9 +430,9 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
     expect(r.body.error.code).toBe("E_GRUPO");
   });
 
-  it("imagens: consentimento, hash, vaga, limite e apagamento", async () => {
+  it("imagens: sempre aceitas, hash, vaga, limite e apagamento", async () => {
     const sem = await criar(2);
-    const com = await criar(2, { imagens: true });
+    const com = await criar(2);
     const dados = Buffer.from("imagem de teste");
     const hash = createHash("sha256").update(dados).digest("hex");
     const enviar = (sala, chave, h = hash, corpo = dados) =>
@@ -438,7 +442,6 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
         .set("x-colab-tipo", "image/png")
         .set("content-type", "application/octet-stream")
         .send(corpo);
-    await enviar(sem, sem.chave).expect(403);
     await enviar(com, sem.chave).expect(403);
     await enviar(com, com.chave, "0".repeat(64)).expect(400);
     await enviar(com, com.chave).expect(201);

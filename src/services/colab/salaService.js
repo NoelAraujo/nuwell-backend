@@ -1,3 +1,6 @@
+/** Salas gravadas antes desta versão são atualizadas ao primeiro acesso. */
+const VERSAO = 2;
+
 /**
  * Regras da sala de edição em grupo: vagas, papéis, prazos e o documento Yjs.
  *
@@ -19,7 +22,7 @@ export const LIMITES_PADRAO = Object.freeze({
   donoForaMs: 15 * 60 * 1000,
   varreduraMs: 5000,
   documentoMax: 5 * 1024 * 1024,
-  imagensMax: 30 * 1024 * 1024,
+  imagensMax: 80 * 1024 * 1024,
   errosPorMinuto: 30,
   mudancasPorSegundo: 40,
 });
@@ -72,7 +75,7 @@ export class SalaService extends EventEmitter {
     this.abertas.clear();
   }
 
-  async criar({ nome, vagas, imagens, apelido, grupoId, estado }) {
+  async criar({ nome, vagas, apelido, grupoId, estado }) {
     const total = Number(vagas);
     if (!Number.isInteger(total) || total < 2 || total > 8)
       throw AppError.badRequest("A sala tem de 2 a 8 vagas.");
@@ -91,7 +94,9 @@ export class SalaService extends EventEmitter {
       nome: limparTexto(nome, 80) || "Sala",
       codigo: gerarCodigo(),
       vagas: total,
-      imagens: Boolean(imagens),
+      // Sem as imagens, os colegas veem quadros cinza no lugar: elas sempre viajam.
+      imagens: true,
+      versao: VERSAO,
       grupoId: limparTexto(grupoId, 64) || randomUUID(),
       donoId: pessoa.id,
       criadaEm: agora,
@@ -202,8 +207,17 @@ export class SalaService extends EventEmitter {
     return null;
   }
 
-  /** Salas criadas quando o prazo era menor passam a valer o prazo atual. */
-  async atualizarPrazo(meta) {
+  /**
+   * Salas de versões antigas: valem o prazo atual, aceitam imagens e saem da
+   * pausa automática, que não existe mais.
+   */
+  async atualizarSala(meta) {
+    if (meta.versao < VERSAO && !meta.encerradaEm) {
+      const campos = { versao: VERSAO, imagens: true, pausada: false };
+      await this.store.gravarMeta(meta.id, campos);
+      Object.assign(meta, campos);
+      this.emit("sala", meta.id);
+    }
     const fimEm = meta.criadaEm + this.limites.duracaoMs;
     if (meta.encerradaEm || meta.fimEm >= fimEm || Date.now() >= fimEm) return;
     await this.store.gravarMeta(meta.id, { fimEm });
@@ -221,7 +235,7 @@ export class SalaService extends EventEmitter {
     if (!meta) throw new AppError("A sala não existe mais.", 404, "E_SALA");
     const pessoa = await this.store.pessoa(salaId, hashDaChave(chave));
     if (!pessoa) throw new AppError("Você não está nesta sala.", 403, "E_VAGA");
-    await this.atualizarPrazo(meta);
+    await this.atualizarSala(meta);
     return { meta, pessoa, chaveHash: hashDaChave(chave) };
   }
 
@@ -401,10 +415,6 @@ export class SalaService extends EventEmitter {
         break;
       case "retomar":
         await this.store.gravarMeta(salaId, { pausada: false });
-        break;
-      case "ligarImagens":
-        soDono();
-        await this.store.gravarMeta(salaId, { imagens: true });
         break;
       case "encerrar":
         soDono();
