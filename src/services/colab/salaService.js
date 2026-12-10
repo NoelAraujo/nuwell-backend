@@ -182,6 +182,7 @@ export class SalaService extends EventEmitter {
       chave: minha,
       pessoaId: pessoa.id,
       grupoId: meta.grupoId,
+      nome: meta.nome,
     };
   }
 
