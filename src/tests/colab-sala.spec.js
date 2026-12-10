@@ -316,6 +316,61 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
     await entrar({ codigo: dono.codigo }).expect(200);
   });
 
+  it("quem perdeu a chave volta à própria vaga com o mesmo apelido", async () => {
+    const dono = await criar(2);
+    const entrada = (apelido) => entrar({ codigo: dono.codigo, apelido });
+    const bia = (await entrada("Bia")).body.data;
+    // Quem acabou de entrar e ainda não conectou não perde a vaga para um xará.
+    await entrada("Bia").expect(409);
+    const b = await conectar(bia);
+    await entrada("Bia").expect(409);
+    b.close();
+    await espera(100);
+    const volta = (await entrada(" bia ")).body.data;
+    expect(volta.pessoaId).toBe(bia.pessoaId);
+    await conectar(volta);
+    await expect(conectar(bia)).rejects.toThrow("E_VAGA");
+    expect((await salas.info(dono.salaId)).pessoas).toHaveLength(2);
+  });
+
+  it("o nome do dono não dá o comando a quem só tem o link", async () => {
+    const dono = await criar(2);
+    const a = await conectar(dono);
+    a.close();
+    await espera(100);
+    const outra = (await entrar({ codigo: dono.codigo, apelido: "Ana" })).body
+      .data;
+    expect(outra.pessoaId).not.toBe(dono.pessoaId);
+  });
+
+  it("sala criada com prazo menor passa a valer o prazo atual", async () => {
+    salas.limites.duracaoMs = 60_000;
+    const dono = await criar(2);
+    salas.limites.duracaoMs = 48 * 60 * 60 * 1000;
+    await conectar(dono);
+    const info = await salas.info(dono.salaId);
+    expect(info.fimEm - info.criadaEm).toBe(salas.limites.duracaoMs);
+    for (const chave of [
+      `colab:sala:${dono.salaId}`,
+      `colab:sala:${dono.salaId}:pessoas`,
+      `colab:codigo:${dono.codigo}`,
+    ])
+      expect(await redis.pTTL(chave)).toBeGreaterThan(47 * 60 * 60 * 1000);
+  });
+
+  it("só o dono liga o envio de imagens de uma sala já criada", async () => {
+    const dono = await criar(2);
+    const bia = (await entrar({ codigo: dono.codigo, apelido: "Bia" })).body
+      .data;
+    const a = await conectar(dono);
+    const b = await conectar(bia);
+    expect((await pedir(b, "acao", { tipo: "ligarImagens" })).erro).toBe(
+      "E_DONO",
+    );
+    expect((await pedir(a, "acao", { tipo: "ligarImagens" })).ok).toBe(true);
+    expect((await salas.info(dono.salaId)).imagens).toBe(true);
+  });
+
   it("dono fora: o coautor mais antigo pode assumir depois do prazo", async () => {
     const dono = await criar(3);
     const bia = (await entrar({ codigo: dono.codigo })).body.data;
@@ -328,15 +383,17 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
     salas.limites.donoForaMs = 15 * 60 * 1000;
   });
 
-  it("pausa por inatividade, encerra no fim e apaga após a retenção", async () => {
+  it("não pausa sozinha, encerra no fim e apaga após a retenção", async () => {
     const dono = await criar(2);
     const a = await participante(dono);
     await a.escrever("texto");
-    await salas.store.gravarMeta(dono.salaId, {
-      ultimaMudanca: Date.now() - salas.limites.inatividadeMs - 1,
-    });
+    const agora = Date.now();
+    const relogio = vi
+      .spyOn(Date, "now")
+      .mockReturnValue(agora + 47 * 60 * 60 * 1000);
     await salas.varrer();
-    expect((await salas.info(dono.salaId)).pausada).toBe(true);
+    relogio.mockRestore();
+    expect((await salas.info(dono.salaId)).pausada).toBe(false);
 
     await salas.store.gravarMeta(dono.salaId, { fimEm: Date.now() - 1 });
     await salas.varrer();

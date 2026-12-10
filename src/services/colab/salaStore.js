@@ -17,14 +17,15 @@ if ttl > 0 then redis.call('PEXPIRE', KEYS[2], ttl) end
 return 'ok'
 `;
 
-const NUMEROS = [
-  "vagas",
-  "criadaEm",
-  "fimEm",
-  "encerradaEm",
-  "ultimaMudanca",
-  "donoForaDesde",
-];
+const TROCAR_CHAVE = `
+local pessoa = redis.call('HGET', KEYS[1], ARGV[1])
+if not pessoa then return 0 end
+redis.call('HDEL', KEYS[1], ARGV[1])
+redis.call('HSET', KEYS[1], ARGV[2], pessoa)
+return 1
+`;
+
+const NUMEROS = ["vagas", "criadaEm", "fimEm", "encerradaEm", "donoForaDesde"];
 const BOOLEANOS = ["imagens", "fechada", "pausada"];
 
 export class SalaStore {
@@ -107,6 +108,32 @@ export class SalaStore {
 
   removerPessoa(id, chaveHash) {
     return this.redis.hDel(this.chaves(id).pessoas, chaveHash);
+  }
+
+  /** A mesma pessoa passa a usar outra chave; `false` se a antiga já não vale. */
+  async trocarChave(id, antiga, nova) {
+    const trocou = await this.redis.eval(TROCAR_CHAVE, {
+      keys: [this.chaves(id).pessoas],
+      arguments: [antiga, nova],
+    });
+    return trocou === 1;
+  }
+
+  /** Anota que a pessoa já esteve conectada e quando saiu. */
+  async marcarVisto(id, pessoaId) {
+    for (const [hash, pessoa] of await this.pessoas(id))
+      if (pessoa.id === pessoaId)
+        await this.redis.hSet(
+          this.chaves(id).pessoas,
+          hash,
+          JSON.stringify({ ...pessoa, vistoEm: Date.now() }),
+        );
+  }
+
+  async esticar(id, ms, codigo) {
+    for (const chave of await this.todasAsChaves(id))
+      await this.redis.pExpire(chave, ms);
+    await this.redis.set(`colab:codigo:${codigo}`, id, { PX: ms });
   }
 
   async acrescentarMudanca(id, dados) {

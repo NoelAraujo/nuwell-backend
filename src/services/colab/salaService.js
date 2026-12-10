@@ -15,7 +15,6 @@ import { SalaStore } from "./salaStore.js";
 
 export const LIMITES_PADRAO = Object.freeze({
   duracaoMs: 48 * 60 * 60 * 1000,
-  inatividadeMs: 30 * 60 * 1000,
   retencaoMs: 10 * 60 * 1000,
   donoForaMs: 15 * 60 * 1000,
   varreduraMs: 5000,
@@ -98,7 +97,6 @@ export class SalaService extends EventEmitter {
       criadaEm: agora,
       fimEm: agora + this.limites.duracaoMs,
       encerradaEm: 0,
-      ultimaMudanca: agora,
       donoForaDesde: agora,
       fechada: false,
       pausada: false,
@@ -152,10 +150,11 @@ export class SalaService extends EventEmitter {
     if (grupoId && grupoId !== meta.grupoId)
       throw new AppError("Sua cópia é de outra apresentação.", 409, "E_GRUPO");
     const minha = temVaga ? chave : randomBytes(32).toString("base64url");
-    const pessoa = temVaga
+    let pessoa = temVaga
       ? await this.store.pessoa(id, hashDaChave(minha))
-      : this.novaPessoa(apelido);
-    if (!temVaga) {
+      : await this.retomarVaga(meta, apelido, hashDaChave(minha));
+    if (!pessoa) {
+      pessoa = this.novaPessoa(apelido);
       const resultado = await this.store.ocuparVaga(
         id,
         hashDaChave(minha),
@@ -181,12 +180,48 @@ export class SalaService extends EventEmitter {
     };
   }
 
+  /**
+   * Quem perdeu a chave (outro computador, dados do navegador apagados) volta à
+   * própria vaga com o mesmo apelido. Só vale para quem já esteve conectado e
+   * está fora. A vaga do dono fica de fora: daria o comando a qualquer um com o link.
+   */
+  async retomarVaga(meta, apelido, novoHash) {
+    const nome = limparTexto(apelido, 24).toLocaleLowerCase("pt-BR");
+    if (!nome || meta.encerradaEm) return null;
+    const online = this.abertas.get(meta.id)?.online;
+    for (const [hash, pessoa] of await this.store.pessoas(meta.id)) {
+      if (
+        pessoa.id !== meta.donoId &&
+        pessoa.vistoEm &&
+        !online?.get(pessoa.id) &&
+        pessoa.apelido.toLocaleLowerCase("pt-BR") === nome &&
+        (await this.store.trocarChave(meta.id, hash, novoHash))
+      )
+        return pessoa;
+    }
+    return null;
+  }
+
+  /** Salas criadas quando o prazo era menor passam a valer o prazo atual. */
+  async atualizarPrazo(meta) {
+    const fimEm = meta.criadaEm + this.limites.duracaoMs;
+    if (meta.encerradaEm || meta.fimEm >= fimEm || Date.now() >= fimEm) return;
+    await this.store.gravarMeta(meta.id, { fimEm });
+    await this.store.esticar(
+      meta.id,
+      fimEm - Date.now() + this.limites.retencaoMs,
+      meta.codigo,
+    );
+    meta.fimEm = fimEm;
+  }
+
   /** Confere a credencial; é chamada em toda mensagem. */
   async membro(salaId, chave) {
     const meta = await this.store.meta(salaId);
     if (!meta) throw new AppError("A sala não existe mais.", 404, "E_SALA");
     const pessoa = await this.store.pessoa(salaId, hashDaChave(chave));
     if (!pessoa) throw new AppError("Você não está nesta sala.", 403, "E_VAGA");
+    await this.atualizarPrazo(meta);
     return { meta, pessoa, chaveHash: hashDaChave(chave) };
   }
 
@@ -226,7 +261,10 @@ export class SalaService extends EventEmitter {
     if (!sala) return;
     const abas = (sala.online.get(pessoaId) ?? 1) - 1;
     if (abas > 0) sala.online.set(pessoaId, abas);
-    else sala.online.delete(pessoaId);
+    else {
+      sala.online.delete(pessoaId);
+      await this.store.marcarVisto(salaId, pessoaId);
+    }
     const meta = await this.store.meta(salaId);
     if (meta?.donoId === pessoaId && abas <= 0)
       await this.store.gravarMeta(salaId, { donoForaDesde: Date.now() });
@@ -283,7 +321,6 @@ export class SalaService extends EventEmitter {
           "E_TAMANHO",
         );
     }
-    const antes = Y.encodeStateVector(sala.doc);
     Y.applyUpdate(sala.doc, bytes);
     sala.bytes += bytes.length;
     const total = await this.store.acrescentarMudanca(id, bytes);
@@ -292,9 +329,6 @@ export class SalaService extends EventEmitter {
       sala.bytes = estado.length;
       await this.store.compactar(id, estado);
     }
-    // Reenvio do que o servidor já tinha (reconexão) não conta como atividade.
-    if (!Buffer.from(antes).equals(Buffer.from(Y.encodeStateVector(sala.doc))))
-      await this.store.gravarMeta(id, { ultimaMudanca: Date.now() });
   }
 
   async acao(salaId, chave, { tipo, pessoaId } = {}) {
@@ -366,10 +400,11 @@ export class SalaService extends EventEmitter {
         await this.store.gravarMeta(salaId, { pausada: true });
         break;
       case "retomar":
-        await this.store.gravarMeta(salaId, {
-          pausada: false,
-          ultimaMudanca: Date.now(),
-        });
+        await this.store.gravarMeta(salaId, { pausada: false });
+        break;
+      case "ligarImagens":
+        soDono();
+        await this.store.gravarMeta(salaId, { imagens: true });
         break;
       case "encerrar":
         soDono();
@@ -423,13 +458,6 @@ export class SalaService extends EventEmitter {
         this.emit("apagada", id);
       } else if (!meta.encerradaEm && agora >= meta.fimEm) {
         await this.encerrar(id);
-      } else if (
-        !meta.encerradaEm &&
-        !meta.pausada &&
-        agora - meta.ultimaMudanca >= this.limites.inatividadeMs
-      ) {
-        await this.store.gravarMeta(id, { pausada: true });
-        this.emit("sala", id);
       }
     }
   }
