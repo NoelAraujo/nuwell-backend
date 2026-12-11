@@ -1,4 +1,9 @@
 /** HTTP da edição em grupo: criar sala, entrar e imagens. */
+import { pipeline } from "node:stream/promises";
+import {
+  erroLimiteVideo,
+  LIMITE_VIDEO_COLAB,
+} from "../services/colab/videos.js";
 import express, { Router } from "express";
 import { createRateLimiter } from "../middleware/rateLimiter.js";
 
@@ -26,6 +31,48 @@ export function createColabRouter({ salas }) {
     "/entrar",
     rota(async (req, res) => {
       res.json(await salas.entrar({ ...(req.body ?? {}), ip: req.ip }));
+    }),
+  );
+
+  router.put(
+    "/salas/:id/videos/:arquivo",
+    rota(async (req, res) => {
+      if (Number(req.get("content-length")) > LIMITE_VIDEO_COLAB) {
+        req.resume();
+        throw erroLimiteVideo();
+      }
+      await salas.guardarVideo(
+        req.params.id,
+        chaveDe(req),
+        req.params.arquivo,
+        req,
+      );
+      res.status(201).json({});
+    }),
+  );
+
+  router.get(
+    "/salas/:id/videos/:arquivo",
+    rota(async (req, res) => {
+      const video = await salas.video(
+        req.params.id,
+        chaveDe(req),
+        req.params.arquivo,
+      );
+      res.set({
+        "Content-Type": video.tipo,
+        "Content-Length": String(video.tamanho),
+        "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "cross-origin",
+        "Cache-Control": "no-store, no-transform",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+      });
+      if (req.method === "HEAD") {
+        video.fluxo.destroy();
+        res.end();
+        return;
+      }
+      await pipeline(video.fluxo, res);
     }),
   );
 

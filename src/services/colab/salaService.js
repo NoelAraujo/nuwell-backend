@@ -15,6 +15,12 @@ import { setImmediate } from "timers";
 import * as Y from "yjs";
 import { AppError } from "../../errors/AppError.js";
 import { SalaStore } from "./salaStore.js";
+import {
+  abrirVideo,
+  gravarVideo,
+  limparVideos,
+  pastaPadraoVideos,
+} from "./videos.js";
 
 export const LIMITES_PADRAO = Object.freeze({
   duracaoMs: 48 * 60 * 60 * 1000,
@@ -49,10 +55,16 @@ const limparTexto = (texto, maximo) =>
     .slice(0, maximo);
 
 export class SalaService extends EventEmitter {
-  constructor({ redis, logger, limites = {} }) {
+  constructor({
+    redis,
+    logger,
+    limites = {},
+    pastaVideos = pastaPadraoVideos(),
+  }) {
     super();
     this.store = new SalaStore(redis);
     this.logger = logger;
+    this.pastaVideos = pastaVideos;
     this.limites = { ...LIMITES_PADRAO, ...limites };
     /** Salas em memória neste processo (uma instância na primeira versão). */
     this.abertas = new Map();
@@ -471,6 +483,28 @@ export class SalaService extends EventEmitter {
         await this.encerrar(id);
       }
     }
+    await limparVideos(this.pastaVideos, (id) => this.store.meta(id));
+  }
+
+  async guardarVideo(salaId, chave, arquivo, fluxo) {
+    const autorizar = async () => {
+      const { meta } = await this.membro(salaId, chave);
+      if (!meta.imagens)
+        throw AppError.forbidden(
+          "Esta sala não compartilha mídia.",
+          "E_IMAGENS",
+        );
+      if (meta.encerradaEm || meta.pausada)
+        throw AppError.conflict("A sala não está recebendo arquivos.", "E_FIM");
+    };
+    await autorizar();
+    await gravarVideo(this.pastaVideos, salaId, arquivo, fluxo, autorizar);
+    this.emit("arquivo", salaId, arquivo);
+  }
+
+  async video(salaId, chave, arquivo) {
+    await this.membro(salaId, chave);
+    return abrirVideo(this.pastaVideos, salaId, arquivo);
   }
 
   async guardarImagem(salaId, chave, hash, tipo, dados) {

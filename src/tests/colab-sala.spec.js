@@ -5,6 +5,9 @@
 import { spawn, spawnSync } from "child_process";
 import { createHash } from "crypto";
 import { createServer } from "http";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createServer as portaLivre } from "net";
 import { createClient } from "redis";
 import { io as Cliente } from "socket.io-client";
@@ -27,7 +30,15 @@ const livre = () =>
   });
 
 describe.skipIf(!temRedis)("edição em grupo: salas", () => {
-  let processo, redis, salas, app, http, transporte, url, atividades;
+  let processo,
+    redis,
+    salas,
+    app,
+    http,
+    transporte,
+    url,
+    atividades,
+    pastaVideos;
   const abertos = [];
 
   beforeAll(async () => {
@@ -43,7 +54,9 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
     redis = createClient({ url: `redis://127.0.0.1:${porta}` });
     redis.on("error", () => {});
     await redis.connect();
+    pastaVideos = await mkdtemp(join(tmpdir(), "nuwell-colab-teste-"));
     salas = new SalaService({
+      pastaVideos,
       redis,
       limites: { errosPorMinuto: 5, documentoMax: 20000, imagensMax: 100 },
     });
@@ -76,6 +89,7 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
     await new Promise((r) => http?.close(r));
     await redis?.quit();
     processo?.kill();
+    if (pastaVideos) await rm(pastaVideos, { recursive: true, force: true });
   });
 
   const criar = async (vagas = 4, extra = {}) =>
@@ -142,6 +156,41 @@ describe.skipIf(!temRedis)("edição em grupo: salas", () => {
       respostas.filter((r) => r.body.error?.code === "E_CHEIA"),
     ).toHaveLength(17);
     expect((await salas.info(dono.salaId)).pessoas).toHaveLength(4);
+  });
+
+  it("entrega o vídeo da sala aos membros e recusa quem está fora", async () => {
+    const dono = await criar(4, { imagens: true });
+    const colega = (await entrar({ codigo: dono.codigo, apelido: "Bia" })).body
+      .data;
+    const destino = `/api/colab/salas/${dono.salaId}/videos/video-123456781234123412341234567890ab.webm`;
+    const video = Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 0x01, 0x02]);
+
+    try {
+      await request(app)
+        .put(destino)
+        .type("application/octet-stream")
+        .send(video)
+        .expect(403);
+      await request(app)
+        .put(destino)
+        .set("x-colab-chave", dono.chave)
+        .type("application/octet-stream")
+        .send(video)
+        .expect(201);
+
+      const resposta = await fetch(url + destino, {
+        headers: { "x-colab-chave": colega.chave },
+      });
+      expect(resposta.status).toBe(200);
+      expect(resposta.headers.get("content-type")).toBe("video/webm");
+      expect(Buffer.from(await resposta.arrayBuffer()).equals(video)).toBe(
+        true,
+      );
+      await request(app).get(destino).expect(403);
+    } finally {
+      await salas.store.apagar(dono.salaId, dono.codigo);
+      await salas.varrer();
+    }
   });
 
   it("vagas fora de 2 a 8 são recusadas", async () => {
